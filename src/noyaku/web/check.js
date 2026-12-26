@@ -1,4 +1,4 @@
-import { STATUS_APPLIES, STATUS_OVERRIDDEN, conclusion, judge } from "./judge.js";
+import { STATUS_APPLIES, STATUS_OVERRIDDEN, conclusion, judge, unreadableRows } from "./judge.js";
 
 const element = (id) => document.getElementById(id);
 const json = async (path) => {
@@ -62,7 +62,14 @@ async function show(productKey, cropName) {
   const productNode = productDocument["@graph"].find((node) => node["@id"].endsWith(`/product/${number}`));
   const rows = judge(productDocument, cropDocument, cropNode["@id"]);
   rows.sort((a, b) => a.level - b.level || a.pestName.localeCompare(b.pestName, "ja"));
-  element("conclusion").textContent = conclusion(rows);
+  const unreadable = unreadableRows(productDocument);
+  element("conclusion").textContent = conclusion(rows, unreadable);
+  element("unreadable").textContent =
+    unreadable.length === 0
+      ? ""
+      : `この製品には、作物名が作物の一覧にない登録行が ${unreadable.length} 件あります(` +
+        [...new Set(unreadable.map((row) => row.registeredCropName))].join("、") +
+        ")。この画面では、どの作物に及ぶかを読めません。製品のラベルで確かめてください。";
   element("subject").textContent =
     `${text(productNode["skos:prefLabel"])}(登録番号 ${number})と ${text(cropNode["skos:prefLabel"])}。関係する登録行は ${rows.length} 件です。`;
   const table = element("rows");

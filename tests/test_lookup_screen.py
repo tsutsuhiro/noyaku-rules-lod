@@ -58,9 +58,17 @@ ROWS = [
     *product("400", ("野菜類[ふじを除く]", "アブラムシ類", "収穫前日まで")),
     # 500: 関係のない作物だけ
     *product("500", ("トマト", "アブラムシ類", "収穫前日まで")),
+    # 600: 作物の一覧にない作物名と、トマト
+    *product(
+        "600",
+        ("野菜類(一覧にない書き方)", "アブラムシ類", "収穫前日まで"),
+        ("トマト", "アブラムシ類", "収穫前日まで"),
+    ),
 ]
 CASES = [
-    (number, code) for number in ("100", "200", "300", "400", "500") for code in (EGGPLANT, TOMATO)
+    (number, code)
+    for number in ("100", "200", "300", "400", "500", "600")
+    for code in (EGGPLANT, TOMATO)
 ]
 
 
@@ -138,6 +146,20 @@ def test_screen_never_says_there_is_a_basis_when_it_is_unsure(
     assert conclusions[("400", EGGPLANT)] == "要確認"  # 読み方を決められない
     assert conclusions[("500", EGGPLANT)] == "登録上の根拠が見つかりません"  # 関係する行がない
     assert conclusions[("500", TOMATO)] == "登録上の根拠があります"
+    # 作物名を読めない行がある製品では、「見つかりません」とは言わない
+    assert conclusions[("600", EGGPLANT)] == "要確認"
+    assert conclusions[("600", TOMATO)] == "登録上の根拠があります"
+
+
+def test_screen_lists_rows_whose_crop_name_it_cannot_read(
+    built: tuple[Path, Path], tmp_path: Path
+) -> None:
+    _, site = built
+    unreadable = dict(
+        zip(CASES, [r["unreadable"] for r in from_screen(site, tmp_path)], strict=True)
+    )
+    assert unreadable[("600", EGGPLANT)] == ["野菜類(一覧にない書き方)"]
+    assert unreadable[("500", EGGPLANT)] == []
 
 
 def test_screen_files_are_published_with_the_lists_they_need(built: tuple[Path, Path]) -> None:

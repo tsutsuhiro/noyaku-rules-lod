@@ -4,14 +4,17 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 const [judgePath, site, casesPath] = process.argv.slice(2);
-const { judge, conclusion } = await import(pathToFileURL(judgePath));
+const { judge, conclusion, unreadableRows } = await import(pathToFileURL(judgePath));
 const read = (path) => JSON.parse(readFileSync(`${site}/${path}`, "utf8"));
 const base = read("index/site.json").base;
 const results = JSON.parse(readFileSync(casesPath, "utf8")).map(([number, code]) => {
-  const rows = judge(read(`product/${number}.jsonld`), read(`crop/${code}.jsonld`), `${base}crop/${code}`);
+  const product = read(`product/${number}.jsonld`);
+  const rows = judge(product, read(`crop/${code}.jsonld`), `${base}crop/${code}`);
+  const unreadable = unreadableRows(product);
   return {
     rows: rows.map((row) => [row.id, row.strict, row.perPest]).sort(),
-    conclusion: conclusion(rows),
+    unreadable: unreadable.map((row) => row.registeredCropName),
+    conclusion: conclusion(rows, unreadable),
   };
 });
 console.log(JSON.stringify(results));

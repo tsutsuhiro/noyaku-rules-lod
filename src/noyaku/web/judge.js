@@ -65,12 +65,25 @@ export function judge(productDocument, cropDocument, cropUri) {
   return rows.map((row, index) => ({ ...row, strict: strict[index], perPest: perPest[index] }));
 }
 
+// 作物名が作物の一覧にない登録行。どの作物に及ぶかを読めない。
+export function unreadableRows(productDocument) {
+  return nodes(productDocument, "nrl:Application")
+    .filter((application) => !application["nrl:crop"])
+    .map((application) => ({
+      id: application["@id"],
+      registeredCropName: text(application["nrl:registeredCropName"]),
+      pestName: text(application["nrl:registeredPestName"]) ?? "",
+    }));
+}
+
 // 画面に出す1行ぶんの結論。確信が持てないときは「要確認」にする。
-export function conclusion(rows) {
-  if (rows.length === 0) return "登録上の根拠が見つかりません";
+// unreadable は、その製品の、作物名を読めない登録行。あれば「見つかりません」とは言わない。
+export function conclusion(rows, unreadable = []) {
+  const nothing = unreadable.length > 0 ? "要確認" : "登録上の根拠が見つかりません";
+  if (rows.length === 0) return nothing;
   const applying = rows.filter((row) => row.strict === STATUS_APPLIES || row.perPest === STATUS_APPLIES);
   const undecided = rows.some((row) => row.strict === STATUS_UNINTERPRETED);
-  if (applying.length === 0) return undecided ? "要確認" : "登録上の根拠が見つかりません";
+  if (applying.length === 0) return undecided ? "要確認" : nothing;
   const unsure = undecided || rows.some((row) => row.strict !== row.perPest);
   const reviewed = applying.some((row) => row.needsReview);
   return unsure || reviewed ? "要確認" : "登録上の根拠があります";
