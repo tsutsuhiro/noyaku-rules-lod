@@ -22,6 +22,7 @@ from rdflib.namespace import DCTERMS, SKOS
 
 from noyaku import crops as crop_kinds
 from noyaku.build_rdf import describe, write_dataset
+from noyaku.front_page import count_facts, front_page
 from noyaku.rdf import (
     BASIS_SLUGS,
     DEFAULT_BASE,
@@ -228,37 +229,6 @@ def _graph_of(uris: Uris, triples: list[Triple]) -> Graph:
     return graph
 
 
-def _index_page(site: Site, snapshot: str, counts: dict[str, int]) -> str:
-    uris = site.uris
-    examples = "".join(
-        f"<li>{site.link(uri, 0)} <span class='uri'>{escape(uri)}</span></li>"
-        for uri in sorted(site.by_document)
-        if uri.endswith(("/vocab", f"/dataset/{snapshot}"))
-    )
-    dumps = "".join(
-        f'<tr><td><a href="data/rdf/{snapshot}/{escape(name)}">{escape(name)}</a></td>'
-        f"<td>{count:,}</td></tr>"
-        for name, count in counts.items()
-    )
-    kinds = {"crop": "作物項目", "pest": "病害虫・雑草", "product": "製品"}
-    lists = "".join(
-        f'<li><a href="{kind}/index.html">{label}の一覧</a></li>' for kind, label in kinds.items()
-    )
-    return (
-        '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{SITE_TITLE}</title><link rel="stylesheet" href="style.css"></head><body>'
-        f"<h1>{SITE_TITLE}</h1><p>{snapshot} 時点。</p>"
-        f'<p class="notice">{NOTICE}</p>'
-        '<h2>引く</h2><ul><li><a href="check.html">'
-        "製品と作物を入れて、登録の根拠を引く</a></li></ul>"
-        f"<h2>一覧</h2><ul>{lists}</ul><h2>語彙とデータの説明</h2><ul>{examples}</ul>"
-        f"<h2>まとめて読むファイル</h2><table><tr><th>ファイル</th><th>トリプル数</th></tr>"
-        f"{dumps}</table>"
-        f'<p class="uri">URI の先頭: {escape(uris.base)}</p></body></html>'
-    )
-
-
 def _listing_page(site: Site, kind: str, label: str) -> str:
     prefix = f"{site.uris.base}{kind}/"
     rows = "".join(
@@ -356,7 +326,11 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
             written[path.split("/", 1)[0]] += 1
     for kind, label in (("crop", "作物項目"), ("pest", "病害虫・雑草"), ("product", "製品")):
         (out / kind / "index.html").write_text(_listing_page(site, kind, label), encoding="utf-8")
-    (out / "index.html").write_text(_index_page(site, snapshot, counts), encoding="utf-8")
+    facts = count_facts(uris, (t for triples in site.by_document.values() for t in triples))
+    (out / "index.html").write_text(
+        front_page(uris, SITE_TITLE, NOTICE, snapshot, facts, counts, site.labels),
+        encoding="utf-8",
+    )
     (out / "style.css").write_text(STYLE, encoding="utf-8")
     _write_lookup_screen(uris, master, rows, out)
     (out / ".nojekyll").write_text("", encoding="utf-8")

@@ -86,6 +86,16 @@ def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) 
     assert checked > 20
 
 
+def test_front_page_states_counts_taken_from_the_data(site: Path) -> None:
+    html = (site / "index.html").read_text(encoding="utf-8")
+    assert "<td>作物項目(登録に使われる作物名)</td><td>2</td>" in html
+    assert "<td>適用情報(登録内容の1行)</td><td>2</td>" in html
+    assert "<td>作物群経由(基本)</td><td>1</td><td>及ぶ</td>" in html
+    assert "農林水産省が作成・保証したものではありません" in html
+    assert "CC BY 4.0" in html
+    assert 'href="check.html"' in html
+
+
 def test_dumps_are_served_from_the_place_the_description_names(site: Path) -> None:
     description = (site / "dataset/2026-12-26.ttl").read_text(encoding="utf-8")
     for name in ("crops.ttl", "applications.nt.gz", "reach.nt.gz"):
