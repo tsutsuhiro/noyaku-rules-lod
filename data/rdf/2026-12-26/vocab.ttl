@@ -1,0 +1,437 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/base-of-alias> a skos:Concept ;
+    skos:prefLabel "作物名の登録(別名に及ぶ)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/direct> a skos:Concept ;
+    skos:prefLabel "直接登録"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/direct-with-condition> a skos:Concept ;
+    skos:prefLabel "直接登録(条件付き)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/excluded> a skos:Concept ;
+    skos:prefLabel "除外に該当"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/former-class> a skos:Concept ;
+    skos:prefLabel "旧分類の作物群経由"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group> a skos:Concept ;
+    skos:prefLabel "作物群経由(基本)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group-with-condition> a skos:Concept ;
+    skos:prefLabel "作物群経由(条件付き)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group-with-exclusion> a skos:Concept ;
+    skos:prefLabel "作物群経由(除外付き・除外に該当せず)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/mutual-alias> a skos:Concept ;
+    skos:prefLabel "別名の登録(相互に及ぶ)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/not-extended> a skos:Concept ;
+    skos:prefLabel "別名・品種名での登録(及ばない)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/old-group> a skos:Concept ;
+    skos:prefLabel "旧作物群経由"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/uninterpreted> a skos:Concept ;
+    skos:prefLabel "解釈未確定"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/alias> a skos:Concept ;
+    skos:definition "別名、廃止された作物群、品種名など。"@ja ;
+    skos:prefLabel "別名・旧作物群・品種"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/base-crop> a skos:Concept ;
+    skos:definition "個別の作物そのもの。"@ja ;
+    skos:prefLabel "基本の個別作物"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/base-group> a skos:Concept ;
+    skos:definition "作物群そのもの。"@ja ;
+    skos:prefLabel "基本の作物群"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/condition> a skos:Concept ;
+    skos:definition "栽培条件などが付いたもの。"@ja ;
+    skos:prefLabel "条件付き"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/condition-and-exclusion> a skos:Concept ;
+    skos:definition "条件と除外の両方が付いたもの。"@ja ;
+    skos:prefLabel "条件と除外付き"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/exclusion> a skos:Concept ;
+    skos:definition "作物群から、名指しした作物を除いたもの。"@ja ;
+    skos:prefLabel "除外付き"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/uninterpreted> a skos:Concept ;
+    skos:definition "名前の読み方を決められないもの。及ぶとは扱わない。"@ja ;
+    skos:prefLabel "解釈未確定"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/principle> a nrl:QaItem ;
+    rdfs:label "Q&A 基本的な考え方"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q1> a nrl:QaItem ;
+    rdfs:label "Q1"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q10> a nrl:QaItem ;
+    rdfs:label "Q10"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q11> a nrl:QaItem ;
+    rdfs:label "Q11"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q12> a nrl:QaItem ;
+    rdfs:label "Q12"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q13> a nrl:QaItem ;
+    rdfs:label "Q13"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q2> a nrl:QaItem ;
+    rdfs:label "Q2"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q3> a nrl:QaItem ;
+    rdfs:label "Q3"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q4> a nrl:QaItem ;
+    rdfs:label "Q4"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q5> a nrl:QaItem ;
+    rdfs:label "Q5"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q6> a nrl:QaItem ;
+    rdfs:label "Q6"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q7> a nrl:QaItem ;
+    rdfs:label "Q7"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q8> a nrl:QaItem ;
+    rdfs:label "Q8"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q9> a nrl:QaItem ;
+    rdfs:label "Q9"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:Application a owl:Class ;
+    rdfs:label "Registered application"@en,
+        "適用情報"@ja ;
+    rdfs:comment "ある製品の登録内容の1行。作物名、病害虫、使用方法、時期、回数など。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:CropItem a owl:Class ;
+    rdfs:label "Crop item"@en,
+        "作物項目"@ja ;
+    rdfs:comment "登録に使われる作物名の1つ。作物群、個別の作物、除外や条件の付いた名前を含む。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:Pest a owl:Class ;
+    rdfs:label "Pest or weed"@en,
+        "病害虫・雑草"@ja ;
+    rdfs:comment "適用の対象になる病害虫または雑草の名前。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:Product a owl:Class ;
+    rdfs:label "Pesticide product"@en,
+        "農薬の製品"@ja ;
+    rdfs:comment "登録番号を持つ農薬の製品。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:Reach a owl:Class ;
+    rdfs:label "Reach of a registered crop name"@en,
+        "登録の及び方"@ja ;
+    rdfs:comment "ある作物名での登録が、ある作物に及ぶかどうかと、その根拠。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:baseItem a rdf:Property ;
+    rdfs:label "base item"@en,
+        "基本の項目"@ja ;
+    rdfs:comment "同じ分類の、条件も除外も付かない作物項目。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:basedOn a rdf:Property ;
+    rdfs:label "based on"@en,
+        "根拠の項目"@ja ;
+    rdfs:comment "読み方の根拠になる Q&A の項目。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:basis a rdf:Property ;
+    rdfs:label "basis"@en,
+        "根拠"@ja ;
+    rdfs:comment "及ぶ、または及ばないと読む根拠の種類。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:condition a rdf:Property ;
+    rdfs:label "condition"@en,
+        "条件"@ja ;
+    rdfs:comment "名前に付いた栽培条件などの語。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:covers a rdf:Property ;
+    rdfs:label "covers"@en,
+        "及ぶ"@ja ;
+    rdfs:comment "登録が対象の作物に及ぶと読めるとき true。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:crop a rdf:Property ;
+    rdfs:label "crop item"@en,
+        "作物項目"@ja ;
+    rdfs:comment "登録された作物名に対応する作物項目。一覧にない名前には付かない。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:dilution a rdf:Property ;
+    rdfs:label "dilution or dose"@en,
+        "希釈倍数・使用量"@ja ;
+    rdfs:comment "元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:dilutionMax a rdf:Property ;
+    rdfs:label "dilution or dose, maximum"@en,
+        "希釈倍数・使用量(最大)"@ja ;
+    rdfs:comment "元データの数値。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:dilutionMin a rdf:Property ;
+    rdfs:label "dilution or dose, minimum"@en,
+        "希釈倍数・使用量(最小)"@ja ;
+    rdfs:comment "元データの数値。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:dilutionUnitCode a rdf:Property ;
+    rdfs:label "dilution or dose, unit code"@en,
+        "希釈倍数・使用量(単位の番号)"@ja ;
+    rdfs:comment "元データの単位の番号。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:excludes a rdf:Property ;
+    rdfs:label "excludes"@en,
+        "除外する作物"@ja ;
+    rdfs:comment "「〜を除く」と書かれた作物項目。作物群のこともある。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:fumigationTemperature a rdf:Property ;
+    rdfs:label "fumigation temperature"@en,
+        "くん蒸温度"@ja ;
+    rdfs:comment "元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:fumigationTime a rdf:Property ;
+    rdfs:label "fumigation time"@en,
+        "くん蒸時間"@ja ;
+    rdfs:comment "元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:kind a rdf:Property ;
+    rdfs:label "kind of crop item"@en,
+        "項目の種類"@ja ;
+    rdfs:comment "作物項目が、基本の作物群・個別作物・除外付きなどのどれか。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:level a rdf:Property ;
+    rdfs:label "level"@en,
+        "段"@ja ;
+    rdfs:comment "0 は作物そのもの。数が大きいほど広い作物群を経由する。小さい段の登録が優先する。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:method a rdf:Property ;
+    rdfs:label "method of use"@en,
+        "使用方法"@ja ;
+    rdfs:comment "散布、土壌混和など。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:mixedWith a rdf:Property ;
+    rdfs:label "pesticide it is applied with"@en,
+        "適用農薬名称"@ja ;
+    rdfs:comment "展着剤などで、一緒に使う農薬の名称。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:needsReview a rdf:Property ;
+    rdfs:label "needs review"@en,
+        "確かめが要る"@ja ;
+    rdfs:comment "除外や条件、旧い作物群を経由するため、製品のラベルで確かめるべきとき true。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:pest a rdf:Property ;
+    rdfs:label "pest or weed"@en,
+        "病害虫・雑草"@ja ;
+    rdfs:comment "登録された名前に対応する病害虫・雑草。同じ名前が2つの番号を持つときは付かない。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:place a rdf:Property ;
+    rdfs:label "place"@en,
+        "適用場所"@ja ;
+    rdfs:comment "適用される場所。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:preHarvestDays a rdf:Property ;
+    rdfs:label "days before harvest"@en,
+        "収穫前日数"@ja ;
+    rdfs:comment "使用時期の文の全体が「収穫N日前まで」または「収穫前日まで」のときだけ付く日数。前日は 1。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:product a rdf:Property ;
+    rdfs:label "product"@en,
+        "製品"@ja ;
+    rdfs:comment "この適用情報が属する製品。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:productType a rdf:Property ;
+    rdfs:label "type of pesticide"@en,
+        "農薬の種類"@ja ;
+    rdfs:comment "有効成分と剤型による種類の名前。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:purpose a rdf:Property ;
+    rdfs:label "purpose"@en,
+        "使用目的"@ja ;
+    rdfs:comment "植物成長調整剤などの使用目的。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:registeredAs a rdf:Property ;
+    rdfs:label "registered as"@en,
+        "登録された作物名"@ja ;
+    rdfs:comment "登録に書かれた作物項目。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:registeredCropName a rdf:Property ;
+    rdfs:label "registered crop name"@en,
+        "登録された作物名(原文)"@ja ;
+    rdfs:comment "元データに書かれた作物名のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:registeredOn a rdf:Property ;
+    rdfs:label "date of registration"@en,
+        "登録年月日"@ja ;
+    rdfs:comment "製品が登録された日。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:registeredPestName a rdf:Property ;
+    rdfs:label "registered pest name"@en,
+        "登録された病害虫・雑草の名前(原文)"@ja ;
+    rdfs:comment "元データに書かれた名前のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:registrationNumber a rdf:Property ;
+    rdfs:label "registration number"@en,
+        "登録番号"@ja ;
+    rdfs:comment "農薬の登録番号。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:soil a rdf:Property ;
+    rdfs:label "soil"@en,
+        "適用土壌"@ja ;
+    rdfs:comment "適用される土壌。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:sprayVolume a rdf:Property ;
+    rdfs:label "spray volume"@en,
+        "散布液量"@ja ;
+    rdfs:comment "元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:sprayVolumeMax a rdf:Property ;
+    rdfs:label "spray volume, maximum"@en,
+        "散布液量(最大)"@ja ;
+    rdfs:comment "元データの数値。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:sprayVolumeMin a rdf:Property ;
+    rdfs:label "spray volume, minimum"@en,
+        "散布液量(最小)"@ja ;
+    rdfs:comment "元データの数値。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:sprayVolumeUnitCode a rdf:Property ;
+    rdfs:label "spray volume, unit code"@en,
+        "散布液量(単位の番号)"@ja ;
+    rdfs:comment "元データの単位の番号。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:targetCrop a rdf:Property ;
+    rdfs:label "target crop"@en,
+        "対象の作物"@ja ;
+    rdfs:comment "及ぶかどうかを見る、個別の作物。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:totalUseCount1 a rdf:Property ;
+    rdfs:label "total number of uses, ingredient 1"@en,
+        "総使用回数1"@ja ;
+    rdfs:comment "1番目の有効成分を含む農薬の総使用回数。元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:totalUseCount2 a rdf:Property ;
+    rdfs:label "total number of uses, ingredient 2"@en,
+        "総使用回数2"@ja ;
+    rdfs:comment "2番目の有効成分を含む農薬の総使用回数。元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:totalUseCount3 a rdf:Property ;
+    rdfs:label "total number of uses, ingredient 3"@en,
+        "総使用回数3"@ja ;
+    rdfs:comment "3番目の有効成分を含む農薬の総使用回数。元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:totalUseCount4 a rdf:Property ;
+    rdfs:label "total number of uses, ingredient 4"@en,
+        "総使用回数4"@ja ;
+    rdfs:comment "4番目の有効成分を含む農薬の総使用回数。元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:totalUseCount5 a rdf:Property ;
+    rdfs:label "total number of uses, ingredient 5"@en,
+        "総使用回数5"@ja ;
+    rdfs:comment "5番目の有効成分を含む農薬の総使用回数。元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:unresolvedExclusion a rdf:Property ;
+    rdfs:label "unresolved exclusion term"@en,
+        "解決できない除外の語"@ja ;
+    rdfs:comment "作物項目に対応づけられなかった、除外の語。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:usageTime a rdf:Property ;
+    rdfs:label "time of use"@en,
+        "使用時期"@ja ;
+    rdfs:comment "元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:use a rdf:Property ;
+    rdfs:label "use"@en,
+        "用途"@ja ;
+    rdfs:comment "殺虫剤、殺菌剤、除草剤など。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:useCount a rdf:Property ;
+    rdfs:label "number of uses of this product"@en,
+        "本剤の使用回数"@ja ;
+    rdfs:comment "元データの文のまま。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:zone a rdf:Property ;
+    rdfs:label "zone"@en,
+        "適用地帯"@ja ;
+    rdfs:comment "適用される地帯。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:QaItem a owl:Class ;
+    rdfs:label "Item of the official Q&A"@en,
+        "通知の Q&A の項目"@ja ;
+    rdfs:comment "読み方の根拠になる、通知の Q&A の項目。"@ja ;
+    rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> a owl:Ontology ;
+    dcterms:title "Vocabulary for reading pesticide registrations"@en,
+        "農薬登録の読み方の語彙"@ja .
+

@@ -1,0 +1,89 @@
+import csv
+import gzip
+import json
+from pathlib import Path
+
+from rdflib import RDF, Graph, Literal, Namespace, URIRef
+from rdflib.namespace import DCTERMS, VOID
+
+from noyaku.build_rdf import APPLICATIONS_FILE, REACH_FILE, write_dataset
+
+BASE = "https://example.org/n/"
+V = Namespace(BASE + "vocab#")
+COLUMNS = [
+    "登録番号",
+    "農薬の種類",
+    "農薬の名称",
+    "用途",
+    "登録年月日",
+    "作物名称",
+    "病害虫雑草",
+    "使用時期",
+]
+ROWS = [
+    [
+        "100",
+        "試験乳剤",
+        "しけん乳剤",
+        "殺虫剤",
+        "1948/10/20",
+        "なす",
+        "アブラムシ類",
+        "収穫7日前まで",
+    ],
+    ["100", "試験乳剤", "しけん乳剤", "殺虫剤", "1948/10/20", "野菜類", "アブラムシ類", "発生初期"],
+]
+
+
+def source_dir(tmp_path: Path) -> Path:
+    source = tmp_path / "source" / "2026-12-26"
+    source.mkdir(parents=True)
+    crops = [("200000000000000000", "野菜類"), ("200100000000010000", "なす")]
+    (source / "crops.json").write_text(
+        json.dumps([{"cropsNameCode": c, "cropsName": n, "synonymNames": []} for c, n in crops]),
+        encoding="utf-8",
+    )
+    (source / "pests.json").write_text(
+        json.dumps([{"pestsWeedCode": "00010001", "pestsName": "アブラムシ類"}]), encoding="utf-8"
+    )
+    with (source / "applications.csv").open("w", encoding="utf-8", newline="") as handle:
+        csv.writer(handle).writerows([COLUMNS, *ROWS])
+    return source
+
+
+def read_all(out: Path) -> Graph:
+    graph = Graph()
+    for path in sorted(out.glob("*.ttl")):
+        graph.parse(path, format="turtle")
+    for name in (REACH_FILE, APPLICATIONS_FILE):
+        with gzip.open(out / name, "rt", encoding="utf-8") as handle:
+            graph.parse(data=handle.read(), format="nt")
+    return graph
+
+
+def test_written_files_parse_and_the_description_counts_every_triple(tmp_path: Path) -> None:
+    out = tmp_path / "rdf"
+    counts = write_dataset(source_dir(tmp_path), out, BASE)
+    graph = read_all(out)
+    dataset = URIRef(BASE + "dataset/2026-12-26")
+    assert (dataset, RDF.type, VOID.Dataset) in graph
+    assert (dataset, DCTERMS.issued, None) in graph
+    assert (
+        dataset,
+        DCTERMS.license,
+        URIRef("https://creativecommons.org/licenses/by/4.0/"),
+    ) in graph
+    assert (dataset, DCTERMS.source, URIRef("https://pesticide.maff.go.jp/")) in graph
+    data_triples = sum(count for name, count in counts.items() if name != "dataset.ttl")
+    assert (dataset, VOID.triples, Literal(data_triples)) in graph
+    assert len(set(graph.subjects(RDF.type, V.Application))) == 2
+    assert len(set(graph.subjects(RDF.type, V.Reach))) == 2
+
+
+def test_writing_twice_gives_identical_bytes(tmp_path: Path) -> None:
+    source = source_dir(tmp_path)
+    first, second = tmp_path / "first", tmp_path / "second"
+    write_dataset(source, first, BASE)
+    write_dataset(source, second, BASE)
+    for path in sorted(first.iterdir()):
+        assert path.read_bytes() == (second / path.name).read_bytes(), path.name

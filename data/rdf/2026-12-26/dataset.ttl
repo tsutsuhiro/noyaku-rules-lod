@@ -1,0 +1,23 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> a void:Dataset ;
+    dcterms:conformsTo <https://www.digital.go.jp/resources/open_data/public_data_license_v1.0> ;
+    dcterms:description "「農薬登録情報提供システム」(農林水産省)の情報を編集・加工して作成したもの。農林水産省が作成・保証したものではない。示すのは登録上の根拠で、使用の可否ではない。使うときは製品のラベルで確かめること。"@ja ;
+    dcterms:issued "2026-12-26"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://pesticide.maff.go.jp/> ;
+    dcterms:title "農薬登録の内容と読み方の規則(2026-12-26 時点)"@ja ;
+    void:dataDump <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/applications.nt.gz>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/crops.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/pests.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/products.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/reach.nt.gz>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/vocab.ttl> ;
+    void:triples 1985673 ;
+    void:uriSpace "https://tsutsuhiro.github.io/noyaku-rules-lod/" ;
+    void:vocabulary <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
+    prov:wasDerivedFrom <https://pesticide.maff.go.jp/> .
+

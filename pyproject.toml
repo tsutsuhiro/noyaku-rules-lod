@@ -3,7 +3,9 @@ name = "noyaku"
 version = "0.1.0"
 description = "農薬登録を「読む規則」ごと開く: 作物体系・規則・適用情報の Linked Open Data"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "rdflib>=7.6.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
@@ -17,6 +19,7 @@ packages = ["src/noyaku"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = ["ignore:Code. _mock_name is not defined in namespace XSD:UserWarning"]
 
 [tool.ruff]
 line-length = 100
