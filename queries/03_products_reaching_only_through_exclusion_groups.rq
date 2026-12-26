@@ -9,13 +9,13 @@ SELECT ?number ?productName (COUNT(DISTINCT ?application) AS ?rows) WHERE {
   VALUES ?cropName { "ブロッコリー"@ja }
   ?crop skos:prefLabel ?cropName .
   ?reach nrl:targetCrop ?crop ; nrl:covers true ; nrl:registeredAs ?item ;
-         nrl:basis <https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group-with-exclusion> .
+         nrl:basis nrl:basis-group-with-exclusion .
   ?application nrl:crop ?item ; nrl:product ?product .
   ?product nrl:registrationNumber ?number ; skos:prefLabel ?productName .
   FILTER NOT EXISTS {
     ?other nrl:product ?product ; nrl:crop ?otherItem .
     ?otherReach nrl:targetCrop ?crop ; nrl:covers true ; nrl:registeredAs ?otherItem ; nrl:basis ?otherBasis .
-    FILTER (?otherBasis != <https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group-with-exclusion>)
+    FILTER (?otherBasis != nrl:basis-group-with-exclusion)
   }
 }
 GROUP BY ?number ?productName

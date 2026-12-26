@@ -61,7 +61,7 @@ def _write_sorted_ntriples(triples: Iterable[Triple], path: Path) -> int:
     return len(lines)
 
 
-def _describe(uris: Uris, snapshot: str, counts: dict[str, int]) -> Graph:
+def describe(uris: Uris, snapshot: str, counts: dict[str, int]) -> Graph:
     graph = Graph()
     graph.bind("void", VOID)
     graph.bind("dcterms", DCTERMS)
@@ -100,7 +100,7 @@ def write_dataset(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str
             build_applications(uris, master, pests, rows), out / APPLICATIONS_FILE
         ),
     }
-    description = _describe(uris, source.name, counts)
+    description = describe(uris, source.name, counts)
     counts[DESCRIPTION_FILE] = _write_turtle(description, out / DESCRIPTION_FILE)
     counts[SHAPES_FILE] = _write_turtle(build_shapes(uris), out / SHAPES_FILE)
     return counts

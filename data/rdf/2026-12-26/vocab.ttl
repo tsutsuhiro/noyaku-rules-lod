@@ -5,126 +5,6 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/base-of-alias> a skos:Concept ;
-    skos:prefLabel "作物名の登録(別名に及ぶ)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/direct> a skos:Concept ;
-    skos:prefLabel "直接登録"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/direct-with-condition> a skos:Concept ;
-    skos:prefLabel "直接登録(条件付き)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/excluded> a skos:Concept ;
-    skos:prefLabel "除外に該当"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/former-class> a skos:Concept ;
-    skos:prefLabel "旧分類の作物群経由"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group> a skos:Concept ;
-    skos:prefLabel "作物群経由(基本)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group-with-condition> a skos:Concept ;
-    skos:prefLabel "作物群経由(条件付き)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/group-with-exclusion> a skos:Concept ;
-    skos:prefLabel "作物群経由(除外付き・除外に該当せず)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/mutual-alias> a skos:Concept ;
-    skos:prefLabel "別名の登録(相互に及ぶ)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/not-extended> a skos:Concept ;
-    skos:prefLabel "別名・品種名での登録(及ばない)"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/old-group> a skos:Concept ;
-    skos:prefLabel "旧作物群経由"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/basis/uninterpreted> a skos:Concept ;
-    skos:prefLabel "解釈未確定"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/alias> a skos:Concept ;
-    skos:definition "別名、廃止された作物群、品種名など。"@ja ;
-    skos:prefLabel "別名・旧作物群・品種"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/base-crop> a skos:Concept ;
-    skos:definition "個別の作物そのもの。"@ja ;
-    skos:prefLabel "基本の個別作物"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/base-group> a skos:Concept ;
-    skos:definition "作物群そのもの。"@ja ;
-    skos:prefLabel "基本の作物群"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/condition> a skos:Concept ;
-    skos:definition "栽培条件などが付いたもの。"@ja ;
-    skos:prefLabel "条件付き"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/condition-and-exclusion> a skos:Concept ;
-    skos:definition "条件と除外の両方が付いたもの。"@ja ;
-    skos:prefLabel "条件と除外付き"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/exclusion> a skos:Concept ;
-    skos:definition "作物群から、名指しした作物を除いたもの。"@ja ;
-    skos:prefLabel "除外付き"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/kind/uninterpreted> a skos:Concept ;
-    skos:definition "名前の読み方を決められないもの。及ぶとは扱わない。"@ja ;
-    skos:prefLabel "解釈未確定"@ja .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/principle> a nrl:QaItem ;
-    rdfs:label "Q&A 基本的な考え方"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q1> a nrl:QaItem ;
-    rdfs:label "Q1"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q10> a nrl:QaItem ;
-    rdfs:label "Q10"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q11> a nrl:QaItem ;
-    rdfs:label "Q11"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q12> a nrl:QaItem ;
-    rdfs:label "Q12"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q13> a nrl:QaItem ;
-    rdfs:label "Q13"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q2> a nrl:QaItem ;
-    rdfs:label "Q2"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q3> a nrl:QaItem ;
-    rdfs:label "Q3"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q4> a nrl:QaItem ;
-    rdfs:label "Q4"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q5> a nrl:QaItem ;
-    rdfs:label "Q5"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q6> a nrl:QaItem ;
-    rdfs:label "Q6"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q7> a nrl:QaItem ;
-    rdfs:label "Q7"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q8> a nrl:QaItem ;
-    rdfs:label "Q8"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/qa/q9> a nrl:QaItem ;
-    rdfs:label "Q9"@ja ;
-    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
-
 nrl:Application a owl:Class ;
     rdfs:label "Registered application"@en,
         "適用情報"@ja ;
@@ -172,6 +52,42 @@ nrl:basis a rdf:Property ;
         "根拠"@ja ;
     rdfs:comment "及ぶ、または及ばないと読む根拠の種類。"@ja ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:basis-base-of-alias a skos:Concept ;
+    skos:prefLabel "作物名の登録(別名に及ぶ)"@ja .
+
+nrl:basis-direct a skos:Concept ;
+    skos:prefLabel "直接登録"@ja .
+
+nrl:basis-direct-with-condition a skos:Concept ;
+    skos:prefLabel "直接登録(条件付き)"@ja .
+
+nrl:basis-excluded a skos:Concept ;
+    skos:prefLabel "除外に該当"@ja .
+
+nrl:basis-former-class a skos:Concept ;
+    skos:prefLabel "旧分類の作物群経由"@ja .
+
+nrl:basis-group a skos:Concept ;
+    skos:prefLabel "作物群経由(基本)"@ja .
+
+nrl:basis-group-with-condition a skos:Concept ;
+    skos:prefLabel "作物群経由(条件付き)"@ja .
+
+nrl:basis-group-with-exclusion a skos:Concept ;
+    skos:prefLabel "作物群経由(除外付き・除外に該当せず)"@ja .
+
+nrl:basis-mutual-alias a skos:Concept ;
+    skos:prefLabel "別名の登録(相互に及ぶ)"@ja .
+
+nrl:basis-not-extended a skos:Concept ;
+    skos:prefLabel "別名・品種名での登録(及ばない)"@ja .
+
+nrl:basis-old-group a skos:Concept ;
+    skos:prefLabel "旧作物群経由"@ja .
+
+nrl:basis-uninterpreted a skos:Concept ;
+    skos:prefLabel "解釈未確定"@ja .
 
 nrl:condition a rdf:Property ;
     rdfs:label "condition"@en,
@@ -239,6 +155,34 @@ nrl:kind a rdf:Property ;
     rdfs:comment "作物項目が、基本の作物群・個別作物・除外付きなどのどれか。"@ja ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
 
+nrl:kind-alias a skos:Concept ;
+    skos:definition "別名、廃止された作物群、品種名など。"@ja ;
+    skos:prefLabel "別名・旧作物群・品種"@ja .
+
+nrl:kind-base-crop a skos:Concept ;
+    skos:definition "個別の作物そのもの。"@ja ;
+    skos:prefLabel "基本の個別作物"@ja .
+
+nrl:kind-base-group a skos:Concept ;
+    skos:definition "作物群そのもの。"@ja ;
+    skos:prefLabel "基本の作物群"@ja .
+
+nrl:kind-condition a skos:Concept ;
+    skos:definition "栽培条件などが付いたもの。"@ja ;
+    skos:prefLabel "条件付き"@ja .
+
+nrl:kind-condition-and-exclusion a skos:Concept ;
+    skos:definition "条件と除外の両方が付いたもの。"@ja ;
+    skos:prefLabel "条件と除外付き"@ja .
+
+nrl:kind-exclusion a skos:Concept ;
+    skos:definition "作物群から、名指しした作物を除いたもの。"@ja ;
+    skos:prefLabel "除外付き"@ja .
+
+nrl:kind-uninterpreted a skos:Concept ;
+    skos:definition "名前の読み方を決められないもの。及ぶとは扱わない。"@ja ;
+    skos:prefLabel "解釈未確定"@ja .
+
 nrl:level a rdf:Property ;
     rdfs:label "level"@en,
         "段"@ja ;
@@ -298,6 +242,62 @@ nrl:purpose a rdf:Property ;
         "使用目的"@ja ;
     rdfs:comment "植物成長調整剤などの使用目的。"@ja ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
+
+nrl:qa-principle a nrl:QaItem ;
+    rdfs:label "Q&A 基本的な考え方"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q1 a nrl:QaItem ;
+    rdfs:label "Q1"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q10 a nrl:QaItem ;
+    rdfs:label "Q10"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q11 a nrl:QaItem ;
+    rdfs:label "Q11"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q12 a nrl:QaItem ;
+    rdfs:label "Q12"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q13 a nrl:QaItem ;
+    rdfs:label "Q13"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q2 a nrl:QaItem ;
+    rdfs:label "Q2"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q3 a nrl:QaItem ;
+    rdfs:label "Q3"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q4 a nrl:QaItem ;
+    rdfs:label "Q4"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q5 a nrl:QaItem ;
+    rdfs:label "Q5"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q6 a nrl:QaItem ;
+    rdfs:label "Q6"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q7 a nrl:QaItem ;
+    rdfs:label "Q7"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q8 a nrl:QaItem ;
+    rdfs:label "Q8"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
+
+nrl:qa-q9 a nrl:QaItem ;
+    rdfs:label "Q9"@ja ;
+    dcterms:isPartOf <https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf> .
 
 nrl:registeredAs a rdf:Property ;
     rdfs:label "registered as"@en,

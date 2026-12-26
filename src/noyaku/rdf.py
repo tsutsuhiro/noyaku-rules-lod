@@ -2,6 +2,9 @@
 
 URI は、元データが持つ番号(作物コード、病害虫コード、登録番号)から作る。
 適用情報の行には番号がないので、行の内容から作る。内容が同じなら、いつ作っても同じ URI になる。
+
+文書になるのは、作物項目・病害虫雑草・製品・語彙・データの説明。
+適用情報は製品の文書の中、登録の及び方は対象の作物の文書の中の項目(# 付きの URI)にする。
 """
 
 import hashlib
@@ -72,7 +75,7 @@ class Uris:
 
     @property
     def crop_scheme(self) -> URIRef:
-        return URIRef(self.base + "crop")
+        return URIRef(self.base + "crop/")
 
     def crop(self, code: str) -> URIRef:
         return URIRef(f"{self.base}crop/{code}")
@@ -84,20 +87,23 @@ class Uris:
         return URIRef(f"{self.base}product/{number}")
 
     def application(self, identifier: str) -> URIRef:
-        return URIRef(f"{self.base}application/{identifier}")
+        """適用情報は、製品の文書の中の1項目。"""
+        number, digest = identifier.split("-")
+        return URIRef(f"{self.base}product/{number}#a-{digest}")
 
     def reach(self, registered: str, target: str) -> URIRef:
-        return URIRef(f"{self.base}reach/{registered}-{target}")
+        """登録の及び方は、対象の作物の文書の中の1項目。"""
+        return URIRef(f"{self.base}crop/{target}#reach-{registered}")
 
     def kind(self, label: str) -> URIRef:
-        return URIRef(f"{self.base}kind/{KIND_SLUGS[label]}")
+        return self.vocab[f"kind-{KIND_SLUGS[label]}"]
 
     def basis(self, label: str) -> URIRef:
-        return URIRef(f"{self.base}basis/{BASIS_SLUGS[label]}")
+        return self.vocab[f"basis-{BASIS_SLUGS[label]}"]
 
     def qa(self, ref: str) -> URIRef:
         matched = _QA_ITEM.fullmatch(ref)
-        return URIRef(f"{self.base}qa/{'q' + matched.group(1) if matched else 'principle'}")
+        return self.vocab[f"qa-{'q' + matched.group(1) if matched else 'principle'}"]
 
 
 def _ja(text: str) -> Literal:

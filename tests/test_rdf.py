@@ -127,6 +127,15 @@ def test_unknown_crop_name_is_kept_as_text_without_a_link() -> None:
     assert not any(s == node and p == V.preHarvestDays for s, p, _ in triples)
 
 
+def test_applications_and_reaches_live_inside_the_document_of_their_product_or_crop() -> None:
+    assert str(U.application("100-0123456789ab")) == BASE + "product/100#a-0123456789ab"
+    assert str(U.reach(VEGETABLES, EGGPLANT)) == f"{BASE}crop/{EGGPLANT}#reach-{VEGETABLES}"
+    assert str(U.kind("除外付き")) == BASE + "vocab#kind-exclusion"
+    assert str(U.basis("除外に該当")) == BASE + "vocab#basis-excluded"
+    assert str(U.qa("Q6")) == BASE + "vocab#qa-q6"
+    assert str(U.qa("Q&A 基本的な考え方")) == BASE + "vocab#qa-principle"
+
+
 def test_pest_name_with_two_codes_is_kept_as_text_without_a_link() -> None:
     pests = [*PESTS, {"pestsWeedCode": "00010002", "pestsName": "アブラムシ類"}]
     rows = [row()]
