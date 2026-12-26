@@ -8,18 +8,22 @@
 """
 
 import json
+import shutil
 import sys
 from collections import defaultdict
 from collections.abc import Iterable
 from html import escape
+from importlib import resources
 from pathlib import Path
 from typing import Any
 
 from rdflib import RDF, RDFS, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
+from noyaku import crops as crop_kinds
 from noyaku.build_rdf import describe, write_dataset
 from noyaku.rdf import (
+    BASIS_SLUGS,
     DEFAULT_BASE,
     SOURCE_SYSTEM,
     Triple,
@@ -34,6 +38,7 @@ from noyaku.rdf import (
 from noyaku.source_files import load_crop_master, read_applications
 
 SITE_TITLE = "農薬登録の内容と読み方の規則"
+WEB_FILES = ("check.html", "check.js", "judge.js")
 NOTICE = (
     "「農薬登録情報提供システム」(農林水産省)の情報を編集・加工して作成したものです。"
     "農林水産省が作成・保証したものではありません。"
@@ -245,6 +250,8 @@ def _index_page(site: Site, snapshot: str, counts: dict[str, int]) -> str:
         f'<title>{SITE_TITLE}</title><link rel="stylesheet" href="style.css"></head><body>'
         f"<h1>{SITE_TITLE}</h1><p>{snapshot} 時点。</p>"
         f'<p class="notice">{NOTICE}</p>'
+        '<h2>引く</h2><ul><li><a href="check.html">'
+        "製品と作物を入れて、登録の根拠を引く</a></li></ul>"
         f"<h2>一覧</h2><ul>{lists}</ul><h2>語彙とデータの説明</h2><ul>{examples}</ul>"
         f"<h2>まとめて読むファイル</h2><table><tr><th>ファイル</th><th>トリプル数</th></tr>"
         f"{dumps}</table>"
@@ -266,6 +273,44 @@ def _listing_page(site: Site, kind: str, label: str) -> str:
         f'</head><body><nav><a href="../index.html">{SITE_TITLE}</a></nav>'
         f"<h1>{label}の一覧</h1><ul>{rows}</ul></body></html>"
     )
+
+
+def json_ld_context(uris: Uris) -> dict[str, str]:
+    return {
+        "@language": "ja",
+        "nrl": str(uris.vocab),
+        "skos": str(SKOS),
+        "dcterms": str(DCTERMS),
+        "rdfs": str(RDFS),
+        "owl": "http://www.w3.org/2002/07/owl#",
+        "void": "http://rdfs.org/ns/void#",
+        "prov": "http://www.w3.org/ns/prov#",
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+    }
+
+
+def _write_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def _write_lookup_screen(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
+    """製品と作物を1組入れて登録の根拠を引く画面と、その入力の候補。"""
+    products = sorted(
+        {(row["登録番号"], row["農薬の名称"]) for row in rows}, key=lambda p: int(p[0])
+    )
+    targets = [
+        (crop.code, crop.name)
+        for crop in master.crops
+        if master.kind(crop.code) == crop_kinds.KIND_BASE_CROP
+    ]
+    _write_json(out / "index" / "products.json", products)
+    _write_json(out / "index" / "crops.json", targets)
+    basis = {f"basis-{slug}": label for label, slug in BASIS_SLUGS.items()}
+    _write_json(out / "index" / "site.json", {"base": uris.base, "basis": basis})
+    for name in WEB_FILES:
+        with resources.as_file(resources.files("noyaku").joinpath("web", name)) as path:
+            shutil.copyfile(path, out / name)
 
 
 def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, int]:
@@ -302,7 +347,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
             graph.serialize(format="turtle"), encoding="utf-8"
         )
         target.with_name(target.name + ".jsonld").write_text(
-            graph.serialize(format="json-ld", auto_compact=True), encoding="utf-8"
+            graph.serialize(format="json-ld", context=json_ld_context(uris)), encoding="utf-8"
         )
         target.with_name(target.name + ".html").write_text(
             site.page(subject, triples), encoding="utf-8"
@@ -313,6 +358,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         (out / kind / "index.html").write_text(_listing_page(site, kind, label), encoding="utf-8")
     (out / "index.html").write_text(_index_page(site, snapshot, counts), encoding="utf-8")
     (out / "style.css").write_text(STYLE, encoding="utf-8")
+    _write_lookup_screen(uris, master, rows, out)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     return dict(written)
 

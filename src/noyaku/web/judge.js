@@ -1,0 +1,77 @@
+// 公開している JSON-LD(製品の文書と、作物の文書)だけを使って、
+// ある製品の登録行を、ある作物について読む。
+//
+// 及ぶ行が複数の段にあるとき、いちばん個別の段の登録内容に従う(通知 Q&A の Q3、Q7)。
+// 段を製品の全行で比べる読み(製品単位)と、同じ病害虫雑草の行どうしで比べる読み(病害虫単位)の
+// 両方を返す。2つの読みで結果が違う行は、どちらとも決めない。
+
+export const STATUS_APPLIES = "この登録内容に従う";
+export const STATUS_OVERRIDDEN = "より個別の登録が優先";
+export const STATUS_EXCLUDED = "除外に該当";
+export const STATUS_NOT_EXTENDED = "及ばない";
+export const STATUS_UNINTERPRETED = "解釈未確定";
+
+const NOT_COVERING = {
+  "basis-excluded": STATUS_EXCLUDED,
+  "basis-not-extended": STATUS_NOT_EXTENDED,
+  "basis-uninterpreted": STATUS_UNINTERPRETED,
+};
+
+const list = (value) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);
+const idOf = (value) => (value && typeof value === "object" ? value["@id"] : undefined);
+const text = (value) => (value && typeof value === "object" ? value["@value"] : value);
+const localName = (id) => id.slice(id.indexOf(":") + 1).split("#").pop();
+
+function nodes(document, type) {
+  return list(document["@graph"]).filter((node) => list(node["@type"]).includes(type));
+}
+
+function statuses(rows, keyOf) {
+  const best = new Map();
+  for (const row of rows) {
+    if (row.covers) best.set(keyOf(row), Math.min(best.get(keyOf(row)) ?? row.level, row.level));
+  }
+  return rows.map((row) => {
+    if (!row.covers) return NOT_COVERING[row.basis] ?? STATUS_UNINTERPRETED;
+    return row.level > best.get(keyOf(row)) ? STATUS_OVERRIDDEN : STATUS_APPLIES;
+  });
+}
+
+// 製品の文書と作物の文書から、その作物に関係する登録行を返す。関係しない行は返さない。
+export function judge(productDocument, cropDocument, cropUri) {
+  const reaches = new Map();
+  for (const reach of nodes(cropDocument, "nrl:Reach")) {
+    if (idOf(reach["nrl:targetCrop"]) === cropUri) reaches.set(idOf(reach["nrl:registeredAs"]), reach);
+  }
+  const rows = [];
+  for (const application of nodes(productDocument, "nrl:Application")) {
+    const reach = reaches.get(idOf(application["nrl:crop"]));
+    if (!reach) continue;
+    rows.push({
+      id: application["@id"],
+      reachId: reach["@id"],
+      registeredCropName: text(application["nrl:registeredCropName"]),
+      pestName: text(application["nrl:registeredPestName"]) ?? "",
+      basis: localName(idOf(reach["nrl:basis"])),
+      covers: reach["nrl:covers"] === true,
+      level: reach["nrl:level"],
+      needsReview: reach["nrl:needsReview"] === true,
+      basedOn: list(reach["nrl:basedOn"]).map((item) => localName(idOf(item))),
+      application,
+    });
+  }
+  const strict = statuses(rows, () => "");
+  const perPest = statuses(rows, (row) => row.pestName);
+  return rows.map((row, index) => ({ ...row, strict: strict[index], perPest: perPest[index] }));
+}
+
+// 画面に出す1行ぶんの結論。確信が持てないときは「要確認」にする。
+export function conclusion(rows) {
+  if (rows.length === 0) return "登録上の根拠が見つかりません";
+  const applying = rows.filter((row) => row.strict === STATUS_APPLIES || row.perPest === STATUS_APPLIES);
+  const undecided = rows.some((row) => row.strict === STATUS_UNINTERPRETED);
+  if (applying.length === 0) return undecided ? "要確認" : "登録上の根拠が見つかりません";
+  const unsure = undecided || rows.some((row) => row.strict !== row.perPest);
+  const reviewed = applying.some((row) => row.needsReview);
+  return unsure || reviewed ? "要確認" : "登録上の根拠があります";
+}
