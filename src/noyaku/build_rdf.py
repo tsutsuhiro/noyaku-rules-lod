@@ -24,6 +24,7 @@ from noyaku.rdf import (
     build_pests,
     build_products,
     build_reach,
+    build_shapes,
     build_vocabulary,
 )
 from noyaku.source_files import load_crop_master, read_applications
@@ -31,6 +32,7 @@ from noyaku.source_files import load_crop_master, read_applications
 REACH_FILE = "reach.nt.gz"
 APPLICATIONS_FILE = "applications.nt.gz"
 DESCRIPTION_FILE = "dataset.ttl"
+SHAPES_FILE = "shapes.ttl"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 TERMS_OF_SOURCE = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
 TITLE = "農薬登録の内容と読み方の規則"
@@ -100,6 +102,7 @@ def write_dataset(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str
     }
     description = _describe(uris, source.name, counts)
     counts[DESCRIPTION_FILE] = _write_turtle(description, out / DESCRIPTION_FILE)
+    counts[SHAPES_FILE] = _write_turtle(build_shapes(uris), out / SHAPES_FILE)
     return counts
 
 

@@ -1,0 +1,20 @@
+# 同じ製品・同じ病害虫雑草について、作物そのものの登録と作物群の登録の両方があり、
+# 収穫前日数が違う組。個別の登録が優先するので、作物群の行の日数を読むと誤る。
+# 2026-12-26 時点では、全部の作物を通して3組(下の2つの作物)。日数が付くのは、使用時期の文の全体が
+# 「収穫N日前まで」「収穫前日まで」の行だけなので、ほかの書き方の行どうしの違いは、ここには出ない。
+# 読むファイル: 全部
+PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?cropName ?number ?productName ?pestName ?ownDays ?groupName ?groupDays WHERE {
+  VALUES ?cropName { "畑わさび"@ja "はまぼうふう(葉)"@ja }
+  ?crop skos:prefLabel ?cropName .
+  ?own nrl:crop ?crop ; nrl:product ?product ; nrl:registeredPestName ?pestName ; nrl:preHarvestDays ?ownDays .
+  ?viaGroup nrl:product ?product ; nrl:registeredPestName ?pestName ; nrl:preHarvestDays ?groupDays ;
+            nrl:crop ?item ; nrl:registeredCropName ?groupName .
+  ?reach nrl:registeredAs ?item ; nrl:targetCrop ?crop ; nrl:covers true ; nrl:level ?level .
+  FILTER (?level > 0 && ?ownDays != ?groupDays)
+  ?product nrl:registrationNumber ?number ; skos:prefLabel ?productName .
+}
+ORDER BY xsd:integer(?number) ?pestName

@@ -1,0 +1,16 @@
+# ある作物に、どの登録名での登録が及ぶか。根拠の種類と、広さの段つき。
+# 読むファイル: crops.ttl、vocab.ttl、reach.nt.gz
+PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?registeredName ?basis ?level ?needsReview WHERE {
+  VALUES ?cropName { "ブロッコリー"@ja }
+  ?crop skos:prefLabel ?cropName .
+  ?reach nrl:targetCrop ?crop ;
+         nrl:covers true ;
+         nrl:registeredAs/skos:prefLabel ?registeredName ;
+         nrl:basis/skos:prefLabel ?basis ;
+         nrl:level ?level ;
+         nrl:needsReview ?needsReview .
+}
+ORDER BY ?level ?registeredName

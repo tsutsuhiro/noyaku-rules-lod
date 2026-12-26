@@ -8,6 +8,7 @@ import hashlib
 import re
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from importlib import resources
 from typing import Any
 
 from rdflib import OWL, RDF, RDFS, Graph, Literal, Namespace, URIRef
@@ -302,6 +303,13 @@ def build_vocabulary(uris: Uris) -> Graph:
         graph.add((uris.qa(ref), RDFS.label, _ja(ref)))
         graph.add((uris.qa(ref), DCTERMS.isPartOf, URIRef(QA_DOCUMENT)))
     return graph
+
+
+def build_shapes(uris: Uris) -> Graph:
+    """データが満たすべき形(SHACL)。"""
+    template = resources.files("noyaku").joinpath("shapes.ttl").read_text(encoding="utf-8")
+    text = template.replace("{vocab}", str(uris.vocab)).replace("{base}", uris.base)
+    return Graph().parse(data=text, format="turtle")
 
 
 def build_crops(uris: Uris, master: CropMaster) -> Graph:

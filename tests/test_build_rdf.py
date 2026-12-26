@@ -74,7 +74,7 @@ def test_written_files_parse_and_the_description_counts_every_triple(tmp_path: P
         URIRef("https://creativecommons.org/licenses/by/4.0/"),
     ) in graph
     assert (dataset, DCTERMS.source, URIRef("https://pesticide.maff.go.jp/")) in graph
-    data_triples = sum(count for name, count in counts.items() if name != "dataset.ttl")
+    data_triples = sum(c for name, c in counts.items() if name not in ("dataset.ttl", "shapes.ttl"))
     assert (dataset, VOID.triples, Literal(data_triples)) in graph
     assert len(set(graph.subjects(RDF.type, V.Application))) == 2
     assert len(set(graph.subjects(RDF.type, V.Reach))) == 2

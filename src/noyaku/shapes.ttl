@@ -1,0 +1,54 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix nrl: <{vocab}> .
+@prefix shape: <{base}shape/> .
+
+shape:CropItem a sh:NodeShape ;
+    sh:targetClass nrl:CropItem ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]{18}$" ] ;
+    sh:property [ sh:path nrl:kind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path skos:broader ; sh:maxCount 1 ; sh:class nrl:CropItem ] ;
+    sh:property [ sh:path nrl:baseItem ; sh:maxCount 1 ; sh:class nrl:CropItem ] ;
+    sh:property [ sh:path nrl:excludes ; sh:class nrl:CropItem ] ;
+    sh:property [ sh:path nrl:condition ; sh:datatype rdf:langString ] .
+
+shape:Pest a sh:NodeShape ;
+    sh:targetClass nrl:Pest ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]{8}$" ] .
+
+shape:Product a sh:NodeShape ;
+    sh:targetClass nrl:Product ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path nrl:registrationNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]+$" ] ;
+    sh:property [ sh:path nrl:productType ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path nrl:use ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path nrl:registeredOn ; sh:maxCount 1 ; sh:datatype xsd:date ] .
+
+shape:Reach a sh:NodeShape ;
+    sh:targetClass nrl:Reach ;
+    sh:property [ sh:path nrl:registeredAs ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nrl:CropItem ] ;
+    sh:property [ sh:path nrl:targetCrop ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nrl:CropItem ] ;
+    sh:property [ sh:path nrl:basis ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] ;
+    sh:property [ sh:path nrl:covers ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path nrl:level ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path nrl:needsReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path nrl:basedOn ; sh:class nrl:QaItem ] .
+
+shape:Application a sh:NodeShape ;
+    sh:targetClass nrl:Application ;
+    sh:property [ sh:path nrl:product ; sh:minCount 1 ; sh:maxCount 1 ; sh:class nrl:Product ] ;
+    sh:property [ sh:path nrl:registeredCropName ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path nrl:crop ; sh:maxCount 1 ; sh:class nrl:CropItem ] ;
+    sh:property [ sh:path nrl:registeredPestName ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path nrl:pest ; sh:maxCount 1 ; sh:class nrl:Pest ] ;
+    sh:property [ sh:path nrl:usageTime ; sh:maxCount 1 ; sh:datatype rdf:langString ] ;
+    sh:property [ sh:path nrl:preHarvestDays ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path nrl:dilutionMin ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path nrl:dilutionMax ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path nrl:sprayVolumeMin ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path nrl:sprayVolumeMax ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path nrl:useCount ; sh:maxCount 1 ; sh:datatype rdf:langString ] .

@@ -1,0 +1,14 @@
+# ある作物を含む作物群の名前なのに、その作物には及ばない登録名(「〜を除く」に当たるもの)。
+# 読むファイル: crops.ttl、vocab.ttl、reach.nt.gz
+PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?registeredName ?basis WHERE {
+  VALUES ?cropName { "ブロッコリー"@ja }
+  ?crop skos:prefLabel ?cropName .
+  ?reach nrl:targetCrop ?crop ;
+         nrl:covers false ;
+         nrl:registeredAs/skos:prefLabel ?registeredName ;
+         nrl:basis/skos:prefLabel ?basis .
+}
+ORDER BY ?basis ?registeredName

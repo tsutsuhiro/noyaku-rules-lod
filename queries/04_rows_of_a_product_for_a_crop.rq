@@ -1,0 +1,18 @@
+# ある製品の登録行のうち、ある作物に関係するものを、根拠と段つきで並べる。
+# 段(level)がいちばん小さい行が、より個別の登録。
+# 読むファイル: 全部
+PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?level ?basis ?covers ?registeredName ?pestName ?usageTime ?useCount WHERE {
+  VALUES (?number ?cropName) { ("24000" "ブロッコリー"@ja) }
+  ?product nrl:registrationNumber ?number .
+  ?crop skos:prefLabel ?cropName .
+  ?application nrl:product ?product ; nrl:crop ?item ; nrl:registeredCropName ?registeredName .
+  ?reach nrl:registeredAs ?item ; nrl:targetCrop ?crop ;
+         nrl:basis/skos:prefLabel ?basis ; nrl:covers ?covers ; nrl:level ?level .
+  OPTIONAL { ?application nrl:registeredPestName ?pestName }
+  OPTIONAL { ?application nrl:usageTime ?usageTime }
+  OPTIONAL { ?application nrl:useCount ?useCount }
+}
+ORDER BY ?level ?registeredName ?pestName

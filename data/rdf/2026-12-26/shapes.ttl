@@ -1,0 +1,137 @@
+@prefix nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://tsutsuhiro.github.io/noyaku-rules-lod/shape/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:Application a sh:NodeShape ;
+    sh:property [ sh:class nrl:Product ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:product ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:registeredCropName ],
+        [ sh:class nrl:CropItem ;
+            sh:maxCount 1 ;
+            sh:path nrl:crop ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path nrl:registeredPestName ],
+        [ sh:class nrl:Pest ;
+            sh:maxCount 1 ;
+            sh:path nrl:pest ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path nrl:usageTime ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path nrl:preHarvestDays ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path nrl:dilutionMin ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path nrl:dilutionMax ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path nrl:sprayVolumeMin ],
+        [ sh:datatype xsd:decimal ;
+            sh:maxCount 1 ;
+            sh:path nrl:sprayVolumeMax ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:path nrl:useCount ] ;
+    sh:targetClass nrl:Application .
+
+shape:CropItem a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:notation ;
+            sh:pattern "^[0-9]{18}$" ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:kind ],
+        [ sh:class nrl:CropItem ;
+            sh:maxCount 1 ;
+            sh:path skos:broader ],
+        [ sh:class nrl:CropItem ;
+            sh:maxCount 1 ;
+            sh:path nrl:baseItem ],
+        [ sh:class nrl:CropItem ;
+            sh:path nrl:excludes ],
+        [ sh:datatype rdf:langString ;
+            sh:path nrl:condition ] ;
+    sh:targetClass nrl:CropItem .
+
+shape:Pest a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:notation ;
+            sh:pattern "^[0-9]{8}$" ] ;
+    sh:targetClass nrl:Pest .
+
+shape:Product a sh:NodeShape ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path skos:prefLabel ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:registrationNumber ;
+            sh:pattern "^[0-9]+$" ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:productType ],
+        [ sh:datatype rdf:langString ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:use ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path nrl:registeredOn ] ;
+    sh:targetClass nrl:Product .
+
+shape:Reach a sh:NodeShape ;
+    sh:property [ sh:class nrl:CropItem ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:registeredAs ],
+        [ sh:class nrl:CropItem ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:targetCrop ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:basis ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:covers ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path nrl:level ],
+        [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path nrl:needsReview ],
+        [ sh:class nrl:QaItem ;
+            sh:path nrl:basedOn ] ;
+    sh:targetClass nrl:Reach .
+
