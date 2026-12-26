@@ -1,0 +1,93 @@
+import re
+from pathlib import Path
+
+import pytest
+from rdflib import RDF, Graph
+
+from noyaku.rdf import Uris, application_id
+from noyaku.site import build_site
+from tests.test_build_rdf import BASE, COLUMNS, ROWS, source_dir
+
+U = Uris(BASE)
+V = U.vocab
+VEGETABLES = "200000000000000000"
+EGGPLANT = "200100000000010000"
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    tmp_path = tmp_path_factory.mktemp("site")
+    out = tmp_path / "out"
+    counts = build_site(source_dir(tmp_path), out, BASE)
+    assert counts == {"vocab": 1, "crop": 2, "pest": 1, "product": 1, "dataset": 1}
+    return out
+
+
+def test_every_document_has_html_turtle_and_json_ld(site: Path) -> None:
+    for name in (f"crop/{EGGPLANT}", "pest/00010001", "product/100", "vocab", "dataset/2026-12-26"):
+        for extension in (".html", ".ttl", ".jsonld"):
+            assert (site / (name + extension)).exists(), name + extension
+
+
+def test_turtle_and_json_ld_of_a_document_hold_the_same_triples(site: Path) -> None:
+    turtle = Graph().parse(site / "product/100.ttl", format="turtle")
+    json_ld = Graph().parse(site / "product/100.jsonld", format="json-ld")
+    assert len(turtle) > 0
+    assert set(turtle) == set(json_ld)
+
+
+def test_product_document_holds_its_applications_as_items(site: Path) -> None:
+    graph = Graph().parse(site / "product/100.ttl", format="turtle")
+    row = dict(zip(COLUMNS, ROWS[0], strict=True))
+    node = U.application(application_id(row))
+    assert (node, RDF.type, V.Application) in graph
+    assert len(set(graph.subjects(RDF.type, V.Application))) == 2
+    fragment = str(node).split("#")[1]
+    assert f'id="{fragment}"' in (site / "product/100.html").read_text(encoding="utf-8")
+
+
+def test_crop_document_holds_the_names_that_reach_it(site: Path) -> None:
+    graph = Graph().parse(site / f"crop/{EGGPLANT}.ttl", format="turtle")
+    assert (U.reach(VEGETABLES, EGGPLANT), V.registeredAs, U.crop(VEGETABLES)) in graph
+    html = (site / f"crop/{EGGPLANT}.html").read_text(encoding="utf-8")
+    assert f'id="reach-{VEGETABLES}"' in html
+    assert "作物群経由(基本)" in html
+
+
+def test_registered_name_page_lists_the_crops_and_products_it_concerns(site: Path) -> None:
+    html = (site / f"crop/{VEGETABLES}.html").read_text(encoding="utf-8")
+    assert f'href="../crop/{EGGPLANT}.html#reach-{VEGETABLES}"' in html
+    assert 'href="../product/100.html"' in html
+    assert "しけん乳剤(100)" in html
+
+
+def test_every_page_carries_the_notice_and_the_source(site: Path) -> None:
+    pages = [p for p in site.rglob("*.html") if p.name != "index.html"]
+    assert pages
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        assert "農林水産省が作成・保証したものではありません" in text, page
+        assert "を加工して作成" in text, page
+
+
+def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) -> None:
+    checked = 0
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        for href in re.findall(r'href="([^"]+)"', text):
+            if href.startswith(("http://", "https://")):
+                continue
+            target, _, fragment = href.partition("#")
+            file = (page.parent / target).resolve()
+            assert file.exists(), f"{page}: {href}"
+            if fragment:
+                assert f'id="{fragment}"' in file.read_text(encoding="utf-8"), f"{page}: {href}"
+            checked += 1
+    assert checked > 20
+
+
+def test_dumps_are_served_from_the_place_the_description_names(site: Path) -> None:
+    description = (site / "dataset/2026-12-26.ttl").read_text(encoding="utf-8")
+    for name in ("crops.ttl", "applications.nt.gz", "reach.nt.gz"):
+        assert f"{BASE}data/rdf/2026-12-26/{name}" in description
+        assert (site / "data/rdf/2026-12-26" / name).exists()

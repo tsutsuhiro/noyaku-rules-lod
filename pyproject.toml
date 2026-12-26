@@ -23,7 +23,10 @@ packages = ["src/noyaku"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = ["ignore:Code. _mock_name is not defined in namespace XSD:UserWarning"]
+filterwarnings = [
+    "ignore:Code. _mock_name is not defined in namespace XSD:UserWarning",
+    "ignore:ConjunctiveGraph is deprecated:DeprecationWarning",
+]
 
 [tool.ruff]
 line-length = 100
