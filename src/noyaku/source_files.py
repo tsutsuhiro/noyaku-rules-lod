@@ -8,6 +8,7 @@ from noyaku.crops import CropMaster
 
 REGISTER_NUMBER_COLUMN = "登録番号"
 CROP_NAME_COLUMN = "作物名称"
+PEST_COLUMN = "病害虫雑草"
 
 
 class SourceFileError(ValueError):
