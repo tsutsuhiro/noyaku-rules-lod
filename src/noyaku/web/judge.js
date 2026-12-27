@@ -65,6 +65,26 @@ export function judge(productDocument, cropDocument, cropUri) {
   return rows.map((row, index) => ({ ...row, strict: strict[index], perPest: perPest[index] }));
 }
 
+export const DAYS_WITHIN = "日数の範囲内";
+export const DAYS_OUTSIDE = "日数の範囲外";
+export const DAYS_UNKNOWN = "文で確かめる";
+
+// 使用日から収穫日までの日数。日付は "YYYY-MM-DD"。読めない日付や、収穫が使用より前なら null。
+export function daysBetween(useDate, harvestDate) {
+  const pattern = /^\d{4}-\d{2}-\d{2}$/;
+  if (!pattern.test(useDate ?? "") || !pattern.test(harvestDate ?? "")) return null;
+  const days = (Date.parse(`${harvestDate}T00:00:00Z`) - Date.parse(`${useDate}T00:00:00Z`)) / 86400000;
+  return Number.isInteger(days) && days >= 0 ? days : null;
+}
+
+// 登録行の収穫前日数と、入力の日数を比べる。
+// 収穫前日数が数値で付いていない行(使用時期の文がほかの書き方の行)は、範囲内とも範囲外とも言わない。
+export function compareDays(application, daysBeforeHarvest) {
+  const limit = application["nrl:preHarvestDays"];
+  if (!Number.isInteger(limit) || !Number.isInteger(daysBeforeHarvest)) return DAYS_UNKNOWN;
+  return daysBeforeHarvest >= limit ? DAYS_WITHIN : DAYS_OUTSIDE;
+}
+
 // 作物名が作物の一覧にない登録行。どの作物に及ぶかを読めない。
 export function unreadableRows(productDocument) {
   return nodes(productDocument, "nrl:Application")

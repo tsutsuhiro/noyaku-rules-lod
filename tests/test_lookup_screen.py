@@ -2,6 +2,8 @@
 
 import csv
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -135,6 +137,51 @@ def test_screen_lists_rows_whose_crop_name_it_cannot_read(
     )
     assert unreadable[("600", EGGPLANT)] == ["野菜類(一覧にない書き方)"]
     assert unreadable[("500", EGGPLANT)] == []
+
+
+def node_values(expression: str) -> list:
+    """judge.js の関数を node で呼んで、結果を返す。"""
+    node = shutil.which("node")
+    assert node, "node が要る"
+    judge = (Path(__file__).parent.parent / "src" / "noyaku" / "web" / "judge.js").as_uri()
+    script = f'const m = await import("{judge}"); console.log(JSON.stringify({expression}));'
+    done = subprocess.run(
+        [node, "--input-type=module", "-e", script], capture_output=True, text=True, check=True
+    )
+    return json.loads(done.stdout)
+
+
+def test_days_between_use_and_harvest() -> None:
+    assert node_values(
+        """[
+        m.daysBetween("2027-06-01", "2027-06-08"),
+        m.daysBetween("2027-06-08", "2027-06-08"),
+        m.daysBetween("2027-02-28", "2027-03-01"),
+        m.daysBetween("2027-06-08", "2027-06-01"),
+        m.daysBetween("", "2027-06-01"),
+        m.daysBetween("2027/06/01", "2027-06-08"),
+        ]"""
+    ) == [7, 0, 1, None, None, None]
+
+
+def test_days_are_compared_only_when_the_row_has_a_number() -> None:
+    assert node_values(
+        """[
+        m.compareDays({"nrl:preHarvestDays": 7}, 7),
+        m.compareDays({"nrl:preHarvestDays": 7}, 6),
+        m.compareDays({"nrl:preHarvestDays": 1}, 1),
+        m.compareDays({"nrl:preHarvestDays": 1}, 0),
+        m.compareDays({"nrl:usageTime": "発生初期 但し､収穫前日まで"}, 30),
+        m.compareDays({"nrl:preHarvestDays": 7}, null),
+        ]"""
+    ) == [
+        "日数の範囲内",
+        "日数の範囲外",
+        "日数の範囲内",
+        "日数の範囲外",
+        "文で確かめる",
+        "文で確かめる",
+    ]
 
 
 def test_screen_files_are_published_with_the_lists_they_need(built: tuple[Path, Path]) -> None:

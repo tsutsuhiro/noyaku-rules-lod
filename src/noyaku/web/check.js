@@ -1,4 +1,13 @@
-import { STATUS_APPLIES, STATUS_OVERRIDDEN, conclusion, judge, unreadableRows } from "./judge.js";
+import {
+  DAYS_OUTSIDE,
+  STATUS_APPLIES,
+  STATUS_OVERRIDDEN,
+  compareDays,
+  conclusion,
+  daysBetween,
+  judge,
+  unreadableRows,
+} from "./judge.js";
 
 const element = (id) => document.getElementById(id);
 const json = async (path) => {
@@ -43,7 +52,7 @@ const page = (uri) => {
   return `${path}.html${fragment ? "#" + fragment : ""}`;
 };
 
-async function show(productKey, cropName) {
+async function show(productKey, cropName, useDate, harvestDate) {
   element("result").hidden = true;
   const number = productByKey.get(normalize(productKey));
   const code = cropByName.get(normalize(cropName));
@@ -72,14 +81,23 @@ async function show(productKey, cropName) {
         ")。この画面では、どの作物に及ぶかを読めません。製品のラベルで確かめてください。";
   element("subject").textContent =
     `${text(productNode["skos:prefLabel"])}(登録番号 ${number})と ${text(cropNode["skos:prefLabel"])}。関係する登録行は ${rows.length} 件です。`;
+  const days = daysBetween(useDate, harvestDate);
+  element("days").textContent =
+    days === null
+      ? useDate || harvestDate
+        ? "使用日と収穫日の両方を、収穫日が後になるように入れると、収穫前日数と比べます。"
+        : ""
+      : `入力は、収穫の ${days} 日前の使用です。「この登録内容に従う」行の収穫前日数と比べます。` +
+        "使用時期の文が「収穫N日前まで」「収穫前日まで」以外の書き方の行は、文で確かめてください。";
   const table = element("rows");
   table.replaceChildren();
   const head = table.insertRow();
-  for (const title of ["登録された作物名", "病害虫・雑草", "根拠", "段", "製品単位の読み", "病害虫単位の読み", "使用時期", "本剤の使用回数", "希釈倍数・使用量", "使用方法"]) {
+  for (const title of ["登録された作物名", "病害虫・雑草", "根拠", "段", "製品単位の読み", "病害虫単位の読み", "使用時期", ...(days === null ? [] : ["入力の日数"]), "本剤の使用回数", "希釈倍数・使用量", "使用方法"]) {
     const th = document.createElement("th");
     th.textContent = title;
     head.append(th);
   }
+  let outside = 0;
   for (const row of rows) {
     const tr = table.insertRow();
     const agree = row.strict === row.perPest;
@@ -91,9 +109,21 @@ async function show(productKey, cropName) {
     cell(tr, row.strict);
     cell(tr, row.perPest);
     cell(tr, text(row.application["nrl:usageTime"]));
+    if (days !== null) {
+      const applies = row.strict === STATUS_APPLIES || row.perPest === STATUS_APPLIES;
+      const result = applies ? compareDays(row.application, days) : "";
+      cell(tr, result);
+      if (result === DAYS_OUTSIDE) {
+        tr.lastChild.className = "outside";
+        outside += 1;
+      }
+    }
     cell(tr, text(row.application["nrl:useCount"]));
     cell(tr, text(row.application["nrl:dilution"]));
     cell(tr, text(row.application["nrl:method"]));
+  }
+  if (outside > 0) {
+    element("conclusion").textContent += `。ただし、入力の日数が範囲外の行が ${outside} 件あります`;
   }
   element("message").textContent = "";
   element("result").hidden = false;
@@ -103,8 +133,13 @@ element("form").addEventListener("submit", (event) => {
   event.preventDefault();
   const product = element("product").value;
   const crop = element("crop").value;
-  history.replaceState(null, "", `?product=${encodeURIComponent(product)}&crop=${encodeURIComponent(crop)}`);
-  show(product, crop).catch((error) => {
+  const useDate = element("useDate").value;
+  const harvestDate = element("harvestDate").value;
+  const parameters = new URLSearchParams({ product, crop });
+  if (useDate) parameters.set("use", useDate);
+  if (harvestDate) parameters.set("harvest", harvestDate);
+  history.replaceState(null, "", `?${parameters}`);
+  show(product, crop, useDate, harvestDate).catch((error) => {
     element("message").textContent = `読み込めませんでした(${error.message})。`;
   });
 });
@@ -113,5 +148,7 @@ const query = new URLSearchParams(location.search);
 if (query.get("product") && query.get("crop")) {
   element("product").value = query.get("product");
   element("crop").value = query.get("crop");
+  element("useDate").value = query.get("use") ?? "";
+  element("harvestDate").value = query.get("harvest") ?? "";
   element("form").requestSubmit();
 }
