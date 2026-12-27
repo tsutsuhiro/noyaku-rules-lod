@@ -10,6 +10,7 @@ from typing import Any
 from rdflib import RDF
 from rdflib.namespace import SKOS
 
+from noyaku.layout import shell
 from noyaku.rdf import BASIS_SLUGS, QA_DOCUMENT, SOURCE_SYSTEM, Uris
 from noyaku.rules import COVERING_BASES
 
@@ -97,23 +98,41 @@ def front_page(
         (f'<a href="data/rdf/{snapshot}/{escape(name)}">{escape(name)}</a>', f"{count:,}")
         for name, count in dumps.items()
     ]
-    return (
-        '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{title}</title><link rel="stylesheet" href="style.css"></head><body>'
-        '<nav><a href="en.html">English</a></nav>'
+    total = sum(c for name, c in dumps.items() if name not in ("dataset.ttl", "shapes.ttl"))
+    tiles = "".join(
+        f'<div class="tile"><b>{value}</b><span>{label}</span></div>'
+        for value, label in (
+            (n["products"], "製品"),
+            (n["applications"], "適用情報(登録内容の行)"),
+            (n["crop_items"], "作物項目(登録に使う作物名)"),
+            (n["reaches"], "登録の及び方(登録名と作物の組)"),
+            (n["links"], "外の語彙へのリンク"),
+            (f"{total:,}", "トリプル"),
+        )
+    )
+    cards = (
+        '<div class="cards">'
+        '<div class="card"><h3><a href="check.html">登録の根拠を引く</a></h3>'
+        "<p>製品と作物を1組入れると、関係する登録行を、読み方の根拠つきで並べます。公開している JSON-LD だけを読んで動きます。</p></div>"
+        '<div class="card"><h3><a href="crop/index.html">作物から見る</a></h3>'
+        "<p>作物ごとに、どの登録名での登録が及び、どれが及ばないかを見られます。</p></div>"
+        '<div class="card"><h3><a href="#files">データをまとめて読む</a></h3>'
+        "<p>Turtle と N-Triples のファイル、語彙、データの形(SHACL)、SPARQL の例があります。</p></div>"
+        "</div>"
+    )
+    body = (
         f"<h1>{title}</h1>"
-        f"<p>{snapshot} 時点のデータです。</p>"
+        '<p class="lead">農薬の登録内容と、「この登録名での登録は、この作物に及ぶか」という読み方の結果を、'
+        "根拠をたどれる Linked Open Data にしたものです。</p>"
+        f'<p class="count">{snapshot} 時点のデータ</p>'
         f'<p class="notice">{notice}</p>'
-        "<h2>何のデータか</h2>"
+        f'<div class="tiles">{tiles}</div>' + cards + "<h2>何のデータか</h2>"
         "<p>農薬は、登録された作物に、決められた時期と回数でしか使えません。"
         "登録に書かれた作物名には読み方の規則があります。作物群への登録はそこに含まれる作物に及び、"
         "「〜を除く」と書かれた作物には及ばず、個別の作物に登録があればそちらの内容に従います。"
         f'この規則は、農林水産省の通知の Q&amp;A(<a href="{QA_DOCUMENT}">PDF</a>)に文章で書かれています。</p>'
         "<p>このデータは、登録の内容と、その読み方を当てた結果を、1つずつ URI を持つ形で開いたものです。"
         "「この登録名での登録は、この作物に及ぶか。根拠は何か」を、作物ごとにたどれます。</p>"
-        '<h2>引く</h2><p><a href="check.html">製品と作物を1組入れて、登録の根拠を引く</a>。'
-        "この画面は、下の JSON-LD だけを読んで動きます。</p>"
         + _examples(uris, labels)
         + "<h2>中身</h2>"
         + _table(
@@ -159,7 +178,7 @@ def front_page(
         "<h2>登録の及び方の内訳</h2>"
         "<p>登録名と個別の作物の組を、読み方の根拠で分けた数です。</p>"
         + _table(("根拠の種類", "組の数", "読み"), basis_rows)
-        + "<h2>まとめて読むファイル</h2>"
+        + '<h2 id="files">まとめて読むファイル</h2>'
         + _table(("ファイル", "トリプル数"), dump_rows)
         + f'<p><a href="vocab.html">語彙</a>、<a href="dataset/{snapshot}.html">データの説明</a>、'
         f'<a href="data/rdf/{snapshot}/shapes.ttl">データの形(SHACL)</a>、'
@@ -193,5 +212,5 @@ def front_page(
         f'<p>このデータの利用条件は <a href="{LICENSE_URL}">CC BY 4.0</a> です。'
         f'書き出す処理とテストは <a href="{REPOSITORY}">{REPOSITORY}</a> にあります(MIT License)。'
         "新しい時点の元データを置けば、同じ処理でこのページ群の全部を書き出せます。</p>"
-        "</body></html>"
     )
+    return shell(title, body, snapshot, current="index.html")

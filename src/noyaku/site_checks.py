@@ -51,7 +51,8 @@ def check_links(out: Path, only: Path | None = None, skip: Path | None = None) -
             if href.startswith(("http://", "https://")):
                 continue
             target, _, fragment = href.partition("#")
-            path = os.path.normpath(page.parent / target.partition("?")[0])
+            file = target.partition("?")[0]
+            path = os.path.normpath(page.parent / file) if file else str(page)
             result.links += 1
             if not os.path.isfile(path):
                 result.broken.append(f"{page.relative_to(out)}: {href}")

@@ -5,28 +5,31 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>登録の根拠を引く - 農薬登録の内容と読み方の規則</title>
 <link rel="stylesheet" href="style.css">
-<style>
-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin:1rem 0}
-label{display:flex;flex-direction:column;font-size:.9rem}
-input{font-size:1rem;padding:.35rem .5rem;min-width:16rem}
-button{font-size:1rem;padding:.4rem 1rem}
-#conclusion{font-size:1.3rem;font-weight:bold;margin:1rem 0 .25rem}
-.outside{background:#fde8e8;font-weight:bold}
-.applies{background:#e9f7e9}.overridden,.other{color:#666}.unsure{background:#fff7e0}
-</style>
 </head>
 <body>
-<nav><a href="index.html">農薬登録の内容と読み方の規則</a></nav>
+<header class="site-header"><div class="inner">
+<a class="site-name" href="index.html">農薬登録の内容と読み方の規則</a>
+<nav class="site-nav" aria-label="このサイトの中">
+<a href="index.html">トップ</a>
+<a href="check.html" aria-current="page">根拠を引く</a>
+<a href="crop/index.html">作物</a>
+<a href="product/index.html">製品</a>
+<a href="pest/index.html">病害虫・雑草</a>
+<a href="verify.html">確かめたこと</a>
+<a href="en.html">English</a>
+</nav></div></header>
+<main>
 <h1>登録の根拠を引く</h1>
-<p>製品と作物を1組入れると、その製品の登録行のうち、その作物に関係するものを、読み方の根拠つきで並べます。</p>
+<p class="lead">製品と作物を1組入れると、その製品の登録行のうち、その作物に関係するものを、読み方の根拠つきで並べます。</p>
 <p class="notice">示すのは登録上の根拠で、使用の可否ではありません。読み方を決められない行や、除外・条件・旧い作物群を経由する行があるときは「要確認」と出します。農薬を使うときは、必ず製品のラベルで確かめてください。「農薬登録情報提供システム」(農林水産省)の情報を編集・加工して作成したもので、農林水産省が作成・保証したものではありません。</p>
-<form id="form">
+<form id="form" class="lookup">
 <label>製品(登録番号または名称)<input id="product" list="products" required autocomplete="off"></label>
 <label>作物<input id="crop" list="crops" required autocomplete="off"></label>
-<label>使用日(任意)<input id="useDate" type="date" style="min-width:auto"></label>
-<label>収穫日(任意)<input id="harvestDate" type="date" style="min-width:auto"></label>
+<label>使用日(任意)<input id="useDate" type="date"></label>
+<label>収穫日(任意)<input id="harvestDate" type="date"></label>
 <button>引く</button>
 </form>
+<p class="count">例: <a href="check.html?product=20624&amp;crop=畑わさび&amp;use=2027-06-03&amp;harvest=2027-06-08">登録番号 20624 と畑わさび(収穫5日前の使用)</a></p>
 <datalist id="products"></datalist>
 <datalist id="crops"></datalist>
 <p id="message" role="status"></p>
@@ -38,7 +41,8 @@ button{font-size:1rem;padding:.4rem 1rem}
 <div class="scroll"><table id="rows"></table></div>
 <p>段は、0 が作物そのものの登録で、数が大きいほど広い作物群の登録です。個別の登録と作物群の登録が重なるときは、段の小さい登録内容に従います。段を製品の全部の行で比べる読みと、同じ病害虫・雑草の行どうしで比べる読みの、両方を出しています。</p>
 </div>
-<footer>出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。</footer>
+</main>
+<footer class="site-footer">出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。農林水産省が作成・保証したものではありません。</footer>
 <script type="module" src="check.js"></script>
 </body>
 </html>

@@ -21,15 +21,16 @@ from rdflib import RDF, RDFS, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, SKOS
 
 from noyaku import crops as crop_kinds
+from noyaku import rules
 from noyaku.build_rdf import describe, write_dataset
 from noyaku.english_page import FILE_NAME as ENGLISH_FILE
 from noyaku.english_page import english_page
 from noyaku.front_page import count_facts, front_page
+from noyaku.layout import NOTICE, SITE_TITLE, shell
 from noyaku.links import build_links, links_beside
 from noyaku.rdf import (
     BASIS_SLUGS,
     DEFAULT_BASE,
-    SOURCE_SYSTEM,
     Triple,
     Uris,
     build_applications,
@@ -44,27 +45,7 @@ from noyaku.source_files import load_crop_master, read_applications
 from noyaku.verify_page import FILE_NAME as VERIFY_FILE
 from noyaku.verify_page import verify_page
 
-SITE_TITLE = "農薬登録の内容と読み方の規則"
-WEB_FILES = ("check.html", "check.js", "judge.js")
-NOTICE = (
-    "「農薬登録情報提供システム」(農林水産省)の情報を編集・加工して作成したものです。"
-    "農林水産省が作成・保証したものではありません。"
-    "示しているのは登録上の根拠で、使用の可否ではありません。"
-    "農薬を使うときは、必ず製品のラベルで確かめてください。"
-)
-STYLE = """
-body{font-family:system-ui,sans-serif;line-height:1.6;margin:0 auto;max-width:72rem;
-padding:1rem;color:#1a1a1a}
-h1{font-size:1.5rem;margin:.5rem 0}
-h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ccc}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{border:1px solid #ccc;padding:.25rem .5rem;text-align:left;vertical-align:top}
-th{background:#f3f3f3}.scroll{overflow-x:auto}
-.uri{font-family:ui-monospace,monospace;font-size:.85rem;word-break:break-all}
-.notice{background:#fff7e0;border:1px solid #e0c060;padding:.5rem .75rem;font-size:.9rem}
-nav,footer{font-size:.9rem}footer{margin-top:3rem;border-top:1px solid #ccc;padding-top:.5rem}
-tr:target{background:#e8f2ff}
-"""
+WEB_FILES = ("check.html", "check.js", "judge.js", "style.css")
 _BUILT_IN_LABELS = {
     str(RDF.type): "種類",
     str(SKOS.prefLabel): "名前",
@@ -88,10 +69,49 @@ _BUILT_IN_LABELS = {
     str(DCTERMS.conformsTo): "出典の利用規約",
 }
 _LABEL_PROPERTIES = (SKOS.prefLabel, RDFS.label, DCTERMS.title)
+# 「この URI が表すもの」の表で、名前と番号の次に並べる項目(語彙の名前)
+PROPERTY_ORDER = (
+    "registrationNumber",
+    "productType",
+    "use",
+    "registeredOn",
+    "kind",
+    "baseItem",
+    "condition",
+    "excludes",
+    "unresolvedExclusion",
+)
+# 製品のページの表に出す列(語彙の名前)。この順に並べる
+APPLICATION_COLUMNS = (
+    "registeredCropName",
+    "registeredPestName",
+    "method",
+    "dilution",
+    "usageTime",
+    "preHarvestDays",
+    "useCount",
+    "totalUseCount1",
+    "totalUseCount2",
+    "totalUseCount3",
+    "totalUseCount4",
+    "totalUseCount5",
+    "sprayVolume",
+    "purpose",
+    "zone",
+    "place",
+    "soil",
+    "mixedWith",
+    "fumigationTime",
+    "fumigationTemperature",
+)
 
 
 def document_of(uri: str) -> str:
     return uri.split("#", 1)[0]
+
+
+def fragment_of(uri: str) -> str:
+    return uri.split("#", 1)[1]
 
 
 def file_stem(path: str) -> str:
@@ -145,27 +165,133 @@ class Site:
         for s, predicate, value in triples:
             if str(s) == subject:
                 grouped[str(predicate)].append(self.value(value, depth))
+        vocab = self.uris.vocab
+        first = [SKOS.prefLabel, DCTERMS.title, RDFS.label, SKOS.altLabel, SKOS.notation]
+        first += [vocab[name] for name in PROPERTY_ORDER]
+        rank = {str(predicate): index for index, predicate in enumerate(first)}
+
+        def order(item: tuple[str, list[str]]) -> tuple[int, str]:
+            return rank.get(item[0], len(rank)), self.labels.get(item[0], item[0])
+
         rows = "".join(
             f"<tr><th>{escape(self.labels.get(p, p))}</th><td>{'<br>'.join(sorted(v))}</td></tr>"
-            for p, v in sorted(grouped.items(), key=lambda item: self.labels.get(item[0], item[0]))
+            for p, v in sorted(grouped.items(), key=order)
         )
-        return f"<table>{rows}</table>"
+        return f'<div class="scroll"><table class="properties">{rows}</table></div>'
 
-    def item_table(self, subject: str, triples: list[Triple], depth: int) -> str:
-        """文書の中の項目(# 付きの URI)を、1行に1項目の表にする。"""
-        items: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    def _items(self, subject: str, triples: list[Triple]) -> dict[str, dict[str, list[Any]]]:
+        items: dict[str, dict[str, list[Any]]] = defaultdict(lambda: defaultdict(list))
         for s, predicate, value in triples:
             if str(s) != subject and predicate != RDF.type:
-                items[str(s)][str(predicate)].append(self.value(value, depth))
+                items[str(s)][str(predicate)].append(value)
+        return items
+
+    def _cells(self, values: list[Any], depth: int) -> str:
+        return "<br>".join(sorted(self.value(value, depth) for value in values))
+
+    def reach_table(self, subject: str, triples: list[Triple], depth: int) -> str:
+        """この作物に関係する登録名を、及ぶもの、段の小さいものから並べる。"""
+        vocab = self.uris.vocab
+        rows = []
+        for uri, cells in self._items(subject, triples).items():
+            if str(vocab.registeredAs) not in cells:
+                continue
+            covers = bool(cells[str(vocab.covers)][0].value)
+            review = bool(cells[str(vocab.needsReview)][0].value)
+            level = int(cells[str(vocab.level)][0].value)
+            basis = cells[str(vocab.basis)][0]
+            undecided = basis == self.uris.basis(rules.BASIS_UNINTERPRETED)
+            name = self.labels.get(str(cells[str(vocab.registeredAs)][0]), "")
+            row_class = "reaches" if covers else "undecided" if undecided else "no-reach"
+            reach_badge = (
+                '<span class="badge yes">及ぶ</span>'
+                if covers
+                else '<span class="badge check">解釈未確定</span>'
+                if undecided
+                else '<span class="badge no">及ばない</span>'
+            )
+            review_badge = '<span class="badge check">要確認</span>' if review else ""
+            html = (
+                f'<tr id="{escape(uri.split("#", 1)[1])}" class="{row_class}">'
+                f"<td>{self._cells(cells[str(vocab.registeredAs)], depth)}</td>"
+                f"<td>{reach_badge}</td>"
+                f'<td class="basis">{self._cells(cells[str(vocab.basis)], depth)}</td>'
+                f'<td class="number">{level}</td>'
+                f"<td>{review_badge}</td>"
+                f"<td>{self._cells(cells.get(str(vocab.basedOn), []), depth)}</td></tr>"
+            )
+            rows.append(((not covers, level, name), html))
+        if not rows:
+            return ""
+        head = "".join(
+            f"<th>{title}</th>"
+            for title in (
+                "登録された作物名",
+                "及ぶか",
+                "根拠",
+                "段",
+                "ラベルで確かめる",
+                "根拠の項目",
+            )
+        )
+        body = "".join(html for _, html in sorted(rows))
+        return (
+            "<p>段は、0 が作物そのものの登録で、数が大きいほど広い作物群の登録です。"
+            "「要確認」は、除外・条件・旧い作物群を経由する読みです。</p>"
+            f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
+        )
+
+    def application_table(self, subject: str, triples: list[Triple], depth: int) -> str:
+        """製品の適用情報を、作物名、病害虫・雑草の順に並べる。"""
+        vocab = self.uris.vocab
+        columns = [name for name in APPLICATION_COLUMNS]
+        items = self._items(subject, triples)
+        used = [c for c in columns if any(str(vocab[c]) in cells for cells in items.values())]
+        rows = []
+        for uri, cells in items.items():
+            if str(vocab.product) not in cells:
+                continue
+            tds = []
+            for column in used:
+                values = cells.get(str(vocab[column]), [])
+                text = self._cells(values, depth)
+                target = {"registeredCropName": vocab.crop, "registeredPestName": vocab.pest}.get(
+                    column
+                )
+                linked = cells.get(str(target), []) if target is not None else []
+                if linked and values:
+                    text = self.link(str(linked[0]), depth, str(values[0]))
+                number = ' class="number"' if column == "preHarvestDays" else ""
+                tds.append(f"<td{number}>{text}</td>")
+            key = tuple(str(v) for c in used[:4] for v in cells.get(str(vocab[c]), [""]))
+            rows.append((key, f'<tr id="{escape(uri.split("#", 1)[1])}">{"".join(tds)}</tr>'))
+        if not rows:
+            return ""
+        short = {"registeredCropName": "作物名", "registeredPestName": "病害虫・雑草"}
+        head = "".join(
+            f"<th>{escape(short.get(c) or self.labels.get(str(vocab[c]), c))}</th>" for c in used
+        )
+        body = "".join(html for _, html in sorted(rows))
+        return (
+            f'<p class="count">{len(rows):,} 件。希釈倍数と散布液量の数値、単位の番号は、'
+            "RDF(Turtle、JSON-LD)に入っています。</p>"
+            f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
+        )
+
+    def item_table(self, subject: str, triples: list[Triple], depth: int) -> str:
+        """そのほかの文書の中の項目(# 付きの URI)を、1行に1項目の表にする。"""
+        items = {uri: cells for uri, cells in self._items(subject, triples).items() if "#" in uri}
         if not items:
             return ""
         columns = sorted(
             {p for cells in items.values() for p in cells}, key=lambda p: self.labels.get(p, p)
         )
-        head = "".join(f"<th>{escape(self.labels.get(p, p))}</th>" for p in columns)
+        head = "<th>名前</th>" + "".join(
+            f"<th>{escape(self.labels.get(p, p))}</th>" for p in columns
+        )
         body = "".join(
-            f'<tr id="{escape(uri.split("#", 1)[1])}">'
-            + "".join(f"<td>{'<br>'.join(sorted(cells.get(p, [])))}</td>" for p in columns)
+            f'<tr id="{escape(fragment_of(uri))}"><td class="uri">{escape(fragment_of(uri))}</td>'
+            + "".join(f"<td>{self._cells(cells.get(p, []), depth)}</td>" for p in columns)
             + "</tr>"
             for uri, cells in sorted(items.items())
         )
@@ -177,7 +303,7 @@ class Site:
         if not targets:
             return ""
         links = "".join(f"<li>{self.link(t, depth, self._incoming_text(t))}</li>" for t in targets)
-        return f"<p>{len(targets):,} 件</p><ul>{links}</ul>"
+        return f'<p class="count">{len(targets):,} 件</p><ul class="list">{links}</ul>'
 
     def _incoming_text(self, uri: str) -> str:
         document = document_of(uri)
@@ -189,16 +315,21 @@ class Site:
         path = self.path_of(subject) or ""
         depth = path.count("/")
         name = file_stem(path).rsplit("/", 1)[-1]
+        kind = path.split("/", 1)[0]
         vocab = self.uris.vocab
         title = self.labels.get(subject, subject)
         sections = [f"<h2>この URI が表すもの</h2>{self.property_table(subject, triples, depth)}"]
-        items = self.item_table(subject, triples, depth)
-        if items:
-            heading = {
-                "crop": "この作物に関係する登録名(登録が及ぶか、及ばないか)",
-                "product": "適用情報",
-            }.get(path.split("/", 1)[0], "この文書の中の項目")
-            sections.append(f"<h2>{heading}</h2>{items}")
+        if kind == "crop":
+            table = self.reach_table(subject, triples, depth)
+            heading = "この作物に関係する登録名(登録が及ぶか、及ばないか)"
+        elif kind == "product":
+            table = self.application_table(subject, triples, depth)
+            heading = "適用情報"
+        else:
+            table = self.item_table(subject, triples, depth)
+            heading = "この文書の中の項目"
+        if table:
+            sections.append(f"<h2>{heading}</h2>{table}")
         for predicate, heading, by_document in (
             (vocab.registeredAs, "この名前での登録が関係する作物", False),
             (vocab.crop, "この名前で登録されている製品", True),
@@ -208,23 +339,18 @@ class Site:
             if listing:
                 sections.append(f"<h2>{heading}</h2>{listing}")
         root = "../" * depth
-        return (
-            '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f"<title>{escape(title)} - {SITE_TITLE}</title>"
-            f'<link rel="stylesheet" href="{root}style.css">'
+        head = (
             f'<link rel="alternate" type="text/turtle" href="{escape(name)}.ttl">'
             f'<link rel="alternate" type="application/ld+json" href="{escape(name)}.jsonld">'
-            f'</head><body><nav><a href="{root}index.html">{SITE_TITLE}</a></nav>'
+        )
+        body = (
             f"<h1>{escape(title)}</h1>"
             f'<p class="uri">{escape(subject)}</p>'
-            f'<p>同じ内容の RDF: <a href="{escape(name)}.ttl">Turtle</a>、'
+            f'<p class="formats">同じ内容の RDF: <a href="{escape(name)}.ttl">Turtle</a>、'
             f'<a href="{escape(name)}.jsonld">JSON-LD</a></p>'
-            f'<p class="notice">{NOTICE}</p>'
-            + "".join(sections)
-            + f'<footer>出典:「農薬登録情報提供システム」(農林水産省)(<a href="{SOURCE_SYSTEM}">'
-            f"{SOURCE_SYSTEM}</a>)を加工して作成。{self.snapshot} 時点。</footer></body></html>"
+            f'<p class="notice">{NOTICE}</p>' + "".join(sections)
         )
+        return shell(title, body, self.snapshot, root=root, head=head)
 
 
 def _graph_of(uris: Uris, triples: list[Triple]) -> Graph:
@@ -237,20 +363,33 @@ def _graph_of(uris: Uris, triples: list[Triple]) -> Graph:
     return graph
 
 
+_FILTER_SCRIPT = (
+    "<script>document.getElementById('filter').addEventListener('input',function(e){"
+    "var q=e.target.value.normalize('NFKC').toLowerCase(),n=0;"
+    "document.querySelectorAll('#list li').forEach(function(li){"
+    "var hit=li.textContent.normalize('NFKC').toLowerCase().indexOf(q)>=0;"
+    "li.hidden=!hit;if(hit)n++;});"
+    "document.getElementById('shown').textContent=n.toLocaleString();});</script>"
+)
+
+
 def _listing_page(site: Site, kind: str, label: str) -> str:
     prefix = f"{site.uris.base}{kind}/"
+    found = [uri for uri in site.by_document if uri.startswith(prefix) and uri != prefix]
+    # 番号の小さい順(桁数の少ないものが先)
+    uris = sorted(found, key=lambda uri: (len(uri), uri))
     rows = "".join(
-        f"<li>{site.link(uri, 1)} <span class='uri'>{escape(uri[len(prefix) :])}</span></li>"
-        for uri in sorted(site.by_document)
-        if uri.startswith(prefix)
+        f"<li>{site.link(uri, 1)}<span class='uri'>{escape(uri[len(prefix) :])}</span></li>"
+        for uri in uris
     )
-    return (
-        '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>{label}の一覧 - {SITE_TITLE}</title><link rel="stylesheet" href="../style.css">'
-        f'</head><body><nav><a href="../index.html">{SITE_TITLE}</a></nav>'
-        f"<h1>{label}の一覧</h1><ul>{rows}</ul></body></html>"
+    body = (
+        f"<h1>{label}の一覧</h1>"
+        f'<p class="count"><span id="shown">{len(uris):,}</span> / {len(uris):,} 件</p>'
+        f'<input id="filter" class="filter" type="search" placeholder="名前や番号でしぼる" '
+        f'aria-label="{label}を名前や番号でしぼる">'
+        f'<ul id="list" class="list">{rows}</ul>' + _FILTER_SCRIPT
     )
+    return shell(f"{label}の一覧", body, site.snapshot, root="../", current=f"{kind}/index.html")
 
 
 def json_ld_context(uris: Uris) -> dict[str, str]:
@@ -370,7 +509,6 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         encoding="utf-8",
     )
     (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
-    (out / "style.css").write_text(STYLE, encoding="utf-8")
     _write_lookup_screen(uris, master, rows, out)
     (out / ".nojekyll").write_text("", encoding="utf-8")
     _write_verified(site, master, rows, counts, out)

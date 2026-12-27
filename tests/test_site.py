@@ -1,4 +1,3 @@
-import re
 from pathlib import Path
 
 import pytest
@@ -72,19 +71,10 @@ def test_every_page_carries_the_notice_and_the_source(site: Path) -> None:
 
 
 def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) -> None:
-    checked = 0
-    for page in site.rglob("*.html"):
-        text = page.read_text(encoding="utf-8")
-        for href in re.findall(r'href="([^"]+)"', text):
-            if href.startswith(("http://", "https://")):
-                continue
-            target, _, fragment = href.partition("#")
-            file = (page.parent / target).resolve()
-            assert file.exists(), f"{page}: {href}"
-            if fragment:
-                assert f'id="{fragment}"' in file.read_text(encoding="utf-8"), f"{page}: {href}"
-            checked += 1
-    assert checked > 20
+    result = check_links(site)
+    assert result.broken == []
+    assert result.links > 20
+    assert result.with_anchor > 0
 
 
 def test_verification_page_reports_what_was_measured_on_this_build(site: Path) -> None:
@@ -93,6 +83,20 @@ def test_verification_page_reports_what_was_measured_on_this_build(site: Path) -
     assert "結果が違う組は 0 組でした" in html
     assert "製品と個別の作物の組を 1 組選び" in html
     assert 'href="verify.html"' in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_listing_has_a_filter_and_marks_where_you_are(site: Path) -> None:
+    html = (site / "product/index.html").read_text(encoding="utf-8")
+    assert 'id="filter"' in html
+    assert '<a href="../product/index.html" aria-current="page">製品</a>' in html
+    assert 'href="../product/100.html"' in html
+
+
+def test_link_to_an_item_on_the_same_page_is_checked(tmp_path: Path) -> None:
+    (tmp_path / "a.html").write_text('<a href="#here">x</a><p id="here">y</p>', encoding="utf-8")
+    assert check_links(tmp_path).broken == []
+    (tmp_path / "b.html").write_text('<a href="#nowhere">x</a>', encoding="utf-8")
+    assert check_links(tmp_path).broken == ["b.html: #nowhere"]
 
 
 def test_build_fails_when_a_page_has_a_broken_link(tmp_path: Path) -> None:

@@ -3,7 +3,7 @@
 from html import escape
 
 from noyaku.front_page import REPOSITORY
-from noyaku.rdf import SOURCE_SYSTEM
+from noyaku.layout import shell
 from noyaku.site_checks import LinkCheck, ScreenCheck
 
 FILE_NAME = "verify.html"
@@ -41,11 +41,7 @@ def verify_page(
         "<p>全部の組を調べたものではありません。</p>"
     )
     tests = f"{REPOSITORY}/blob/main/tests"
-    return (
-        '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        f'<title>確かめたこと - {title}</title><link rel="stylesheet" href="style.css"></head><body>'
-        f'<nav><a href="index.html">{title}</a></nav>'
+    body = (
         "<h1>確かめたこと</h1>"
         f"<p>{snapshot} 時点のデータについて、何を、どう確かめたかをまとめます。"
         "どれも、下の手順で同じ結果を出せます。</p>"
@@ -97,6 +93,6 @@ def verify_page(
         "</ul>"
         "<h2>全部のテストを動かす</h2>"
         + _code("uv sync\nuv run pytest\nuv run ruff check .")
-        + f'<footer>出典:「農薬登録情報提供システム」(農林水産省)(<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)'
-        f'を加工して作成。{snapshot} 時点。<a href="{REPOSITORY}">{REPOSITORY}</a></footer></body></html>'
+        + f'<p>処理とテスト: <a href="{REPOSITORY}">{REPOSITORY}</a></p>'
     )
+    return shell("確かめたこと", body, snapshot, current=FILE_NAME)

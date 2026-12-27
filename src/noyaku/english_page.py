@@ -4,6 +4,7 @@ from html import escape
 from typing import Any
 
 from noyaku.front_page import CVO_PAGE, LICENSE_URL, REPOSITORY, TERMS_URL
+from noyaku.layout import shell
 from noyaku.rdf import QA_DOCUMENT, SOURCE_SYSTEM, Uris
 
 FILE_NAME = "en.html"
@@ -37,12 +38,7 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         f'<tr><td><a href="data/rdf/{snapshot}/{escape(name)}">{escape(name)}</a></td><td>{count:,}</td></tr>'
         for name, count in dumps.items()
     )
-    return (
-        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Pesticide registrations in Japan, with the rules for reading them</title>"
-        '<link rel="stylesheet" href="style.css"></head><body>'
-        '<nav><a href="index.html">日本語</a></nav>'
+    body = (
         "<h1>Pesticide registrations in Japan, with the rules for reading them</h1>"
         f"<p>Snapshot of {snapshot}.</p>"
         '<p class="notice">This dataset was made by editing information from the Pesticide Registration '
@@ -99,5 +95,11 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         f'<p>This dataset is licensed under <a href="{LICENSE_URL}">CC BY 4.0</a>. The code that builds it, '
         f'with its tests, is at <a href="{REPOSITORY}">{REPOSITORY}</a> (MIT License). '
         f'The linked Crop Vocabulary (CVO) ver. 3.12 is published under <a href="{LICENSE_URL}">CC BY 4.0</a>.</p>'
-        "</body></html>"
+    )
+    return shell(
+        "Pesticide registrations in Japan, with the rules for reading them",
+        body,
+        snapshot,
+        current=FILE_NAME,
+        lang="en",
     )
