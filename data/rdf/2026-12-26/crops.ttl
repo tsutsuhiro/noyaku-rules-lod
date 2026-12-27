@@ -15158,5 +15158,5 @@
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/> a skos:ConceptScheme ;
     dcterms:source <https://pesticide.maff.go.jp/> ;
-    dcterms:title "農薬登録の作物項目"@ja .
+    dcterms:title "農薬登録の作物名"@ja .
 

@@ -1,5 +1,5 @@
-# ある製品の登録行のうち、ある作物に関係するものを、根拠と段つきで並べる。
-# 段(level)がいちばん小さい行が、より個別の登録。
+# ある製品の適用表のうち、ある作物に関係する行を、根拠と上位の段数とともに並べる。
+# 上位の段数(level)がいちばん小さい行が、より個別の登録。
 # 読むファイル: 全部
 PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

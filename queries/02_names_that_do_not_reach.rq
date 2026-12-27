@@ -1,4 +1,4 @@
-# ある作物を含む作物群の名前なのに、その作物には及ばない登録名(「〜を除く」に当たるもの)。
+# その作物を含む作物群の名前でありながら、その作物には登録が及ばない作物名(「〜を除く」に当たるものなど)。
 # 読むファイル: crops.ttl、vocab.ttl、reach.nt.gz
 PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

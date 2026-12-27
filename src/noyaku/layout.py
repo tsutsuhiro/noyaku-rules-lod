@@ -6,15 +6,13 @@ from noyaku.rdf import SOURCE_SYSTEM
 
 SITE_TITLE = "農薬登録の内容と読み方の規則"
 NOTICE = (
-    "「農薬登録情報提供システム」(農林水産省)の情報を編集・加工して作成したものです。"
-    "農林水産省が作成・保証したものではありません。"
-    "示しているのは登録上の根拠で、使用の可否ではありません。"
-    "農薬を使うときは、必ず製品のラベルで確かめてください。"
+    "このサイトで分かるのは、登録上の根拠があるかどうかです。"
+    "農薬を使う前に、必ず製品のラベルで使用方法を確かめてください。"
 )
 NAVIGATION = (
     ("index.html", "トップ"),
     ("check.html", "根拠を引く"),
-    ("crop/index.html", "作物"),
+    ("crop/index.html", "作物名"),
     ("product/index.html", "製品"),
     ("pest/index.html", "病害虫・雑草"),
     ("verify.html", "確かめたこと"),
@@ -40,7 +38,7 @@ def header(root: str, current: str = "") -> str:
 def footer(snapshot: str) -> str:
     return (
         '<footer class="site-footer">出典:「農薬登録情報提供システム」(農林水産省)('
-        f'<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)を加工して作成。{snapshot} 時点。'
+        f'<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)を加工して作成({snapshot} 時点)。'
         "農林水産省が作成・保証したものではありません。</footer>"
     )
 

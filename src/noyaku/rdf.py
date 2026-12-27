@@ -1,10 +1,10 @@
 """元データと読み方の規則を RDF にする。
 
 URI は、元データが持つ番号(作物コード、病害虫コード、登録番号)から作る。
-適用情報の行には番号がないので、行の内容から作る。内容が同じなら、いつ作っても同じ URI になる。
+適用表の行には番号がないので、行の内容から作る。内容が同じなら、いつ作っても同じ URI になる。
 
-文書になるのは、作物項目・病害虫雑草・製品・語彙・データの説明。
-適用情報は製品の文書の中、登録の及び方は対象の作物の文書の中の項目(# 付きの URI)にする。
+文書になるのは、作物名・病害虫雑草・製品・語彙・データの説明。
+適用表の行は製品の文書の中、判定は対象の作物の文書の中の項目(# 付きの URI)にする。
 """
 
 import hashlib
@@ -87,12 +87,12 @@ class Uris:
         return URIRef(f"{self.base}product/{number}")
 
     def application(self, identifier: str) -> URIRef:
-        """適用情報は、製品の文書の中の1項目。"""
+        """適用表の行は、製品の文書の中の1項目。"""
         number, digest = identifier.split("-")
         return URIRef(f"{self.base}product/{number}#a-{digest}")
 
     def reach(self, registered: str, target: str) -> URIRef:
-        """登録の及び方は、対象の作物の文書の中の1項目。"""
+        """作物名が及ぶかの判定は、対象の作物の文書の中の1項目。"""
         return URIRef(f"{self.base}crop/{target}#reach-{registered}")
 
     def kind(self, label: str) -> URIRef:
@@ -122,97 +122,100 @@ def _graph(uris: Uris) -> Graph:
 _CLASSES = [
     (
         "CropItem",
-        "作物項目",
-        "Crop item",
-        "登録に使われる作物名の1つ。作物群、個別の作物、除外や条件の付いた名前を含む。",
+        "作物名",
+        "Crop name in registrations",
+        "適用表に書かれる作物名。個別の作物のほか、作物群や、除外・条件の付いた名前を含む。",
     ),
-    ("Pest", "病害虫・雑草", "Pest or weed", "適用の対象になる病害虫または雑草の名前。"),
+    ("Pest", "病害虫・雑草", "Pest or weed", "適用表に書かれる病害虫または雑草の名前。"),
     ("Product", "農薬の製品", "Pesticide product", "登録番号を持つ農薬の製品。"),
     (
         "Application",
-        "適用情報",
-        "Registered application",
-        "ある製品の登録内容の1行。作物名、病害虫、使用方法、時期、回数など。",
+        "適用表の行",
+        "Row of the application table",
+        "製品の適用表の1行。作物名、病害虫・雑草、使用方法、使用時期、使用回数などを持つ。",
     ),
     (
         "Reach",
-        "登録の及び方",
-        "Reach of a registered crop name",
-        "ある作物名での登録が、ある作物に及ぶかどうかと、その根拠。",
+        "作物名が及ぶかの判定",
+        "Whether a registered crop name reaches a crop",
+        "ある作物名への登録が、ある個別の作物に及ぶかどうかと、その根拠。",
     ),
     (
         "QaItem",
         "通知の Q&A の項目",
         "Item of the official Q&A",
-        "読み方の根拠になる、通知の Q&A の項目。",
+        "判定の根拠になる、農林水産省の通知の Q&A の項目。",
     ),
 ]
 
+_AS_WRITTEN = "元データに書かれたとおりの文。"
+_AS_NUMBER = "元データの数値。"
 _PROPERTIES = [
     (
         "kind",
-        "項目の種類",
-        "kind of crop item",
-        "作物項目が、基本の作物群・個別作物・除外付きなどのどれか。",
+        "作物名の種類",
+        "kind of crop name",
+        "作物群、個別の作物、除外付きなど、作物名の種類。",
     ),
-    ("baseItem", "基本の項目", "base item", "同じ分類の、条件も除外も付かない作物項目。"),
+    ("baseItem", "もとの作物名", "base crop name", "同じ分類で、条件も除外も付かない作物名。"),
     (
         "excludes",
-        "除外する作物",
+        "除外する作物名",
         "excludes",
-        "「〜を除く」と書かれた作物項目。作物群のこともある。",
+        "「〜を除く」で除かれる作物名。作物群のこともある。",
     ),
-    ("condition", "条件", "condition", "名前に付いた栽培条件などの語。"),
+    ("condition", "条件", "condition", "作物名に付いた栽培条件などの語。"),
     (
         "unresolvedExclusion",
-        "解決できない除外の語",
+        "作物名に対応づけられない除外の語",
         "unresolved exclusion term",
-        "作物項目に対応づけられなかった、除外の語。",
+        "「〜を除く」に書かれた語のうち、作物名の一覧に見つからないもの。",
     ),
-    ("registeredAs", "登録された作物名", "registered as", "登録に書かれた作物項目。"),
-    ("targetCrop", "対象の作物", "target crop", "及ぶかどうかを見る、個別の作物。"),
-    ("basis", "根拠", "basis", "及ぶ、または及ばないと読む根拠の種類。"),
-    ("covers", "及ぶ", "covers", "登録が対象の作物に及ぶと読めるとき true。"),
+    ("registeredAs", "登録の作物名", "registered crop name", "判定する登録の作物名。"),
+    ("targetCrop", "対象の作物", "target crop", "登録が及ぶかを判定する個別の作物。"),
+    ("basis", "根拠", "basis", "及ぶ、または及ばないと判定した根拠の種類。"),
+    ("covers", "及ぶ", "covers", "登録が対象の作物に及ぶと判定したとき true。"),
     (
         "level",
-        "段",
-        "level",
-        "0 は作物そのもの。数が大きいほど広い作物群を経由する。小さい段の登録が優先する。",
+        "上位の段数",
+        "levels up",
+        "0 は作物そのもの、1 はすぐ上の作物群。数が大きいほど広い作物群を経由する。"
+        "登録が重なるときは、段数の小さい登録の内容に従う。",
     ),
     (
         "needsReview",
-        "確かめが要る",
-        "needs review",
-        "除外や条件、旧い作物群を経由するため、製品のラベルで確かめるべきとき true。",
+        "ラベルでの確認が必要",
+        "needs checking on the label",
+        "除外・条件・廃止された作物群を経由する判定のとき true。製品のラベルで確かめる必要がある。",
     ),
-    ("basedOn", "根拠の項目", "based on", "読み方の根拠になる Q&A の項目。"),
-    ("product", "製品", "product", "この適用情報が属する製品。"),
+    ("basedOn", "根拠の Q&A", "based on", "判定の根拠になる Q&A の項目。"),
+    ("product", "製品", "product", "この行が属する製品。"),
     (
         "crop",
-        "作物項目",
-        "crop item",
-        "登録された作物名に対応する作物項目。一覧にない名前には付かない。",
+        "作物名",
+        "crop name",
+        "行の作物名に対応する作物名。作物名の一覧にない名前には付かない。",
     ),
     (
         "registeredCropName",
-        "登録された作物名(原文)",
-        "registered crop name",
-        "元データに書かれた作物名のまま。",
+        "作物名(原文)",
+        "crop name as written",
+        "元データに書かれたとおりの作物名。",
     ),
     (
         "pest",
         "病害虫・雑草",
         "pest or weed",
-        "登録された名前に対応する病害虫・雑草。同じ名前が2つの番号を持つときは付かない。",
+        "行の病害虫・雑草名に対応する病害虫・雑草。同じ名前に番号が2つあるときは付かない。",
     ),
     (
         "registeredPestName",
-        "登録された病害虫・雑草の名前(原文)",
-        "registered pest name",
-        "元データに書かれた名前のまま。",
+        "病害虫・雑草(原文)",
+        "pest name as written",
+        "元データに書かれたとおりの病害虫・雑草名。",
     ),
     ("registrationNumber", "登録番号", "registration number", "農薬の登録番号。"),
-    ("productType", "農薬の種類", "type of pesticide", "有効成分と剤型による種類の名前。"),
+    ("productType", "農薬の種類", "type of pesticide", "有効成分と剤型を表す種類名。"),
     ("use", "用途", "use", "殺虫剤、殺菌剤、除草剤など。"),
     ("registeredOn", "登録年月日", "date of registration", "製品が登録された日。"),
     ("method", "使用方法", "method of use", "散布、土壌混和など。"),
@@ -225,54 +228,78 @@ _PROPERTIES = [
         "pesticide it is applied with",
         "展着剤などで、一緒に使う農薬の名称。",
     ),
-    ("dilution", "希釈倍数・使用量", "dilution or dose", "元データの文のまま。"),
-    ("dilutionMin", "希釈倍数・使用量(最小)", "dilution or dose, minimum", "元データの数値。"),
-    ("dilutionMax", "希釈倍数・使用量(最大)", "dilution or dose, maximum", "元データの数値。"),
+    ("dilution", "希釈倍数・使用量", "dilution or dose", _AS_WRITTEN),
+    ("dilutionMin", "希釈倍数・使用量(最小)", "dilution or dose, minimum", _AS_NUMBER),
+    ("dilutionMax", "希釈倍数・使用量(最大)", "dilution or dose, maximum", _AS_NUMBER),
     (
         "dilutionUnitCode",
-        "希釈倍数・使用量(単位の番号)",
+        "希釈倍数・使用量の単位コード",
         "dilution or dose, unit code",
-        "元データの単位の番号。",
+        "元データの単位コード。",
     ),
-    ("usageTime", "使用時期", "time of use", "元データの文のまま。"),
+    ("usageTime", "使用時期", "time of use", _AS_WRITTEN),
     (
         "preHarvestDays",
         "収穫前日数",
         "days before harvest",
-        "使用時期の文の全体が「収穫N日前まで」または「収穫前日まで」のときだけ付く日数。前日は 1。",
+        "使用時期の欄が「収穫N日前まで」または「収穫前日まで」だけのときに付く日数。収穫前日は 1。",
     ),
     ("purpose", "使用目的", "purpose", "植物成長調整剤などの使用目的。"),
-    ("sprayVolume", "散布液量", "spray volume", "元データの文のまま。"),
-    ("sprayVolumeMin", "散布液量(最小)", "spray volume, minimum", "元データの数値。"),
-    ("sprayVolumeMax", "散布液量(最大)", "spray volume, maximum", "元データの数値。"),
+    ("sprayVolume", "散布液量", "spray volume", _AS_WRITTEN),
+    ("sprayVolumeMin", "散布液量(最小)", "spray volume, minimum", _AS_NUMBER),
+    ("sprayVolumeMax", "散布液量(最大)", "spray volume, maximum", _AS_NUMBER),
     (
         "sprayVolumeUnitCode",
-        "散布液量(単位の番号)",
+        "散布液量の単位コード",
         "spray volume, unit code",
-        "元データの単位の番号。",
+        "元データの単位コード。",
     ),
-    ("fumigationTime", "くん蒸時間", "fumigation time", "元データの文のまま。"),
-    ("fumigationTemperature", "くん蒸温度", "fumigation temperature", "元データの文のまま。"),
-    ("useCount", "本剤の使用回数", "number of uses of this product", "元データの文のまま。"),
+    ("fumigationTime", "くん蒸時間", "fumigation time", _AS_WRITTEN),
+    ("fumigationTemperature", "くん蒸温度", "fumigation temperature", _AS_WRITTEN),
+    ("useCount", "本剤の使用回数", "number of uses of this product", _AS_WRITTEN),
     *[
         (
             f"totalUseCount{n}",
             f"総使用回数{n}",
             f"total number of uses, ingredient {n}",
-            f"{n}番目の有効成分を含む農薬の総使用回数。元データの文のまま。",
+            f"{n}番目の有効成分を含む農薬の総使用回数。元データに書かれたとおりの文。",
         )
         for n in range(1, 6)
     ],
 ]
 
+# 公開する表示名。内部の識別子(crops.KIND_*、rules.BASIS_*)とは別に持つ
+KIND_LABELS = {
+    crop_kinds.KIND_BASE_GROUP: "作物群",
+    crop_kinds.KIND_BASE_CROP: "個別の作物",
+    crop_kinds.KIND_EXCLUSION: "除外付きの作物名",
+    crop_kinds.KIND_CONDITION: "条件付きの作物名",
+    crop_kinds.KIND_EXCLUSION_WITH_CONDITION: "条件と除外が付いた作物名",
+    crop_kinds.KIND_ALIAS: "別名・廃止された作物群・品種名",
+    crop_kinds.KIND_UNINTERPRETED: "読み方を決められない作物名",
+}
 _KIND_NOTES = {
-    crop_kinds.KIND_BASE_GROUP: "作物群そのもの。",
-    crop_kinds.KIND_BASE_CROP: "個別の作物そのもの。",
-    crop_kinds.KIND_EXCLUSION: "作物群から、名指しした作物を除いたもの。",
-    crop_kinds.KIND_CONDITION: "栽培条件などが付いたもの。",
-    crop_kinds.KIND_EXCLUSION_WITH_CONDITION: "条件と除外の両方が付いたもの。",
+    crop_kinds.KIND_BASE_GROUP: "条件も除外も付かない作物群。",
+    crop_kinds.KIND_BASE_CROP: "条件も除外も付かない個別の作物。",
+    crop_kinds.KIND_EXCLUSION: "作物群などから、「〜を除く」で一部の作物を除いた作物名。",
+    crop_kinds.KIND_CONDITION: "栽培条件などが付いた作物名。",
+    crop_kinds.KIND_EXCLUSION_WITH_CONDITION: "条件と「〜を除く」の両方が付いた作物名。",
     crop_kinds.KIND_ALIAS: "別名、廃止された作物群、品種名など。",
-    crop_kinds.KIND_UNINTERPRETED: "名前の読み方を決められないもの。及ぶとは扱わない。",
+    crop_kinds.KIND_UNINTERPRETED: "読み方を決められない作物名。どの作物にも及ぶとは扱わない。",
+}
+BASIS_LABELS = {
+    rules.BASIS_DIRECT: "作物そのものへの登録",
+    rules.BASIS_OWN_CONDITION: "作物そのものへの条件付きの登録",
+    rules.BASIS_MUTUAL_ALIAS: "互いに及ぶ別名への登録(みずなとみぶな)",
+    rules.BASIS_BASE_OF_ALIAS: "もとの作物名への登録(別名に及ぶ)",
+    rules.BASIS_GROUP: "作物群への登録",
+    rules.BASIS_GROUP_EXCLUSION: "除外付きの作物群への登録(除外に当たらない)",
+    rules.BASIS_GROUP_CONDITION: "条件付きの作物群への登録",
+    rules.BASIS_OLD_GROUP: "廃止された作物群への登録",
+    rules.BASIS_FORMER_CLASS: "分類が移る前の作物群への登録",
+    rules.BASIS_EXCLUDED: "除外付きの作物群への登録(除外に当たる)",
+    rules.BASIS_NOT_EXTENDED: "別名・品種名への登録(及ばない)",
+    rules.BASIS_UNINTERPRETED: "読み方を決められない作物名への登録",
 }
 
 
@@ -297,13 +324,13 @@ def build_vocabulary(uris: Uris) -> Graph:
             graph.add((term, RDFS.label, Literal(en, lang="en")))
             graph.add((term, RDFS.comment, _ja(comment)))
             graph.add((term, RDFS.isDefinedBy, ontology))
-    for label, note in _KIND_NOTES.items():
-        graph.add((uris.kind(label), RDF.type, SKOS.Concept))
-        graph.add((uris.kind(label), SKOS.prefLabel, _ja(label)))
-        graph.add((uris.kind(label), SKOS.definition, _ja(note)))
-    for label in BASIS_SLUGS:
-        graph.add((uris.basis(label), RDF.type, SKOS.Concept))
-        graph.add((uris.basis(label), SKOS.prefLabel, _ja(label)))
+    for kind_id, note in _KIND_NOTES.items():
+        graph.add((uris.kind(kind_id), RDF.type, SKOS.Concept))
+        graph.add((uris.kind(kind_id), SKOS.prefLabel, _ja(KIND_LABELS[kind_id])))
+        graph.add((uris.kind(kind_id), SKOS.definition, _ja(note)))
+    for basis_id in BASIS_SLUGS:
+        graph.add((uris.basis(basis_id), RDF.type, SKOS.Concept))
+        graph.add((uris.basis(basis_id), SKOS.prefLabel, _ja(BASIS_LABELS[basis_id])))
     for ref in (rules.REF_PRINCIPLE, *(f"Q{n}" for n in range(1, 14))):
         graph.add((uris.qa(ref), RDF.type, vocab.QaItem))
         graph.add((uris.qa(ref), RDFS.label, _ja(ref)))
@@ -322,7 +349,7 @@ def build_crops(uris: Uris, master: CropMaster) -> Graph:
     graph = _graph(uris)
     vocab = uris.vocab
     graph.add((uris.crop_scheme, RDF.type, SKOS.ConceptScheme))
-    graph.add((uris.crop_scheme, DCTERMS.title, _ja("農薬登録の作物項目")))
+    graph.add((uris.crop_scheme, DCTERMS.title, _ja("農薬登録の作物名")))
     graph.add((uris.crop_scheme, DCTERMS.source, URIRef(SOURCE_SYSTEM)))
     for crop in master.crops:
         node = uris.crop(crop.code)

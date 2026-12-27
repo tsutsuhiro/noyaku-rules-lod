@@ -39,9 +39,9 @@ LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 TERMS_OF_SOURCE = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
 TITLE = "農薬登録の内容と読み方の規則"
 DESCRIPTION = (
-    "「農薬登録情報提供システム」(農林水産省)の情報を編集・加工して作成したもの。"
+    "「農薬登録情報提供システム」(農林水産省)の情報を tsutsuhiro が編集・加工して作成したもの。"
     "農林水産省が作成・保証したものではない。"
-    "示すのは登録上の根拠で、使用の可否ではない。使うときは製品のラベルで確かめること。"
+    "示すのは登録上の根拠であり、農薬を使う前には製品のラベルで使用方法を確かめること。"
 )
 
 
@@ -79,8 +79,10 @@ def describe(uris: Uris, snapshot: str, counts: dict[str, int]) -> Graph:
     graph.add((dataset, DCTERMS.conformsTo, URIRef(TERMS_OF_SOURCE)))
     graph.add((dataset, VOID.vocabulary, URIRef(str(uris.vocab)[:-1])))
     graph.add((dataset, VOID.uriSpace, Literal(uris.base)))
-    graph.add((dataset, VOID.triples, Literal(sum(counts.values()))))
-    for name in counts:
+    # データのファイルだけを数える。データの説明と形(SHACL)は含めない
+    data_files = {n: c for n, c in counts.items() if n not in (DESCRIPTION_FILE, SHAPES_FILE)}
+    graph.add((dataset, VOID.triples, Literal(sum(data_files.values()))))
+    for name in data_files:
         graph.add((dataset, VOID.dataDump, URIRef(f"{uris.base}data/rdf/{snapshot}/{name}")))
     return graph
 

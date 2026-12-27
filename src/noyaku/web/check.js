@@ -58,8 +58,8 @@ async function show(productKey, cropName, useDate, harvestDate) {
   const code = cropByName.get(normalize(cropName));
   if (!number || !code) {
     element("message").textContent = !number
-      ? "この登録番号または名称の製品が、データにありません。"
-      : "この名前の作物が、データにありません。候補から選んでください。";
+      ? "この登録番号または名称の製品は、データにありません。"
+      : "この名前の作物は、データにありません。候補から選んでください。";
     return;
   }
   element("message").textContent = "読み込んでいます。";
@@ -76,23 +76,25 @@ async function show(productKey, cropName, useDate, harvestDate) {
   element("unreadable").textContent =
     unreadable.length === 0
       ? ""
-      : `この製品には、作物名が作物の一覧にない登録行が ${unreadable.length} 件あります(` +
+      : `この製品の適用表には、作物名の一覧にない作物名の行が ${unreadable.length} 行あります(` +
         [...new Set(unreadable.map((row) => row.registeredCropName))].join("、") +
-        ")。この画面では、どの作物に及ぶかを読めません。製品のラベルで確かめてください。";
+        ")。これらの行がどの作物に及ぶかは判定できません。製品のラベルで確かめてください。";
   element("subject").textContent =
-    `${text(productNode["skos:prefLabel"])}(登録番号 ${number})と ${text(cropNode["skos:prefLabel"])}。関係する登録行は ${rows.length} 件です。`;
+    `${text(productNode["skos:prefLabel"])}(登録番号 ${number})の適用表のうち、` +
+    `${text(cropNode["skos:prefLabel"])}に関係する行は ${rows.length} 行です。`;
   const days = daysBetween(useDate, harvestDate);
   element("days").textContent =
     days === null
       ? useDate || harvestDate
-        ? "使用日と収穫日の両方を、収穫日が後になるように入れると、収穫前日数と比べます。"
+        ? "使用日と収穫日の両方を入れると(収穫日は使用日以降)、収穫前日数と比べます。"
         : ""
-      : `入力は、収穫の ${days} 日前の使用です。「この登録内容に従う」行の収穫前日数と比べます。` +
-        "使用時期の文が「収穫N日前まで」「収穫前日まで」以外の書き方の行は、文で確かめてください。";
+      : `入力した日付では、使用は収穫の ${days} 日前です。「この登録内容に従う」行の収穫前日数と比べます。` +
+        "使用時期の欄が「収穫N日前まで」「収穫前日まで」以外の行は、使用時期の文で確かめてください。";
   const table = element("rows");
   table.replaceChildren();
+  table.hidden = rows.length === 0;
   const head = table.insertRow();
-  for (const title of ["登録された作物名", "病害虫・雑草", "根拠", "段", "製品単位の読み", "病害虫単位の読み", "使用時期", ...(days === null ? [] : ["入力の日数"]), "本剤の使用回数", "希釈倍数・使用量", "使用方法"]) {
+  for (const title of ["作物名", "病害虫・雑草", "根拠", "上位の段数", "製品全体で比べた結果", "病害虫ごとに比べた結果", "使用時期", ...(days === null ? [] : ["入力日との比較"]), "本剤の使用回数", "希釈倍数・使用量", "使用方法"]) {
     const th = document.createElement("th");
     th.textContent = title;
     head.append(th);
@@ -123,7 +125,7 @@ async function show(productKey, cropName, useDate, harvestDate) {
     cell(tr, text(row.application["nrl:method"]));
   }
   if (outside > 0) {
-    element("conclusion").textContent += `。ただし、入力の日数が範囲外の行が ${outside} 件あります`;
+    element("conclusion").textContent += `。ただし、収穫前日数を満たさない行が ${outside} 行あります。`;
   }
   element("message").textContent = "";
   element("result").hidden = false;

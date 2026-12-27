@@ -2,7 +2,7 @@
 
     uv run python -m noyaku.site data/source/2026-12-26 site
 
-文書になるのは、作物項目・病害虫雑草・製品・語彙・データの説明。
+文書になるのは、作物名・病害虫雑草・製品・語彙・データの説明。
 `<URI の先頭>crop/<作物コード>` を開くと `crop/<作物コード>.html` が返り、
 同じ場所の `.ttl` と `.jsonld` が、同じ内容の RDF になる。
 """
@@ -17,8 +17,8 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from rdflib import RDF, RDFS, Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, SKOS
+from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, PROV, SKOS, VOID
 
 from noyaku import crops as crop_kinds
 from noyaku import rules
@@ -29,6 +29,7 @@ from noyaku.front_page import count_facts, front_page
 from noyaku.layout import NOTICE, SITE_TITLE, shell
 from noyaku.links import build_links, links_beside
 from noyaku.rdf import (
+    BASIS_LABELS,
     BASIS_SLUGS,
     DEFAULT_BASE,
     Triple,
@@ -49,15 +50,15 @@ WEB_FILES = ("check.html", "check.js", "judge.js", "style.css")
 _BUILT_IN_LABELS = {
     str(RDF.type): "種類",
     str(SKOS.prefLabel): "名前",
-    str(SKOS.altLabel): "別の書き方",
+    str(SKOS.altLabel): "別の表記",
     str(SKOS.notation): "番号",
     str(SKOS.broader): "上位の作物群",
-    str(SKOS.closeMatch): "近い意味の、外の語彙の概念",
+    str(SKOS.closeMatch): "近い意味の概念(他の語彙)",
     str(SKOS.Concept): "概念",
     str(SKOS.inScheme): "属する体系",
-    str(SKOS.topConceptOf): "最上位",
-    str(SKOS.definition): "説明",
-    str(RDFS.label): "名前",
+    str(SKOS.topConceptOf): "最上位として属する体系",
+    str(SKOS.definition): "定義",
+    str(RDFS.label): "ラベル",
     str(RDFS.comment): "説明",
     str(RDFS.isDefinedBy): "定義している語彙",
     str(DCTERMS.title): "題",
@@ -65,8 +66,17 @@ _BUILT_IN_LABELS = {
     str(DCTERMS.issued): "時点",
     str(DCTERMS.license): "利用条件",
     str(DCTERMS.source): "出典",
-    str(DCTERMS.isPartOf): "含む文書",
+    str(DCTERMS.isPartOf): "収録されている文書",
     str(DCTERMS.conformsTo): "出典の利用規約",
+    str(VOID.dataDump): "ダウンロード用のファイル",
+    str(VOID.triples): "トリプル数",
+    str(VOID.uriSpace): "URI の先頭",
+    str(VOID.vocabulary): "使っている語彙",
+    str(VOID.Dataset): "データセット",
+    str(PROV.wasDerivedFrom): "作成のもとにしたデータ",
+    str(OWL.Ontology): "オントロジー",
+    str(OWL.Class): "クラス",
+    str(RDF.Property): "プロパティ",
 }
 _LABEL_PROPERTIES = (SKOS.prefLabel, RDFS.label, DCTERMS.title)
 # 「この URI が表すもの」の表で、名前と番号の次に並べる項目(語彙の名前)
@@ -226,18 +236,20 @@ class Site:
         head = "".join(
             f"<th>{title}</th>"
             for title in (
-                "登録された作物名",
+                "作物名",
                 "及ぶか",
                 "根拠",
-                "段",
-                "ラベルで確かめる",
-                "根拠の項目",
+                "上位の段数",
+                "ラベルでの確認",
+                "根拠の Q&amp;A",
             )
         )
         body = "".join(html for _, html in sorted(rows))
         return (
-            "<p>段は、0 が作物そのものの登録で、数が大きいほど広い作物群の登録です。"
-            "「要確認」は、除外・条件・旧い作物群を経由する読みです。</p>"
+            "<p>上位の段数は、0 が作物そのものへの登録、1 がすぐ上の作物群への登録で、"
+            "数が大きいほど広い作物群への登録です。"
+            "除外・条件・廃止された作物群を経由する判定には「要確認」を付けています。"
+            "製品のラベルで確かめてください。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
@@ -273,8 +285,8 @@ class Site:
         )
         body = "".join(html for _, html in sorted(rows))
         return (
-            f'<p class="count">{len(rows):,} 件。希釈倍数と散布液量の数値、単位の番号は、'
-            "RDF(Turtle、JSON-LD)に入っています。</p>"
+            f'<p class="count">{len(rows):,} 行。希釈倍数と散布液量の数値と単位コードは、'
+            "RDF(Turtle、JSON-LD)に含まれます。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
@@ -286,7 +298,7 @@ class Site:
         columns = sorted(
             {p for cells in items.values() for p in cells}, key=lambda p: self.labels.get(p, p)
         )
-        head = "<th>名前</th>" + "".join(
+        head = "<th>識別子</th>" + "".join(
             f"<th>{escape(self.labels.get(p, p))}</th>" for p in columns
         )
         body = "".join(
@@ -321,19 +333,19 @@ class Site:
         sections = [f"<h2>この URI が表すもの</h2>{self.property_table(subject, triples, depth)}"]
         if kind == "crop":
             table = self.reach_table(subject, triples, depth)
-            heading = "この作物に関係する登録名(登録が及ぶか、及ばないか)"
+            heading = "この作物に及ぶ作物名と、及ばない作物名"
         elif kind == "product":
             table = self.application_table(subject, triples, depth)
-            heading = "適用情報"
+            heading = "適用表"
         else:
             table = self.item_table(subject, triples, depth)
-            heading = "この文書の中の項目"
+            heading = "このページに含まれる項目"
         if table:
             sections.append(f"<h2>{heading}</h2>{table}")
         for predicate, heading, by_document in (
-            (vocab.registeredAs, "この名前での登録が関係する作物", False),
-            (vocab.crop, "この名前で登録されている製品", True),
-            (vocab.pest, "この病害虫・雑草が登録されている製品", True),
+            (vocab.registeredAs, "この作物名への登録が及ぶかを判定した作物", False),
+            (vocab.crop, "この作物名で登録している製品", True),
+            (vocab.pest, "この病害虫・雑草の登録がある製品", True),
         ):
             listing = self.incoming_list(predicate, subject, depth, by_document)
             if listing:
@@ -385,8 +397,8 @@ def _listing_page(site: Site, kind: str, label: str) -> str:
     body = (
         f"<h1>{label}の一覧</h1>"
         f'<p class="count"><span id="shown">{len(uris):,}</span> / {len(uris):,} 件</p>'
-        f'<input id="filter" class="filter" type="search" placeholder="名前や番号でしぼる" '
-        f'aria-label="{label}を名前や番号でしぼる">'
+        f'<input id="filter" class="filter" type="search" placeholder="名前や番号で絞り込む" '
+        f'aria-label="{label}を名前や番号で絞り込む">'
         f'<ul id="list" class="list">{rows}</ul>' + _FILTER_SCRIPT
     )
     return shell(f"{label}の一覧", body, site.snapshot, root="../", current=f"{kind}/index.html")
@@ -423,7 +435,7 @@ def _write_lookup_screen(uris: Uris, master: Any, rows: list[dict[str, str]], ou
     ]
     _write_json(out / "index" / "products.json", products)
     _write_json(out / "index" / "crops.json", targets)
-    basis = {f"basis-{slug}": label for label, slug in BASIS_SLUGS.items()}
+    basis = {f"basis-{slug}": BASIS_LABELS[label] for label, slug in BASIS_SLUGS.items()}
     _write_json(out / "index" / "site.json", {"base": uris.base, "basis": basis})
     for name in WEB_FILES:
         with resources.as_file(resources.files("noyaku").joinpath("web", name)) as path:
@@ -501,7 +513,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         )
         if not path.endswith("/"):
             written[path.split("/", 1)[0]] += 1
-    for kind, label in (("crop", "作物項目"), ("pest", "病害虫・雑草"), ("product", "製品")):
+    for kind, label in (("crop", "作物名"), ("pest", "病害虫・雑草"), ("product", "製品")):
         (out / kind / "index.html").write_text(_listing_page(site, kind, label), encoding="utf-8")
     facts = count_facts(uris, (t for triples in site.by_document.values() for t in triples))
     (out / "index.html").write_text(

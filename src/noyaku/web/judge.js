@@ -1,9 +1,9 @@
 // 公開している JSON-LD(製品の文書と、作物の文書)だけを使って、
-// ある製品の登録行を、ある作物について読む。
+// ある製品の適用表の行が、ある作物に及ぶかを判定する。
 //
-// 及ぶ行が複数の段にあるとき、いちばん個別の段の登録内容に従う(通知 Q&A の Q3、Q7)。
-// 段を製品の全行で比べる読み(製品単位)と、同じ病害虫雑草の行どうしで比べる読み(病害虫単位)の
-// 両方を返す。2つの読みで結果が違う行は、どちらとも決めない。
+// 及ぶ行が複数の段数にあるとき、段数のいちばん小さい登録の内容に従う(通知 Q&A の Q3、Q7)。
+// 段数を製品の全行で比べた結果と、同じ病害虫・雑草の行どうしで比べた結果の両方を返す。
+// 2つの結果が違う行は、どちらとも決めない。
 
 export const STATUS_APPLIES = "この登録内容に従う";
 export const STATUS_OVERRIDDEN = "より個別の登録が優先";
@@ -37,7 +37,7 @@ function statuses(rows, keyOf) {
   });
 }
 
-// 製品の文書と作物の文書から、その作物に関係する登録行を返す。関係しない行は返さない。
+// 製品の文書と作物の文書から、その作物に関係する適用表の行を返す。関係しない行は返さない。
 export function judge(productDocument, cropDocument, cropUri) {
   const reaches = new Map();
   for (const reach of nodes(cropDocument, "nrl:Reach")) {
@@ -65,9 +65,9 @@ export function judge(productDocument, cropDocument, cropUri) {
   return rows.map((row, index) => ({ ...row, strict: strict[index], perPest: perPest[index] }));
 }
 
-export const DAYS_WITHIN = "日数の範囲内";
-export const DAYS_OUTSIDE = "日数の範囲外";
-export const DAYS_UNKNOWN = "文で確かめる";
+export const DAYS_WITHIN = "収穫前日数を満たす";
+export const DAYS_OUTSIDE = "収穫前日数を満たさない";
+export const DAYS_UNKNOWN = "使用時期の文で確認";
 
 // 使用日から収穫日までの日数。日付は "YYYY-MM-DD"。読めない日付や、収穫が使用より前なら null。
 export function daysBetween(useDate, harvestDate) {
@@ -77,7 +77,7 @@ export function daysBetween(useDate, harvestDate) {
   return Number.isInteger(days) && days >= 0 ? days : null;
 }
 
-// 登録行の収穫前日数と、入力の日数を比べる。
+// 適用表の行の収穫前日数と、入力の日数を比べる。
 // 収穫前日数が数値で付いていない行(使用時期の文がほかの書き方の行)は、範囲内とも範囲外とも言わない。
 export function compareDays(application, daysBeforeHarvest) {
   const limit = application["nrl:preHarvestDays"];
@@ -85,7 +85,7 @@ export function compareDays(application, daysBeforeHarvest) {
   return daysBeforeHarvest >= limit ? DAYS_WITHIN : DAYS_OUTSIDE;
 }
 
-// 作物名が作物の一覧にない登録行。どの作物に及ぶかを読めない。
+// 作物名の一覧にない作物名の行。どの作物に及ぶかを判定できない。
 export function unreadableRows(productDocument) {
   return nodes(productDocument, "nrl:Application")
     .filter((application) => !application["nrl:crop"])
@@ -97,7 +97,7 @@ export function unreadableRows(productDocument) {
 }
 
 // 画面に出す1行ぶんの結論。確信が持てないときは「要確認」にする。
-// unreadable は、その製品の、作物名を読めない登録行。あれば「見つかりません」とは言わない。
+// unreadable は、その製品の、作物名を判定できない行。あれば「見つかりません」とは言わない。
 export function conclusion(rows, unreadable = []) {
   const nothing = unreadable.length > 0 ? "要確認" : "登録上の根拠が見つかりません";
   if (rows.length === 0) return nothing;

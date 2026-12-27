@@ -1,4 +1,4 @@
-# ある作物に、どの登録名での登録が及ぶか。根拠の種類と、広さの段つき。
+# ある作物に、どの作物名への登録が及ぶか。根拠の種類と上位の段数も示す。
 # 読むファイル: crops.ttl、vocab.ttl、reach.nt.gz
 PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

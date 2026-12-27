@@ -3,6 +3,7 @@
 from html import escape
 from typing import Any
 
+from noyaku import rules
 from noyaku.front_page import CVO_PAGE, LICENSE_URL, REPOSITORY, TERMS_URL
 from noyaku.layout import shell
 from noyaku.rdf import QA_DOCUMENT, SOURCE_SYSTEM, Uris
@@ -16,19 +17,19 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         f"<tr><td>{label}</td><td>{count}</td><td>{pattern}</td></tr>"
         for label, count, pattern in (
             (
-                "Crop items (crop names used in registrations)",
+                "Crop names (including crop groups)",
                 n["crop_items"],
                 "crop/&lt;crop code&gt;",
             ),
             ("Pests and weeds", n["pests"], "pest/&lt;code&gt;"),
             ("Products", n["products"], "product/&lt;registration number&gt;"),
             (
-                "Registered applications (one row of a registration)",
+                "Rows of the application tables",
                 n["applications"],
                 "product/&lt;registration number&gt;#a-…",
             ),
             (
-                "Reach records (registered name × crop)",
+                "Judgments: does a crop name reach a crop?",
                 n["reaches"],
                 "crop/&lt;target crop&gt;#reach-&lt;registered name&gt;",
             ),
@@ -52,16 +53,17 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         "“except …” clause; and where a product is registered both for a crop and for its "
         "group, the registration for the individual crop takes precedence. These rules are written as "
         f'prose in a Q&amp;A attached to a MAFF notice (<a href="{QA_DOCUMENT}">PDF, Japanese</a>).</p>'
-        "<p>This dataset publishes the registered applications together with the result of applying those "
-        "rules. For every pair of a registered crop name and an individual crop, it states whether the "
-        "registration reaches the crop, on what basis, and which Q&amp;A item the reading rests on. "
-        "Each statement has its own URI.</p>"
+        "<p>Finding the registrations that apply to a crop therefore means collecting the registrations for "
+        "every group that contains it and applying the exclusions and the precedence rule. This dataset "
+        "publishes the result. For every pair of a registered crop name and an individual crop, it states "
+        "whether the registration reaches the crop, on what basis, and which Q&amp;A item the judgment rests on. "
+        "Each judgment has its own URI.</p>"
         "<h2>Contents</h2>"
         f'<div class="scroll"><table><tr><th>Resource</th><th>Count</th><th>URI pattern</th></tr>{rows}</table></div>'
         f'<p class="uri">URI prefix: {escape(uris.base)}</p>'
-        "<p>Opening the URI of a crop item, pest or product returns an HTML page. Adding <code>.ttl</code> "
-        "returns Turtle and <code>.jsonld</code> returns JSON-LD with the same triples. Applications are "
-        "items inside the page of their product; reach records are items inside the page of their target crop. "
+        "<p>Opening the URI of a crop name, pest or product returns an HTML page. Adding <code>.ttl</code> "
+        "returns Turtle and <code>.jsonld</code> returns JSON-LD with the same triples. Rows of the application "
+        "table are items in the page of their product; judgments are items in the page of their target crop. "
         "The server is static, so the format is chosen by the file extension, not by content negotiation.</p>"
         "<p>Labels and page text are in Japanese. The vocabulary has English labels for every class and property.</p>"
         "<h2>Files</h2>"
@@ -72,21 +74,20 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         '<a href="check.html">look-up screen (Japanese)</a>, '
         '<a href="verify.html">what was verified (Japanese)</a>.</p>'
         "<h2>Links to other vocabularies</h2>"
-        f"<p>{n['links']} crop items are linked with <code>skos:closeMatch</code> to concepts of the "
+        f"<p>{n['links']} crop names are linked with <code>skos:closeMatch</code> to concepts of the "
         f'<a href="{CVO_PAGE}">Crop Vocabulary (CVO)</a>, which in turn links to AGROVOC. A link is made only '
-        "when the name of the crop item equals the Japanese preferred label of exactly one concept and matches "
+        "when the crop name equals the Japanese preferred label of exactly one concept and matches "
         "no label of any other concept.</p>"
         "<h2>Limits</h2><ul>"
-        "<li>It shows the basis found in the registration, not whether a pesticide may be used.</li>"
-        f"<li>Days before harvest are given as a number only for the {n['with_days']} applications whose "
+        f"<li>Days before harvest are given as a number only for the {n['with_days']} rows whose "
         "time-of-use text is exactly “up to N days before harvest” or “up to the day before "
-        f"harvest”. The original text is kept for all {n['with_usage_time']} applications that have one.</li>"
-        f"<li>Crop names whose reading could not be decided are marked as undecided and are never treated as "
-        f"reaching a crop ({facts['basis'].get('解釈未確定', 0):,} reach records).</li>"
-        f"<li>{n['without_crop_item']} applications use a crop name that is not in the list of crop items. "
-        "They keep the name as text and are not linked to a crop item.</li>"
+        f"harvest”. The original text is kept for all {n['with_usage_time']} rows that have one.</li>"
+        "<li>Crop names whose reading could not be decided are marked as undecided and are never treated as "
+        f"reaching a crop ({facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} judgments).</li>"
+        f"<li>{n['without_crop_item']} rows use a crop name that is not in the list of crop names. "
+        "They keep the name as text, and no judgment is made for them.</li>"
         "<li>Where a crop registration and a group registration overlap, the Q&amp;A does not say whether "
-        "precedence is decided across the whole product or among rows for the same pest. Both readings are given.</li>"
+        "precedence is decided across the whole product or among rows for the same pest. The look-up screen shows both.</li>"
         "<li>Active ingredients, formulations and registrants are not included.</li></ul>"
         "<h2>Source and licence</h2>"
         f'<p>Source: Pesticide Registration Information System, MAFF (<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>), '

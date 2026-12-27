@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 from rdflib import RDF, Graph
+from rdflib.namespace import VOID
 
 from noyaku.rdf import Uris, application_id
 from noyaku.site import build_site
@@ -51,7 +52,7 @@ def test_crop_document_holds_the_names_that_reach_it(site: Path) -> None:
     assert (U.reach(VEGETABLES, EGGPLANT), V.registeredAs, U.crop(VEGETABLES)) in graph
     html = (site / f"crop/{EGGPLANT}.html").read_text(encoding="utf-8")
     assert f'id="reach-{VEGETABLES}"' in html
-    assert "作物群経由(基本)" in html
+    assert "作物群への登録" in html
 
 
 def test_registered_name_page_lists_the_crops_and_products_it_concerns(site: Path) -> None:
@@ -79,8 +80,8 @@ def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) 
 
 def test_verification_page_reports_what_was_measured_on_this_build(site: Path) -> None:
     html = (site / "verify.html").read_text(encoding="utf-8")
-    assert "切れているものは 0 本でした" in html
-    assert "結果が違う組は 0 組でした" in html
+    assert "切れていたのは 0 本でした" in html
+    assert "結果が違った組は 0 組でした" in html
     assert "製品と個別の作物の組を 1 組選び" in html
     assert 'href="verify.html"' in (site / "index.html").read_text(encoding="utf-8")
 
@@ -125,12 +126,19 @@ def test_crop_page_links_out_to_the_crop_vocabulary(site: Path) -> None:
 
 def test_front_page_states_counts_taken_from_the_data(site: Path) -> None:
     html = (site / "index.html").read_text(encoding="utf-8")
-    assert "<td>作物項目(登録に使われる作物名)</td><td>2</td>" in html
-    assert "<td>適用情報(登録内容の1行)</td><td>2</td>" in html
-    assert "<td>作物群経由(基本)</td><td>1</td><td>及ぶ</td>" in html
+    assert "<td>作物名(作物群を含む)</td><td>2</td>" in html
+    assert "<td>適用表の行</td><td>2</td>" in html
+    assert "<td>作物群への登録</td><td>1</td><td>及ぶ</td>" in html
     assert "農林水産省が作成・保証したものではありません" in html
     assert "CC BY 4.0" in html
     assert 'href="check.html"' in html
+
+
+def test_dataset_page_and_dataset_file_state_the_same_triple_count(site: Path) -> None:
+    file = Graph().parse(site / "data/rdf/2026-12-26/dataset.ttl", format="turtle")
+    page = Graph().parse(site / "dataset/2026-12-26.ttl", format="turtle")
+    assert set(file.objects(None, VOID.triples)) == set(page.objects(None, VOID.triples))
+    assert set(file.objects(None, VOID.dataDump)) == set(page.objects(None, VOID.dataDump))
 
 
 def test_dumps_are_served_from_the_place_the_description_names(site: Path) -> None:

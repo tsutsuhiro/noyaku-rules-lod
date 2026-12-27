@@ -1,4 +1,4 @@
-"""最初のページ。何のデータか、どこに何があるか、どこまで確かめたかを1ページで示す。
+"""最初のページ。何の問題を解くデータか、中身、使い方、確かめたこと、扱いの範囲を1ページで示す。
 
 数は、書き出すデータから数える。文に数を書き込まない。
 """
@@ -10,8 +10,9 @@ from typing import Any
 from rdflib import RDF
 from rdflib.namespace import SKOS
 
+from noyaku import rules
 from noyaku.layout import shell
-from noyaku.rdf import BASIS_SLUGS, QA_DOCUMENT, SOURCE_SYSTEM, Uris
+from noyaku.rdf import BASIS_LABELS, BASIS_SLUGS, QA_DOCUMENT, SOURCE_SYSTEM, Uris
 from noyaku.rules import COVERING_BASES
 
 REPOSITORY = "https://github.com/tsutsuhiro/noyaku-rules-lod"
@@ -27,11 +28,17 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
     types: Counter[str] = Counter()
     basis: Counter[str] = Counter()
     predicates: Counter[str] = Counter()
-    for _, predicate, value in triples:
+    target_of: dict[str, str] = {}
+    covering: set[str] = set()
+    for subject, predicate, value in triples:
         if predicate == RDF.type:
             types[str(value)] += 1
         elif predicate == vocab.basis:
             basis[str(value)] += 1
+        elif predicate == vocab.targetCrop:
+            target_of[str(subject)] = str(value)
+        elif predicate == vocab.covers and value.value is True:
+            covering.add(str(subject))
         elif predicate in (vocab.preHarvestDays, vocab.crop, vocab.usageTime, SKOS.closeMatch):
             predicates[str(predicate)] += 1
     applications = types[str(vocab.Application)]
@@ -46,6 +53,7 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
         "without_crop_item": applications - predicates[str(vocab.crop)],
         "links": predicates[str(SKOS.closeMatch)],
         "basis": {label: basis[str(uris.basis(label))] for label in BASIS_SLUGS},
+        "covering_names": Counter(target_of[r] for r in covering if r in target_of),
     }
 
 
@@ -55,28 +63,50 @@ def _table(head: tuple[str, ...], rows: list[tuple[str, ...]]) -> str:
     return f'<div class="scroll"><table><tr>{cells}</tr>{body}</table></div>'
 
 
+def _crop_uris(uris: Uris, labels: dict[str, str]) -> dict[str, str]:
+    return {label: uri for uri, label in labels.items() if uri.startswith(uris.base + "crop/")}
+
+
+def _problem(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
+    """作物名だけで探すと見落とす、ということを、例の作物の数で示す。"""
+    crop = _crop_uris(uris, labels).get(EXAMPLE_CROP)
+    count = facts["covering_names"].get(crop, 0) if crop else 0
+    if not count:
+        return ""
+    return (
+        "<p>そのため、ある作物について登録上の根拠を調べるには、その作物を含む作物群への登録まで集め、"
+        f"除外と優先を当てはめる必要があります。例えば{EXAMPLE_CROP}には、"
+        f"作物群を含め、{count:,} の作物名への登録が及びます。</p>"
+    )
+
+
 def _examples(uris: Uris, labels: dict[str, str]) -> str:
     """名前から実在の URI を引いて、例を作る。データにないものは出さない。"""
-    by_label = {label: uri for uri, label in labels.items() if uri.startswith(uris.base + "crop/")}
+    crops = _crop_uris(uris, labels)
     items = []
-    crop = by_label.get(EXAMPLE_CROP)
+    crop = crops.get(EXAMPLE_CROP)
     if crop:
         path = crop[len(uris.base) :]
         items.append(
-            f'<li><a href="{path}.html">{EXAMPLE_CROP}のページ</a>。'
-            "この作物に関係する登録名が、及ぶか及ばないかと根拠つきで並びます。"
-            f'同じ内容の RDF は <a href="{path}.ttl">Turtle</a> と '
-            f'<a href="{path}.jsonld">JSON-LD</a> です。</li>'
+            f'<li><a href="{path}.html">{EXAMPLE_CROP}のページ</a>: '
+            "登録が及ぶ作物名と及ばない作物名を、根拠とともに並べています"
+            f'(<a href="{path}.ttl">Turtle</a>、<a href="{path}.jsonld">JSON-LD</a>)。</li>'
         )
     number, name = EXAMPLE_LOOKUP
-    if uris.base + f"product/{number}" in labels and name in by_label:
+    product = labels.get(uris.base + f"product/{number}")
+    if product and name in crops:
         items.append(
             f'<li><a href="check.html?product={number}&amp;crop={escape(name)}">'
-            f"登録番号 {number} の製品と{name}を引いた結果</a>。"
-            "作物そのものの登録と作物群の登録が重なり、収穫前日数が違う例です。"
-            "個別の登録内容に従うと読みます。</li>"
+            f"{escape(product)}(登録番号 {number})と{name}を引いた結果</a>: "
+            f"{name}への登録と作物群への登録で収穫前日数が違い、{name}への登録の内容に従う例です。</li>"
         )
     return f"<h2>例</h2><ul>{''.join(items)}</ul>" if items else ""
+
+
+def _reading(label: str) -> str:
+    if label == rules.BASIS_UNINTERPRETED:
+        return "及ぶとは扱わない"
+    return "及ぶ" if label in COVERING_BASES else "及ばない"
 
 
 def front_page(
@@ -90,7 +120,7 @@ def front_page(
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
     basis_rows = [
-        (escape(label), f"{count:,}", "及ぶ" if label in COVERING_BASES else "及ばない")
+        (escape(BASIS_LABELS[label]), f"{count:,}", _reading(label))
         for label, count in facts["basis"].items()
         if count
     ]
@@ -102,44 +132,48 @@ def front_page(
     tiles = "".join(
         f'<div class="tile"><b>{value}</b><span>{label}</span></div>'
         for value, label in (
-            (n["products"], "製品"),
-            (n["applications"], "適用情報(登録内容の行)"),
-            (n["crop_items"], "作物項目(登録に使う作物名)"),
-            (n["reaches"], "登録の及び方(登録名と作物の組)"),
-            (n["links"], "外の語彙へのリンク"),
+            (n["products"], "農薬の製品"),
+            (n["applications"], "適用表の行"),
+            (n["crop_items"], "作物名(作物群を含む)"),
+            (n["reaches"], "作物名が作物に及ぶかの判定"),
+            (n["links"], "農作物語彙体系へのリンク"),
             (f"{total:,}", "トリプル"),
         )
     )
     cards = (
         '<div class="cards">'
         '<div class="card"><h3><a href="check.html">登録の根拠を引く</a></h3>'
-        "<p>製品と作物を1組入れると、関係する登録行を、読み方の根拠つきで並べます。公開している JSON-LD だけを読んで動きます。</p></div>"
-        '<div class="card"><h3><a href="crop/index.html">作物から見る</a></h3>'
-        "<p>作物ごとに、どの登録名での登録が及び、どれが及ばないかを見られます。</p></div>"
-        '<div class="card"><h3><a href="#files">データをまとめて読む</a></h3>'
-        "<p>Turtle と N-Triples のファイル、語彙、データの形(SHACL)、SPARQL の例があります。</p></div>"
+        "<p>製品と作物を入れると、その作物に関係する適用表の行を、登録が及ぶかどうかの根拠とともに並べます。"
+        "画面は公開中の JSON-LD だけを読んで動きます。</p></div>"
+        '<div class="card"><h3><a href="crop/index.html">作物から調べる</a></h3>'
+        "<p>作物ごとに、登録が及ぶ作物名と及ばない作物名を、根拠とともに一覧できます。</p></div>"
+        '<div class="card"><h3><a href="#files">データをダウンロードする</a></h3>'
+        "<p>Turtle と N-Triples のファイル、語彙、SHACL、SPARQL の例があります。</p></div>"
         "</div>"
     )
     body = (
         f"<h1>{title}</h1>"
-        '<p class="lead">農薬の登録内容と、「この登録名での登録は、この作物に及ぶか」という読み方の結果を、'
-        "根拠をたどれる Linked Open Data にしたものです。</p>"
+        '<p class="lead">農薬の登録に書かれた作物名が、どの作物に及ぶかを、根拠とともに引ける '
+        "Linked Open Data です。</p>"
         f'<p class="count">{snapshot} 時点のデータ</p>'
         f'<p class="notice">{notice}</p>'
-        f'<div class="tiles">{tiles}</div>' + cards + "<h2>何のデータか</h2>"
+        f'<div class="tiles">{tiles}</div>' + cards + "<h2>登録の作物名を読む規則</h2>"
         "<p>農薬は、登録された作物に、決められた時期と回数でしか使えません。"
-        "登録に書かれた作物名には読み方の規則があります。作物群への登録はそこに含まれる作物に及び、"
-        "「〜を除く」と書かれた作物には及ばず、個別の作物に登録があればそちらの内容に従います。"
-        f'この規則は、農林水産省の通知の Q&amp;A(<a href="{QA_DOCUMENT}">PDF</a>)に文章で書かれています。</p>'
-        "<p>このデータは、登録の内容と、その読み方を当てた結果を、1つずつ URI を持つ形で開いたものです。"
-        "「この登録名での登録は、この作物に及ぶか。根拠は何か」を、作物ごとにたどれます。</p>"
+        "登録の適用表に書かれる作物名は、個別の作物のこともあれば、「野菜類」のような作物群や、"
+        "「野菜類(なすを除く)」のような除外付きの作物群のこともあります。</p>"
+        f'<p>読み方の規則は、農林水産省の通知の Q&amp;A(<a href="{QA_DOCUMENT}">PDF</a>)に文章で書かれています。'
+        "作物群への登録はそこに含まれる作物に及び、「〜を除く」と書かれた作物には及びません。"
+        "作物そのものへの登録と作物群への登録が重なるときは、作物そのものへの登録の内容に従います。</p>"
+        + _problem(uris, facts, labels)
+        + "<p>このデータは、規則を当てはめた結果を作物名と作物の組ごとに URI を付けて公開し、"
+        "及ぶかどうか、根拠の種類、根拠になる Q&amp;A の項目を示します。</p>"
         + _examples(uris, labels)
-        + "<h2>中身</h2>"
+        + "<h2>データの中身と URI</h2>"
         + _table(
-            ("表すもの", "数", "URI の形", "一覧"),
+            ("対象", "数", "URI の形", "一覧"),
             [
                 (
-                    "作物項目(登録に使われる作物名)",
+                    "作物名(作物群を含む)",
                     n["crop_items"],
                     "crop/&lt;作物コード&gt;",
                     '<a href="crop/index.html">一覧</a>',
@@ -151,66 +185,64 @@ def front_page(
                     '<a href="pest/index.html">一覧</a>',
                 ),
                 (
-                    "製品",
+                    "農薬の製品",
                     n["products"],
                     "product/&lt;登録番号&gt;",
                     '<a href="product/index.html">一覧</a>',
                 ),
-                ("適用情報(登録内容の1行)", n["applications"], "product/&lt;登録番号&gt;#a-…", ""),
+                ("適用表の行", n["applications"], "product/&lt;登録番号&gt;#a-…", ""),
                 (
-                    "登録の及び方(登録名と作物の組)",
+                    "作物名が作物に及ぶかの判定",
                     n["reaches"],
-                    "crop/&lt;対象の作物&gt;#reach-&lt;登録名&gt;",
+                    "crop/&lt;作物の作物コード&gt;#reach-&lt;作物名の作物コード&gt;",
                     "",
                 ),
             ],
         )
         + f'<p class="uri">URI の先頭: {escape(uris.base)}</p>'
-        "<p>作物項目・病害虫雑草・製品の URI を開くと、人が読むページが返ります。"
-        "同じ場所に .ttl を付けると Turtle、.jsonld を付けると JSON-LD が返ります。"
-        "適用情報は製品のページの中、登録の及び方は対象の作物のページの中の項目です。</p>"
-        "<h2>外の語彙へのリンク</h2>"
-        f"<p>作物項目のうち {n['links']} 件を、"
+        "<p>作物名・病害虫・雑草・製品の URI を開くと HTML のページが、末尾に .ttl を付けると Turtle が、"
+        ".jsonld を付けると JSON-LD が返ります。適用表の行は製品のページに、判定は作物のページに含まれます。</p>"
+        "<h2>農作物語彙体系へのリンク</h2>"
+        f"<p>作物名のうち {n['links']} 件を、"
         f'<a href="{CVO_PAGE}">農作物語彙体系(CVO)</a>の概念に skos:closeMatch でつないでいます。'
-        "つなぐのは、名前が相手の概念1つの日本語の優先ラベルと同じで、ほかの概念の名前と重ならないときだけです。"
-        "相手の概念からは、AGROVOC などへのリンクをたどれます。"
-        f'対応の表は <a href="{REPOSITORY}/blob/main/data/links/cvo.csv">cvo.csv</a> にあります。</p>'
-        "<h2>登録の及び方の内訳</h2>"
-        "<p>登録名と個別の作物の組を、読み方の根拠で分けた数です。</p>"
-        + _table(("根拠の種類", "組の数", "読み"), basis_rows)
-        + '<h2 id="files">まとめて読むファイル</h2>'
+        "つなぐのは、作物名が CVO の概念1つの日本語の優先ラベルと一致し、ほかの概念のラベルとは一致しない場合だけです。"
+        "CVO の概念からは、AGROVOC などへのリンクをたどれます。"
+        f'対応表は <a href="{REPOSITORY}/blob/main/data/links/cvo.csv">cvo.csv</a> です。</p>'
+        "<h2>判定の内訳</h2>"
+        f"<p>作物名と個別の作物の組 {n['reaches']} 組を、根拠の種類で分けた数です。</p>"
+        + _table(("根拠の種類", "組の数", "判定"), basis_rows)
+        + '<h2 id="files">ダウンロード</h2>'
         + _table(("ファイル", "トリプル数"), dump_rows)
-        + f'<p><a href="vocab.html">語彙</a>、<a href="dataset/{snapshot}.html">データの説明</a>、'
-        f'<a href="data/rdf/{snapshot}/shapes.ttl">データの形(SHACL)</a>、'
-        f'<a href="{REPOSITORY}/tree/main/queries">問い合わせの例(SPARQL)</a>。</p>'
-        '<h2>確かめたこと</h2><p><a href="verify.html">何を、どう確かめたか(数と手順)</a></p><ul>'
-        f"<li>読み方の規則が、通知の Q&amp;A の Q1〜Q13 の事例どおりに働くこと"
+        + f'<p>あわせて、<a href="vocab.html">語彙</a>、<a href="dataset/{snapshot}.html">データの説明</a>、'
+        f'<a href="data/rdf/{snapshot}/shapes.ttl">SHACL</a>、'
+        f'<a href="{REPOSITORY}/tree/main/queries">SPARQL の例</a>を公開しています。</p>'
+        '<h2>確かめたこと</h2><p>数と再現の手順は「<a href="verify.html">確かめたこと</a>」のページにあります。</p><ul>'
+        "<li>読み方の規則の実装が、通知の Q&amp;A(Q1〜Q13)の事例と同じ結果を返すこと"
         f'(<a href="{REPOSITORY}/blob/main/tests/test_rules_qa.py">テスト</a>)</li>'
-        "<li>書き出した RDF の全件が、データの形(SHACL)に合うこと</li>"
-        "<li>このページ群の中のリンクが、すべて実在するページと項目を指すこと</li>"
-        "<li>登録の根拠を引く画面の読み方が、規則と同じ結果を返すこと</li>"
-        "<li>同じ元データからは、いつ書き出しても同じ内容のファイルになること</li></ul>"
-        "<h2>このデータでは分からないこと</h2><ul>"
-        "<li>示すのは登録上の根拠で、使用の可否ではありません</li>"
-        f"<li>収穫前日数は、使用時期の文の全体が「収穫N日前まで」「収穫前日まで」の {n['with_days']} 件に"
-        f"だけ付けています。使用時期の文があるのは {n['with_usage_time']} 件で、文はそのまま残しています</li>"
-        f"<li>読み方を決められない作物名は「解釈未確定」とし、及ぶとは扱いません"
-        f"(登録の及び方のうち {facts['basis'].get('解釈未確定', 0):,} 組)</li>"
-        f"<li>作物名が作物の一覧にない適用情報が {n['without_crop_item']} 件あります。"
-        "作物名の文だけを持ち、作物項目にはつながっていません</li>"
-        "<li>個別の登録と作物群の登録が重なるとき、段を製品の全部の行で比べるか、"
-        "同じ病害虫・雑草の行どうしで比べるかは、Q&amp;A の文面から決まりません。両方の読みを出しています</li>"
-        "<li>有効成分、剤型、登録者の情報は入っていません</li></ul>"
+        "<li>書き出した RDF の全件が、SHACL の形に合うこと</li>"
+        "<li>このサイトの内部リンクが、すべて実在するページと項目を指すこと</li>"
+        "<li>「根拠を引く」画面が、規則と同じ結果を返すこと</li>"
+        "<li>同じ元データからは、何度書き出しても同じファイルになること</li></ul>"
+        "<h2>扱いの範囲</h2><ul>"
+        f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
+        f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
+        "<li>読み方を決められない作物名は、どの作物にも及ぶとは扱いません"
+        f"(判定 {facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} 組)。</li>"
+        f"<li>作物名の一覧にない作物名を使う適用表の行が {n['without_crop_item']} 行あり、"
+        "これらの行は判定していません。</li>"
+        "<li>作物そのものへの登録と作物群への登録が重なるとき、製品の全体で比べるか、"
+        "同じ病害虫・雑草の行どうしで比べるかは、Q&amp;A の文面から決まりません。"
+        "「根拠を引く」画面では、両方の結果を示します。</li>"
+        "<li>有効成分、剤型、登録者の情報は含みません。</li></ul>"
         "<h2>出典と利用条件</h2>"
         f'<p>出典:「農薬登録情報提供システム」(農林水産省)(<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)'
         f'({snapshot} に利用)、<a href="{TERMS_URL}">公共データ利用規約(第1.0版)</a>。'
         "同システムの情報を tsutsuhiro が編集・加工して作成しました。"
         "農林水産省が作成・保証したものではありません。</p>"
-        f'<p>リンク先の <a href="{CVO_PAGE}">農作物語彙体系(CVO)</a> ver.3.12 は、'
-        f'<a href="{LICENSE_URL}">CC BY 4.0</a> で公開されています。'
-        "対応の表には、相手の概念の URI と日本語の名前を入れています。</p>"
         f'<p>このデータの利用条件は <a href="{LICENSE_URL}">CC BY 4.0</a> です。'
-        f'書き出す処理とテストは <a href="{REPOSITORY}">{REPOSITORY}</a> にあります(MIT License)。'
-        "新しい時点の元データを置けば、同じ処理でこのページ群の全部を書き出せます。</p>"
+        f'リンク先の<a href="{CVO_PAGE}">農作物語彙体系(CVO)</a> ver.3.12 も CC BY 4.0 で公開されており、'
+        "対応表には CVO の概念の URI と日本語の名前を収めています。</p>"
+        f'<p>データを書き出す処理とテストは <a href="{REPOSITORY}">{REPOSITORY}</a> にあります(MIT License)。'
+        "新しい時点の元データを置けば、同じ処理でサイト全体を書き出せます。</p>"
     )
     return shell(title, body, snapshot, current="index.html")
