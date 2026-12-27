@@ -11,7 +11,7 @@ from rdflib import RDF
 from rdflib.namespace import SKOS
 
 from noyaku.layout import shell
-from noyaku.rdf import BASIS_LABELS, BASIS_SLUGS, SOURCE_SYSTEM, Uris
+from noyaku.rdf import BASIS_SLUGS, SOURCE_SYSTEM, Uris
 
 REPOSITORY = "https://github.com/tsutsuhiro/noyaku-rules-lod"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
@@ -89,41 +89,51 @@ def example_judgments(
 
 
 def _example(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
-    """1つの作物について、関係する作物名の登録を使えるかを、実際の判定で見せる。"""
+    """1つの作物について、登録を使える作物名を、実際の判定から抜き出して見せる。"""
     crop, records = example_judgments(uris, facts, labels)
-    if not records:
-        return ""
-    label_of = {str(uris.basis(label)): label for label in BASIS_SLUGS}
     covering = [r for r in records if r["covers"]]
+    if not covering:
+        return ""
     shown: list[dict[str, Any]] = []
     seen: set[str] = set()
-    for record in records:
+    for record in covering:
         if record["basis"] not in seen and len(shown) < EXAMPLE_ROWS:
             seen.add(record["basis"])
             shown.append(record)
-    rows = [
-        (
-            escape(labels.get(record["registered"], "")),
-            escape(BASIS_LABELS[label_of[record["basis"]]]),
-            "使える" if record["covers"] else "使えない",
-        )
-        for record in shown
-        if label_of[record["basis"]] in BASIS_LABELS
-    ]
+    rows = [(escape(labels.get(record["registered"], "")),) for record in shown]
     path = crop[len(uris.base) :]
     others = len(records) - len(covering)
     return (
         f"<h2>例: {EXAMPLE_CROP}に使える登録</h2>"
-        f"<p>適用表の作物名には、「{EXAMPLE_CROP}」のような個別の作物の名前のほかに、"
-        "作物群の名前があります。作物群に登録された農薬は、その作物群に含まれる作物にも使えます。"
-        "「〜を除く」と書かれた作物は、その登録から除かれます。"
-        f"{EXAMPLE_CROP}に関係する作物名から、根拠の種類ごとに1件ずつ抜き出すと、次のようになります。</p>"
-        + table(("適用表の作物名", "根拠", f"{EXAMPLE_CROP}に使えるか"), rows)
-        + f"<p>{EXAMPLE_CROP}に登録を使える作物名は {len(covering):,} 件、"
-        f"関係はあっても使えない、または読み方を決められない作物名は {others:,} 件です。"
-        "作物の名前だけで登録を探すと、作物群への登録を見落とします。</p>"
+        f"<p>{EXAMPLE_CROP}に登録を使える作物名は、{len(covering):,} 件あります。次の表はその一部です。"
+        f"「{EXAMPLE_CROP}」と書かれていない作物名の登録も、{EXAMPLE_CROP}に使えます。</p>"
+        + table(("適用表の作物名",), rows)
+        + f"<p>このほか、{EXAMPLE_CROP}を含む作物群の名前でも、{EXAMPLE_CROP}が除かれているなどの理由で"
+        f"使えない作物名や、読み方を決められない作物名が {others:,} 件あります。</p>"
         f'<p><a href="{path}.html">{EXAMPLE_CROP}の判定をすべて見る</a>'
         f'(同じ内容の RDF: <a href="{path}.ttl">Turtle</a>、<a href="{path}.jsonld">JSON-LD</a>)</p>'
+    )
+
+
+def _problem(n: dict[str, str]) -> str:
+    """このデータがないと何に困るかと、このデータがそれをどう解決するか。"""
+    return (
+        "<h2>解決したい課題</h2>"
+        "<p>農薬を使う前には、その農薬がその作物に登録されているかを確かめます。"
+        "ところが、適用表に書かれているのは、作物の名前とは限りません。"
+        "「野菜類」のような作物群の名前で登録された農薬は、ブロッコリーにもなすにも使えます。"
+        "一方、「野菜類(なすを除く)」と書かれていれば、なすには使えません。</p>"
+        "<p>このため、ある作物に使える農薬を漏れなく調べるには、その作物を含む作物群をすべて知り、"
+        "「〜を除く」の中身を1つずつ読む必要があります。"
+        "作物の名前で探すだけでは、作物群の名前で登録された農薬が見つかりません。"
+        "プログラムで調べる場合も、適用表の作物名は文字で書かれているため、"
+        "どの作物名がどの作物を含むかの読み方を、利用者がそれぞれ実装することになります。</p>"
+        "<h2>このデータが解決すること</h2>"
+        f"<p>このデータでは、作物名 {n['crop_items']} 件のそれぞれについて、その登録をどの作物に使えるかを、"
+        "農林水産省の通知と Q&amp;A の読み方に沿って、あらかじめ判定してあります。"
+        "作物を1つ指定すれば、登録を使える作物名が、作物群の名前や除外付きの名前も含めて得られます。"
+        "判定ごとに、根拠の種類と根拠にした Q&amp;A の項目を付けているので、"
+        "使える理由と使えない理由を確かめられます。</p>"
     )
 
 
@@ -182,6 +192,7 @@ def front_page(
         '<form class="lookup" action="crop/index.html" method="get">'
         '<label>作物名から探す<input name="q" type="search" placeholder="例: ブロッコリー" '
         'autocomplete="off"></label><button>探す</button></form>'
+        + _problem(n)
         + _example(uris, facts, labels)
         + "<h2>使い方</h2>"
         + cards

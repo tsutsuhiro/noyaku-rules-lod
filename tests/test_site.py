@@ -141,7 +141,13 @@ def test_front_page_shows_the_judgments_of_one_crop(
     out = tmp_path / "out"
     build_site(source_dir(tmp_path), out, BASE)
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert "<td>野菜類</td><td>作物群への登録</td><td>使える</td>" in html
+    assert "<td>野菜類</td></tr>" in html
+    assert "<th>根拠</th>" not in html
+    assert (
+        html.index("解決したい課題")
+        < html.index("このデータが解決すること")
+        < html.index("例: なす")
+    )
     assert f'href="crop/{EGGPLANT}.html"' in html
     assert f'href="crop/{EGGPLANT}.ttl"' in html
 
