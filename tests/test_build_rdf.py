@@ -94,3 +94,50 @@ def test_writing_twice_gives_identical_bytes(tmp_path: Path) -> None:
     write_dataset(source, second, BASE)
     for path in sorted(first.iterdir()):
         assert path.read_bytes() == (second / path.name).read_bytes(), path.name
+
+
+def test_every_property_declares_a_domain_and_range_that_the_data_follows(tmp_path: Path) -> None:
+    from rdflib.namespace import OWL, RDFS, XSD
+
+    out = tmp_path / "rdf"
+    write_dataset(source_dir(tmp_path), out, BASE)
+    graph = read_all(out)
+    properties = [
+        p
+        for kind in (OWL.ObjectProperty, OWL.DatatypeProperty)
+        for p in graph.subjects(RDF.type, kind)
+    ]
+    assert V.registeredAs in properties and V.preHarvestDays in properties
+    assert not list(graph.subjects(RDF.type, RDF.Property))
+    for prop in properties:
+        domain = graph.value(prop, RDFS.domain)
+        range_ = graph.value(prop, RDFS.range)
+        assert domain is not None and range_ is not None, prop
+        for subject, value in graph.subject_objects(prop):
+            assert (subject, RDF.type, domain) in graph, (prop, subject)
+            if isinstance(value, Literal):
+                datatype = value.datatype or (RDF.langString if value.language else XSD.string)
+                assert datatype == range_, (prop, value)
+            else:
+                assert (value, RDF.type, range_) in graph, (prop, value)
+
+
+def test_vocabulary_says_what_it_is_and_groups_its_code_lists(tmp_path: Path) -> None:
+    from rdflib.namespace import OWL, RDFS
+
+    out = tmp_path / "rdf"
+    write_dataset(source_dir(tmp_path), out, BASE)
+    graph = read_all(out)
+    ontology = URIRef(BASE + "vocab")
+    assert (ontology, RDF.type, OWL.Ontology) in graph
+    assert (
+        ontology,
+        DCTERMS.license,
+        URIRef("https://creativecommons.org/licenses/by/4.0/"),
+    ) in graph
+    assert graph.value(ontology, URIRef("http://purl.org/vocab/vann/preferredNamespacePrefix"))
+    assert (V.CropItem, RDFS.subClassOf, SKOS.Concept) in graph
+    assert (V.Pest, RDFS.subClassOf, SKOS.Concept) in graph
+    for scheme, member in ((V.kinds, V["kind-base-group"]), (V.bases, V["basis-group"])):
+        assert (scheme, RDF.type, SKOS.ConceptScheme) in graph
+        assert (member, SKOS.inScheme, scheme) in graph

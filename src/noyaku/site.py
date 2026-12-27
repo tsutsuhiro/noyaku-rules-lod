@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, PROV, SKOS, VOID
+from rdflib.namespace import DCTERMS, PROV, SKOS, VOID, XSD
 
 from noyaku import crops as crop_kinds
 from noyaku import rules
@@ -105,7 +105,22 @@ _BUILT_IN_LABELS = {
     str(PROV.wasDerivedFrom): "作成のもとにしたデータ",
     str(OWL.Ontology): "オントロジー",
     str(OWL.Class): "クラス",
-    str(RDF.Property): "プロパティ",
+    str(OWL.ObjectProperty): "プロパティ(値はほかの項目)",
+    str(OWL.DatatypeProperty): "プロパティ(値は文字や数)",
+    str(RDFS.domain): "この項目を持つもの",
+    str(RDFS.range): "値の種類",
+    str(RDFS.subClassOf): "上位のクラス",
+    str(RDFS.subPropertyOf): "上位のプロパティ",
+    str(SKOS.ConceptScheme): "SKOS の概念の体系",
+    str(RDF.langString): "言語の付いた文",
+    str(XSD.boolean): "真偽",
+    str(XSD.integer): "整数",
+    str(XSD.decimal): "小数",
+    str(XSD.date): "日付",
+    str(XSD.string): "文字列",
+    str(DCTERMS.identifier): "識別子(Dublin Core)",
+    "http://purl.org/vocab/vann/preferredNamespacePrefix": "接頭辞",
+    "http://purl.org/vocab/vann/preferredNamespaceUri": "名前空間",
 }
 _LABEL_PROPERTIES = (SKOS.prefLabel, RDFS.label, DCTERMS.title)
 # 「この URI が表すもの」の表で、名前と番号の次に並べる項目(語彙の名前)

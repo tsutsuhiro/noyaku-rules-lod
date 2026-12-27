@@ -274,6 +274,56 @@ _PROPERTIES = [
     ],
 ]
 
+_TEXT = "text"
+_CODE_LIST = "code list"
+# 属性ごとの (主語のクラス, 値の種類)。値の種類は、クラスの名前か、下の _RANGES の鍵
+_SIGNATURES = {
+    "kind": ("CropItem", _CODE_LIST),
+    "baseItem": ("CropItem", "CropItem"),
+    "excludes": ("CropItem", "CropItem"),
+    "condition": ("CropItem", _TEXT),
+    "unresolvedExclusion": ("CropItem", _TEXT),
+    "registeredAs": ("Reach", "CropItem"),
+    "targetCrop": ("Reach", "CropItem"),
+    "basis": ("Reach", _CODE_LIST),
+    "covers": ("Reach", "boolean"),
+    "level": ("Reach", "integer"),
+    "needsReview": ("Reach", "boolean"),
+    "basedOn": ("Reach", "QaItem"),
+    "product": ("Application", "Product"),
+    "crop": ("Application", "CropItem"),
+    "pest": ("Application", "Pest"),
+    "registrationNumber": ("Product", "string"),
+    "productType": ("Product", _TEXT),
+    "use": ("Product", _TEXT),
+    "registeredOn": ("Product", "date"),
+    "dilutionMin": ("Application", "decimal"),
+    "dilutionMax": ("Application", "decimal"),
+    "dilutionUnitCode": ("Application", "string"),
+    "sprayVolumeMin": ("Application", "decimal"),
+    "sprayVolumeMax": ("Application", "decimal"),
+    "sprayVolumeUnitCode": ("Application", "string"),
+    "preHarvestDays": ("Application", "integer"),
+}
+_RANGES = {
+    _TEXT: RDF.langString,
+    _CODE_LIST: SKOS.Concept,
+    "boolean": XSD.boolean,
+    "integer": XSD.integer,
+    "decimal": XSD.decimal,
+    "date": XSD.date,
+    "string": XSD.string,
+}
+# 既存の語彙との関係
+_SUPERCLASSES = {"CropItem": SKOS.Concept, "Pest": SKOS.Concept}
+_SUPERPROPERTIES = {"registrationNumber": DCTERMS.identifier}
+VOCABULARY_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+VANN = Namespace("http://purl.org/vocab/vann/")
+VOCABULARY_NOTE = (
+    "農薬の適用表の行と、適用表の作物名がどの作物を対象に含むかの判定を書き表すための語彙。"
+    "作物名と病害虫・雑草は SKOS の概念として扱う。"
+)
+
 # 公開する表示名。内部の識別子(crops.KIND_*、rules.BASIS_*)とは別に持つ
 KIND_LABELS = {
     crop_kinds.KIND_BASE_GROUP: "作物群",
@@ -322,20 +372,50 @@ def build_vocabulary(uris: Uris) -> Graph:
             Literal("Vocabulary for reading pesticide registrations", lang="en"),
         )
     )
-    for kind, entries in ((OWL.Class, _CLASSES), (RDF.Property, _PROPERTIES)):
-        for name, ja, en, comment in entries:
-            term = vocab[name]
-            graph.add((term, RDF.type, kind))
-            graph.add((term, RDFS.label, _ja(ja)))
-            graph.add((term, RDFS.label, Literal(en, lang="en")))
-            graph.add((term, RDFS.comment, _ja(comment)))
-            graph.add((term, RDFS.isDefinedBy, ontology))
+    graph.add((ontology, DCTERMS.description, _ja(VOCABULARY_NOTE)))
+    graph.add((ontology, DCTERMS.license, URIRef(VOCABULARY_LICENSE)))
+    graph.add((ontology, VANN.preferredNamespacePrefix, Literal("nrl")))
+    graph.add((ontology, VANN.preferredNamespaceUri, Literal(str(vocab))))
+
+    def describe_term(name: str, ja: str, en: str, comment: str) -> URIRef:
+        term = vocab[name]
+        graph.add((term, RDFS.label, _ja(ja)))
+        graph.add((term, RDFS.label, Literal(en, lang="en")))
+        graph.add((term, RDFS.comment, _ja(comment)))
+        graph.add((term, RDFS.isDefinedBy, ontology))
+        return term
+
+    for name, ja, en, comment in _CLASSES:
+        term = describe_term(name, ja, en, comment)
+        graph.add((term, RDF.type, OWL.Class))
+        if name in _SUPERCLASSES:
+            graph.add((term, RDFS.subClassOf, _SUPERCLASSES[name]))
+    for name, ja, en, comment in _PROPERTIES:
+        term = describe_term(name, ja, en, comment)
+        domain, value = _SIGNATURES.get(name, ("Application", _TEXT))
+        linked = value not in _RANGES or value == _CODE_LIST
+        graph.add((term, RDF.type, OWL.ObjectProperty if linked else OWL.DatatypeProperty))
+        graph.add((term, RDFS.domain, vocab[domain]))
+        graph.add((term, RDFS.range, _RANGES.get(value) or vocab[value]))
+        if name in _SUPERPROPERTIES:
+            graph.add((term, RDFS.subPropertyOf, _SUPERPROPERTIES[name]))
+    schemes = (
+        (vocab.kinds, "作物名の種類", "Kinds of crop name", [uris.kind(k) for k in _KIND_NOTES]),
+        (vocab.bases, "判定の根拠", "Bases of a judgment", [uris.basis(b) for b in BASIS_SLUGS]),
+    )
+    for scheme, ja, en, members in schemes:
+        graph.add((scheme, RDF.type, SKOS.ConceptScheme))
+        graph.add((scheme, SKOS.prefLabel, _ja(ja)))
+        graph.add((scheme, SKOS.prefLabel, Literal(en, lang="en")))
+        graph.add((scheme, RDFS.isDefinedBy, ontology))
+        for member in members:
+            graph.add((member, RDF.type, SKOS.Concept))
+            graph.add((member, SKOS.inScheme, scheme))
+            graph.add((member, SKOS.topConceptOf, scheme))
     for kind_id, note in _KIND_NOTES.items():
-        graph.add((uris.kind(kind_id), RDF.type, SKOS.Concept))
         graph.add((uris.kind(kind_id), SKOS.prefLabel, _ja(KIND_LABELS[kind_id])))
         graph.add((uris.kind(kind_id), SKOS.definition, _ja(note)))
     for basis_id in BASIS_SLUGS:
-        graph.add((uris.basis(basis_id), RDF.type, SKOS.Concept))
         graph.add((uris.basis(basis_id), SKOS.prefLabel, _ja(BASIS_LABELS[basis_id])))
     for ref in (rules.REF_PRINCIPLE, *(f"Q{n}" for n in range(1, 14))):
         graph.add((uris.qa(ref), RDF.type, vocab.QaItem))
