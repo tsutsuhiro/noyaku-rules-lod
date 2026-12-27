@@ -2,6 +2,7 @@
 
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -71,40 +72,56 @@ class ReachSummary:
     rows_with_unknown_crop: int  # 作物名が作物の一覧にない行
 
 
-def summarize_reach(
+@dataclass(frozen=True)
+class PairReading:
+    target: Crop
+    product: str
+    reach: str  # REACH_* の区分
+    overlap: bool  # 作物そのものの登録と、作物群経由の登録の両方がある
+    readings_differ: bool  # そのとき、優先の2つの読みで行ごとの結果が違う
+
+
+def read_pairs(
     master: CropMaster, rows: list[dict[str, str]], targets: list[Crop]
-) -> ReachSummary:
+) -> Iterator[PairReading]:
+    """関係のある行が1つ以上ある、作物と製品の組を、作物の順・製品の番号の順に返す。"""
     rows_by_product: dict[str, list[dict[str, str]]] = defaultdict(list)
     products_by_crop: dict[str, set[str]] = defaultdict(set)
-    unknown = 0
     for row in rows:
         rows_by_product[row[REGISTER_NUMBER_COLUMN]].append(row)
         crop = master.by_name(row[CROP_NAME_COLUMN])
-        if crop is None:
-            unknown += 1
-        else:
+        if crop is not None:
             products_by_crop[crop.code].add(row[REGISTER_NUMBER_COLUMN])
-
     registered_crops = [master.by_code[code] for code in products_by_crop]
-    by_reach: Counter = Counter()
-    pairs = overlap = differ = 0
     for target in targets:
         products: set[str] = set()
         for registered in registered_crops:
             if relate(master, registered, target) is not None:
                 products |= products_by_crop[registered.code]
-        for product in products:
+        for product in sorted(products, key=int):
             product_rows = rows_by_product[product]
             strict = judge_product(master, product_rows, target, MODE_STRICT)
             coverages = [verdict.coverage for verdict in strict if verdict.coverage is not None]
-            pairs += 1
-            by_reach[classify_pair(coverages)] += 1
             covering_levels = {coverage.level for coverage in coverages if coverage.covers}
-            if 0 in covering_levels and len(covering_levels) > 1:
-                overlap += 1
+            overlap = 0 in covering_levels and len(covering_levels) > 1
+            differ = False
+            if overlap:
                 per_pest = judge_product(master, product_rows, target, MODE_PER_PEST)
-                if [v.status for v in strict] != [v.status for v in per_pest]:
-                    differ += 1
+                differ = [v.status for v in strict] != [v.status for v in per_pest]
+            yield PairReading(target, product, classify_pair(coverages), overlap, differ)
+
+
+def summarize_reach(
+    master: CropMaster, rows: list[dict[str, str]], targets: list[Crop]
+) -> ReachSummary:
+    unknown = sum(1 for row in rows if master.by_name(row[CROP_NAME_COLUMN]) is None)
+    by_reach: Counter = Counter()
+    pairs = overlap = differ = 0
+    for pair in read_pairs(master, rows, targets):
+        pairs += 1
+        by_reach[pair.reach] += 1
+        overlap += pair.overlap
+        differ += pair.readings_differ
     return ReachSummary(len(targets), pairs, by_reach, overlap, differ, unknown)
 
 
