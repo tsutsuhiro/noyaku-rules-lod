@@ -63,6 +63,9 @@ def test_pairs_tell_whether_the_crop_is_found_by_its_own_name(tmp_path: Path) ->
             "covered": "true",
             "found_by": "own_name",
             "found_by_label": "作物の名前の行がある",
+            "rows": "2",
+            "rows_followed": "1",
+            "rows_followed_per_pest": "1",
         }
     ]
 
@@ -124,3 +127,11 @@ def test_writing_tables_twice_gives_identical_bytes(tmp_path: Path) -> None:
     write_dataset(source, tmp_path / "r2", BASE, tables=second)
     for path in sorted(first.iterdir()):
         assert path.read_bytes() == (second / path.name).read_bytes(), path.name
+
+
+def test_pairs_count_the_rows_to_follow_under_both_ways_of_comparing(tmp_path: Path) -> None:
+    [row] = read(tables_of(tmp_path) / "crop_pesticides.csv")
+    # なすの行と野菜類の行があり、病害虫・雑草は同じ。どちらの比べ方でも、なすの行だけに従う
+    assert row["rows"] == "2"
+    assert row["rows_followed"] == "1"
+    assert row["rows_followed_per_pest"] == "1"

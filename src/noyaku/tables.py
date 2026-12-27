@@ -469,6 +469,27 @@ PAIRS_TABLE = Table(
             required=True,
         ),
         Column("found_by_label", "見つかり方(名前)", "見つかり方の日本語の名前。"),
+        Column(
+            "rows",
+            "関係する行の数",
+            "適用表の行のうち、この作物についての判定がある作物名の行の数。",
+            datatype="integer",
+            required=True,
+        ),
+        Column(
+            "rows_followed",
+            "従う行の数(適用表全体で比べた場合)",
+            "対象の行が複数の広さにあるとき、適用表全体で広さを比べて、従うことになる行の数。",
+            datatype="integer",
+            required=True,
+        ),
+        Column(
+            "rows_followed_per_pest",
+            "従う行の数(病害虫・雑草ごとに比べた場合)",
+            "同じ病害虫・雑草の行どうしで広さを比べて、従うことになる行の数。",
+            datatype="integer",
+            required=True,
+        ),
     ),
     ("crop_code", "registration_number"),
 )
@@ -497,6 +518,9 @@ def pair_rows(master: CropMaster, rows: list[dict[str, str]]) -> Iterator[list[s
             "true" if covered else "false",
             code,
             label,
+            str(pair.rows),
+            str(pair.followed),
+            str(pair.followed_per_pest),
         ]
 
 

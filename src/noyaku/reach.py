@@ -15,6 +15,7 @@ from noyaku.rules import (
     BASIS_UNINTERPRETED,
     MODE_PER_PEST,
     MODE_STRICT,
+    STATUS_APPLIES,
     Coverage,
     judge_product,
     relate,
@@ -79,6 +80,9 @@ class PairReading:
     reach: str  # REACH_* の区分
     overlap: bool  # 作物そのものの登録と、作物群経由の登録の両方がある
     readings_differ: bool  # そのとき、優先の2つの読みで行ごとの結果が違う
+    rows: int = 0  # 関係のある行の数
+    followed: int = 0  # 適用表全体で比べたとき、従う行の数
+    followed_per_pest: int = 0  # 病害虫・雑草ごとに比べたとき、従う行の数
 
 
 def read_pairs(
@@ -87,7 +91,12 @@ def read_pairs(
     """関係のある行が1つ以上ある、作物と製品の組を、作物の順・製品の番号の順に返す。"""
     rows_by_product: dict[str, list[dict[str, str]]] = defaultdict(list)
     products_by_crop: dict[str, set[str]] = defaultdict(set)
+    seen: set[frozenset[tuple[str, str]]] = set()
     for row in rows:
+        content = frozenset(row.items())
+        if content in seen:  # 全部の列が同じ行は、1行として読む
+            continue
+        seen.add(content)
         rows_by_product[row[REGISTER_NUMBER_COLUMN]].append(row)
         crop = master.by_name(row[CROP_NAME_COLUMN])
         if crop is not None:
@@ -104,11 +113,20 @@ def read_pairs(
             coverages = [verdict.coverage for verdict in strict if verdict.coverage is not None]
             covering_levels = {coverage.level for coverage in coverages if coverage.covers}
             overlap = 0 in covering_levels and len(covering_levels) > 1
-            differ = False
-            if overlap:
+            per_pest = strict
+            if len(covering_levels) > 1:
                 per_pest = judge_product(master, product_rows, target, MODE_PER_PEST)
-                differ = [v.status for v in strict] != [v.status for v in per_pest]
-            yield PairReading(target, product, classify_pair(coverages), overlap, differ)
+            differ = overlap and [v.status for v in strict] != [v.status for v in per_pest]
+            yield PairReading(
+                target,
+                product,
+                classify_pair(coverages),
+                overlap,
+                differ,
+                len(coverages),
+                sum(1 for verdict in strict if verdict.status == STATUS_APPLIES),
+                sum(1 for verdict in per_pest if verdict.status == STATUS_APPLIES),
+            )
 
 
 def summarize_reach(

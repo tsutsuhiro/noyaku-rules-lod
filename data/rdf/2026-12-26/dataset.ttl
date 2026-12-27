@@ -173,7 +173,7 @@
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-crop_pesticides.csv> a spdx:Checksum ;
     spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-    spdx:checksumValue "0d1cbf347a5fa2341a44b234663bb808d9c796feb8d35b26d7b720e8018f488c"^^xsd:hexBinary .
+    spdx:checksumValue "064a21d78f5a5ff0e10b01d64828bfba38a75faf76bc073b8fe4e8edee634f87"^^xsd:hexBinary .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-judgments.csv> a spdx:Checksum ;
     spdx:algorithm spdx:checksumAlgorithm_sha256 ;
@@ -211,7 +211,7 @@
     dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
     dcterms:title "表: 作物と農薬の組"@ja ;
     spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-crop_pesticides.csv> ;
-    dcat:byteSize "23050396"^^xsd:nonNegativeInteger ;
+    dcat:byteSize "24205616"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/crop_pesticides.csv> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
 
