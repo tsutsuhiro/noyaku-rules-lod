@@ -17,7 +17,7 @@ const (
 	scaleStart, scaleEnd     = 39.0, 46.0
 	closingStart, closingEnd = 46.0, 50.0
 
-	siteTitle = "農薬登録の内容と読み方の規則"
+	siteTitle = "農薬適用作物LOD"
 	siteURL   = "tsutsuhiro.github.io/noyaku-rules-lod"
 	margin    = 140.0
 	fade      = 12.0

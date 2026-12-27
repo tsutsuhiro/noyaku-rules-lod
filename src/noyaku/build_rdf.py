@@ -37,7 +37,7 @@ DESCRIPTION_FILE = "dataset.ttl"
 SHAPES_FILE = "shapes.ttl"
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 TERMS_OF_SOURCE = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
-TITLE = "農薬登録の内容と読み方の規則"
+TITLE = "農薬適用作物LOD"
 DESCRIPTION = (
     "農薬の適用表の行と、適用表の作物名ごとにどの作物が対象になるかの判定を、"
     "農林水産省の通知と Q&A の読み方に従って収録したデータ。"

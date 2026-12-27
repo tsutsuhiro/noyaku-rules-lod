@@ -9,7 +9,7 @@
     dcterms:issued "2026-12-26"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source <https://pesticide.maff.go.jp/> ;
-    dcterms:title "農薬登録の内容と読み方の規則(2026-12-26 時点)"@ja ;
+    dcterms:title "農薬適用作物LOD(2026-12-26 時点)"@ja ;
     void:dataDump <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/applications.nt.gz>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/crops.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/links.ttl>,

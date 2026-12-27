@@ -4,7 +4,7 @@ from html import escape
 
 from noyaku.rdf import SOURCE_SYSTEM
 
-SITE_TITLE = "農薬登録の内容と読み方の規則"
+SITE_TITLE = "農薬適用作物LOD"
 NOTICE = (
     "このサイトは、農薬の登録の内容を調べやすくしたものです。"
     "農薬を使う前には、必ずその農薬のラベルで使い方を確認してください。"
