@@ -9,11 +9,14 @@ NOTICE = (
     "このサイトは、農薬の登録の内容を調べやすくしたものです。"
     "農薬を使う前には、必ずその農薬のラベルで使い方を確認してください。"
 )
+# このデータを読んで動く画面。別のサイトにある
+APP_URL = "https://tsutsuhiro.github.io/noyaku-check/"
+APP_TITLE = "この作物に使える農薬"
 NAVIGATION = (
     ("index.html", "トップ"),
     ("usage.html", "使い方"),
     ("crop/index.html", "作物名の一覧"),
-    ("check.html", "農薬と作物から調べる"),
+    (APP_URL, APP_TITLE + "(別のサイト)"),
     ("query.html", "SPARQL で調べる"),
     ("product/index.html", "農薬の一覧"),
     ("pest/index.html", "病害虫・雑草の一覧"),
@@ -27,7 +30,8 @@ _HERE = ' aria-current="page"'
 
 def header(root: str, current: str = "") -> str:
     links = "".join(
-        f'<a href="{root}{path}"{_HERE if path == current else ""}>{label}</a>'
+        f'<a href="{path if path.startswith("https://") else root + path}"'
+        f'{_HERE if path == current else ""}>{label}</a>'
         for path, label in NAVIGATION
     )
     return (

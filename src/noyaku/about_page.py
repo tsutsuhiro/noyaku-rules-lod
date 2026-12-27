@@ -15,7 +15,7 @@ from noyaku.front_page import (
     example_judgments,
     table,
 )
-from noyaku.layout import shell
+from noyaku.layout import APP_TITLE, APP_URL, shell
 from noyaku.rdf import BASIS_LABELS, QA_DOCUMENT, REPOSITORY, SOURCE_SYSTEM, Uris
 from noyaku.rules import COVERING_BASES
 from noyaku.tables import METADATA_FILE, TableSummary
@@ -139,7 +139,7 @@ def _updates(snapshot: str) -> str:
         "<li>新しい時点の元データを置くと、同じ処理で RDF とサイトを書き出せます。"
         "前の時点との違い(加わった農薬、なくなった農薬、行の出入り)を出す処理もあります。</li>"
         "<li>公開の前に、毎回、読み方のテスト、RDF の形の検査、サイト内のリンクの検査、"
-        "画面と読み方の実装の結果の比較を行います。1つでも通らなければ、公開されません。</li>"
+        "表(CSV)とその定義の照合を行います。1つでも通らなければ、公開されません。</li>"
         "<li>通知や Q&amp;A が改められたときは、読み方の実装と、Q&amp;A の事例から作ったテストを直します。</li>"
         f'<li>誤りの報告や要望は、<a href="{REPOSITORY}/issues">GitHub の Issues</a> で受け付けます。</li>'
         "</ul>"
@@ -349,7 +349,7 @@ def about_page(
         "これらの行は判定していません。</li>"
         "<li>同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるとき、"
         "適用表全体で比べるか、同じ病害虫・雑草の行どうしで比べるかは、Q&amp;A の文面から決まりません。"
-        "「農薬と作物から調べる」の画面では、両方の結果を表示します。</li>"
+        f'「<a href="{APP_URL}">{APP_TITLE}</a>」の画面(別のサイト)では、両方の結果を表示します。</li>'
         "<li>有効成分、剤型、登録者の情報は含みません。</li></ul>"
         + heading["findings"]
         + _findings(findings)

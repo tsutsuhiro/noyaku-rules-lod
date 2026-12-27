@@ -12,7 +12,7 @@ from rdflib import RDF
 from rdflib.namespace import RDFS, SKOS
 
 from noyaku.build_rdf import DESCRIPTION, KEYWORDS, MAINTAINER, MAINTAINER_NAME
-from noyaku.layout import shell
+from noyaku.layout import APP_TITLE, APP_URL, shell
 from noyaku.links import OUTSIDE
 from noyaku.rdf import BASIS_SLUGS, SOURCE_SYSTEM, Uris
 
@@ -21,7 +21,6 @@ TERMS_URL = "https://www.digital.go.jp/resources/open_data/public_data_license_v
 CVO_PAGE = "https://cavoc.org/cvo.html"
 ABOUT_FILE = "about.html"
 EXAMPLE_CROP = "ブロッコリー"
-EXAMPLE_LOOKUP = ("20624", "畑わさび")
 EXAMPLE_ROWS = 6
 
 
@@ -158,6 +157,8 @@ def _problem(n: dict[str, str], pairs: dict[str, Any] | None) -> str:
         "作物名の読み方は、農林水産省の通知と、その Q&amp;A に従っています。</p>"
         "<p>作物を1つ選ぶと、その作物が対象になる作物名が、作物群の名前も含めてすべて分かります。"
         "判定には根拠を付けているので、なぜ対象なのか、なぜ対象外なのかを確認できます。</p>"
+        f'<p>このデータを読んで動く画面の例が、「<a href="{APP_URL}">{APP_TITLE}</a>」(別のサイト)です。'
+        "作物を選ぶと、対象になる農薬が一覧で出ます。</p>"
     )
 
 

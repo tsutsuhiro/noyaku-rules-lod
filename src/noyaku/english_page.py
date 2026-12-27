@@ -5,7 +5,7 @@ from typing import Any
 
 from noyaku import rules
 from noyaku.front_page import CVO_PAGE, LICENSE_URL, TERMS_URL
-from noyaku.layout import shell
+from noyaku.layout import APP_URL, shell
 from noyaku.rdf import QA_DOCUMENT, REPOSITORY, SOURCE_SYSTEM, Uris
 
 FILE_NAME = "en.html"
@@ -71,7 +71,7 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         f'<p><a href="vocab.html">Vocabulary</a>, <a href="dataset/{snapshot}.html">dataset description</a>, '
         f'<a href="data/rdf/{snapshot}/shapes.ttl">SHACL shapes</a>, '
         f'<a href="{REPOSITORY}/tree/main/queries">example SPARQL queries</a>, '
-        '<a href="check.html">look-up screen (Japanese)</a>.</p>'
+        f'<a href="{APP_URL}">a look-up screen that reads this data (separate site, Japanese)</a>.</p>'
         "<h2>Links to other vocabularies</h2>"
         f"<p>{n['links']} crop names are linked with <code>skos:closeMatch</code> to concepts of the "
         f'<a href="{CVO_PAGE}">Crop Vocabulary (CVO)</a>, which in turn links to AGROVOC. A link is made only '

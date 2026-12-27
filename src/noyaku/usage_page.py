@@ -1,9 +1,8 @@
 """「使い方」のページ。画面で調べる方法と、データを取り出す方法を順に示す。"""
 
-from html import escape
 
-from noyaku.front_page import ABOUT_FILE, EXAMPLE_CROP, EXAMPLE_LOOKUP, crop_uris
-from noyaku.layout import shell
+from noyaku.front_page import ABOUT_FILE, EXAMPLE_CROP, crop_uris
+from noyaku.layout import APP_TITLE, APP_URL, shell
 from noyaku.rdf import REPOSITORY, Uris
 
 FILE_NAME = "usage.html"
@@ -21,14 +20,6 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         if crop
         else ""
     )
-    number, name = EXAMPLE_LOOKUP
-    product = labels.get(uris.base + f"product/{number}")
-    lookup_example = (
-        f'<p>例: <a href="check.html?product={number}&amp;crop={escape(name)}">'
-        f"{escape(product)}(登録番号 {number})と{name}</a></p>"
-        if product and name in crops
-        else ""
-    )
     body = (
         "<h1>使い方</h1>"
         "<p>このサイトのデータは、画面で調べることも、URI やファイルから取り出すこともできます。</p>"
@@ -37,16 +28,11 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         "作物のページには、適用表の作物名が並びます。"
         "それぞれの作物名について、その作物が対象か対象外かと、その根拠が分かります。</p>"
         + crop_example
-        + "<h2>2. 農薬と作物から調べる</h2>"
-        '<p>「<a href="check.html">農薬と作物から調べる</a>」で農薬と作物を選ぶと、'
-        "その農薬の適用表から、その作物に関係する行を取り出して表示します。"
-        "使用日と収穫日を入れると、適用表の収穫前日数(収穫の何日前まで使えるか)と比べます。</p>"
-        + lookup_example
-        + "<p>結果の最初に、次のどれかが表示されます。</p><ul>"
-        "<li>この作物は、この農薬の対象です。</li>"
-        "<li>農薬のラベルで確認してください。(判断できない行がある場合や、"
-        "条件の付いた作物名の行に従う場合など)</li>"
-        "<li>この作物を対象にした行は見つかりませんでした。</li></ul>"
+        + "<h2>2. 作物から、対象になる農薬を調べる</h2>"
+        f'<p>「<a href="{APP_URL}">{APP_TITLE}</a>」は、このデータを読んで動く、別のサイトの画面です。'
+        "作物を選ぶと、その作物が対象になる農薬を、作物群の名前で書かれたものも含めて一覧にします。"
+        "農薬ごとに、適用表のどの行に従うかと、その根拠も表示します。</p>"
+        f'<p>例: <a href="{APP_URL}?crop={EXAMPLE_CROP}">{EXAMPLE_CROP}が対象になる農薬</a></p>'
         "<h2>3. URI を開く</h2>"
         "<p>作物名、農薬、病害虫・雑草には、それぞれ URI(そのデータを指すアドレス)があります。"
         "URI を開くと HTML のページが表示されます。末尾に .ttl を付けると Turtle、"

@@ -80,13 +80,13 @@ def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) 
 
 def test_site_has_no_verification_page_but_still_checks_itself(site: Path) -> None:
     assert not (site / "verify.html").exists()
-    for name in ("index.html", "about.html", "usage.html", "check.html", "en.html"):
+    for name in ("index.html", "about.html", "usage.html", "query.html", "en.html"):
         assert "verify.html" not in (site / name).read_text(encoding="utf-8"), name
 
 
 def test_notice_is_on_the_front_page_only(site: Path) -> None:
     assert 'class="notice"' in (site / "index.html").read_text(encoding="utf-8")
-    for name in ("about.html", "usage.html", "check.html", f"crop/{EGGPLANT}.html"):
+    for name in ("about.html", "usage.html", "query.html", f"crop/{EGGPLANT}.html"):
         assert 'class="notice"' not in (site / name).read_text(encoding="utf-8"), name
 
 
@@ -96,7 +96,12 @@ def test_ways_to_use_are_on_their_own_page(site: Path) -> None:
     assert 'href="usage.html"' in front
     html = (site / "usage.html").read_text(encoding="utf-8")
     assert '<a href="usage.html" aria-current="page">使い方</a>' in html
-    for target in ("crop/index.html", "check.html", "about.html#files", "about.html#query"):
+    for target in (
+        "crop/index.html",
+        "https://tsutsuhiro.github.io/noyaku-check/",
+        "about.html#files",
+        "about.html#query",
+    ):
         assert f'href="{target}"' in html, target
 
 
@@ -295,4 +300,14 @@ def test_rows_are_also_published_in_one_file_per_crop_name(site: Path) -> None:
     assert (folder / f"{EGGPLANT}.jsonld").exists()
     info = json.loads((site / "index/site.json").read_text(encoding="utf-8"))
     assert info["byCrop"] == "data/rdf/2026-12-26/by-crop/"
+    names = json.loads((site / "index/row_files.json").read_text(encoding="utf-8"))
+    assert names == sorted([EGGPLANT, VEGETABLES])
     assert "by-crop" in (site / "about.html").read_text(encoding="utf-8")
+
+
+def test_lookup_screen_lives_on_another_site_and_every_page_links_to_it(site: Path) -> None:
+    assert not (site / "check.html").exists()
+    for name in ("index.html", "usage.html", "query.html", f"crop/{EGGPLANT}.html"):
+        html = (site / name).read_text(encoding="utf-8")
+        assert 'href="https://tsutsuhiro.github.io/noyaku-check/"' in html, name
+        assert "check.html" not in html, name

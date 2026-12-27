@@ -23,6 +23,7 @@ jobs:
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run pytest
+      - run: uv run python -m noyaku.validate_rdf data/rdf/2026-12-26
 
   build:
     needs: test

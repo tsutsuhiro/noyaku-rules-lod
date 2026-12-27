@@ -43,16 +43,13 @@ from noyaku.rdf import (
     build_reach,
     build_vocabulary,
 )
-from noyaku.site_checks import SiteCheckError, check_links, compare_screen
+from noyaku.site_checks import SiteCheckError, check_links
 from noyaku.source_files import load_crop_master, read_applications
 from noyaku.tables import check_tables, summarize_tables
 from noyaku.usage_page import FILE_NAME as USAGE_FILE
 from noyaku.usage_page import usage_page
 
 WEB_FILES = (
-    "check.html",
-    "check.js",
-    "judge.js",
     "style.css",
     "intro.mp4",
     "intro.jpg",
@@ -574,10 +571,10 @@ def example_queries(base: str) -> list[dict[str, Any]]:
     return examples
 
 
-def _write_lookup_screen(
+def _write_indexes_and_screens(
     uris: Uris, master: Any, rows: list[dict[str, str]], out: Path, rdf: str
 ) -> None:
-    """製品と作物を1組入れて使えるか調べる画面と、その入力の候補。"""
+    """農薬と作物の一覧のファイルと、SPARQL の画面。"""
     products = sorted(
         {(row["登録番号"], row["農薬の名称"]) for row in rows}, key=lambda p: int(p[0])
     )
@@ -629,12 +626,15 @@ def write_rows_by_crop(site: Site, folder: Path) -> int:
         (folder / f"{crop.rsplit('/', 1)[1]}.jsonld").write_text(
             json.dumps(document, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
         )
+    _write_json(
+        folder.parents[3] / "index" / "row_files.json",
+        sorted(crop.rsplit("/", 1)[1] for crop in grouped),
+    )
     return len(grouped)
 
 
-def _verify(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
-    """書き出したサイトを確かめる。切れたリンクや、画面と読み方の実装の食い違いがあれば失敗にする。"""
-    screen = compare_screen(uris, master, rows, out)
+def _verify(out: Path) -> None:
+    """書き出したサイトを確かめる。切れたリンクや、メタデータに合わない表があれば失敗にする。"""
     links = check_links(out)
     for folder in sorted((out / "data" / "csv").iterdir()):
         problems = check_tables(folder)
@@ -642,8 +642,6 @@ def _verify(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> N
             raise SiteCheckError("表がメタデータに合わない: " + "、".join(problems[:10]))
     if links.broken:
         raise SiteCheckError("切れたリンク: " + "、".join(links.broken[:10]))
-    if screen is not None and screen.different:
-        raise SiteCheckError(f"画面と規則で結果が違う組: {screen.different[:10]}")
 
 
 def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, int]:
@@ -730,9 +728,9 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     (out / USAGE_FILE).write_text(usage_page(uris, snapshot, site.labels), encoding="utf-8")
     (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
     write_rows_by_crop(site, out / "data" / "rdf" / snapshot / BY_CROP)
-    _write_lookup_screen(uris, master, rows, out, f"data/rdf/{snapshot}/")
+    _write_indexes_and_screens(uris, master, rows, out, f"data/rdf/{snapshot}/")
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    _verify(uris, master, rows, out)
+    _verify(out)
     return dict(written)
 
 
