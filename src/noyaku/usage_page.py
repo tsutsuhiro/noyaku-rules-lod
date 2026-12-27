@@ -2,9 +2,9 @@
 
 from html import escape
 
-from noyaku.front_page import ABOUT_FILE, EXAMPLE_CROP, EXAMPLE_LOOKUP, REPOSITORY, crop_uris
+from noyaku.front_page import ABOUT_FILE, EXAMPLE_CROP, EXAMPLE_LOOKUP, crop_uris
 from noyaku.layout import shell
-from noyaku.rdf import Uris
+from noyaku.rdf import REPOSITORY, Uris
 
 FILE_NAME = "usage.html"
 
@@ -55,7 +55,7 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         + f'<p>URI の形は「<a href="{ABOUT_FILE}#uri">データの説明</a>」にあります。</p>'
         "<h2>4. まとめてダウンロードする</h2>"
         "<p>全件を、Turtle と N-Triples のファイルでダウンロードできます。"
-        "判定だけなら、1行ずつの表(CSV)もあります。"
+        "同じ内容の表(CSV)もあり、表計算ソフトやデータ分析の道具でそのまま読めます。"
         f'ファイルの一覧は「<a href="{ABOUT_FILE}#files">データの説明</a>」にあります。</p>'
         "<h2>5. SPARQL で問い合わせる</h2>"
         '<p>「<a href="query.html">SPARQL で調べる</a>」の画面では、SPARQL(RDF 用の問い合わせ言語)の例を選んで、'

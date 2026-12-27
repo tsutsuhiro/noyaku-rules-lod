@@ -10,15 +10,15 @@ from noyaku.front_page import (
     CVO_PAGE,
     EXAMPLE_CROP,
     LICENSE_URL,
-    REPOSITORY,
     TERMS_URL,
     crop_uris,
     example_judgments,
     table,
 )
 from noyaku.layout import shell
-from noyaku.rdf import BASIS_LABELS, QA_DOCUMENT, SOURCE_SYSTEM, Uris
+from noyaku.rdf import BASIS_LABELS, QA_DOCUMENT, REPOSITORY, SOURCE_SYSTEM, Uris
 from noyaku.rules import COVERING_BASES
+from noyaku.tables import METADATA_FILE, TableSummary
 
 SECTIONS = (
     ("background", "1. 背景"),
@@ -146,6 +146,40 @@ def _updates(snapshot: str) -> str:
     )
 
 
+def _tables(snapshot: str, uris: Uris, tables: list[TableSummary]) -> str:
+    if not tables:
+        return ""
+    folder = f"data/csv/{snapshot}/"
+    rows = [
+        (
+            f'<a href="{folder}{escape(t.name)}">{escape(t.name)}</a>',
+            escape(t.title),
+            f"{t.rows:,}",
+            escape(t.note),
+        )
+        for t in tables
+    ]
+    query = (
+        f"-- {EXAMPLE_CROP}が対象になる農薬を、どの作物名の行で見つかるかで分けて数える\n"
+        "SELECT found_by_label, count(*) AS pesticides\n"
+        f"FROM read_csv('{uris.base}{folder}crop_pesticides.csv')\n"
+        f"WHERE crop_name = '{EXAMPLE_CROP}' AND covered\n"
+        "GROUP BY found_by_label\n"
+        "ORDER BY pesticides DESC;"
+    )
+    return (
+        "<h3>表のファイル(CSV)</h3>"
+        "<p>RDF と同じ内容を、表計算ソフトやデータ分析の道具でそのまま読める表にしています。"
+        "文字コードは UTF-8 で、1行目は列の名前です。表の行は RDF から作っているので、内容は RDF と同じです。</p>"
+        + table(("ファイル", "内容", "行の数", "説明"), rows)
+        + f'<p>列の意味、型、行を区別する列、ほかの表を指す列は、<a href="{folder}{METADATA_FILE}">{METADATA_FILE}</a> に'
+        "書いています(W3C の CSV on the Web の形式)。列ごとに、対応する RDF のプロパティと URI の形も書いています。"
+        "書き出しのたびに、列の名前、行の重なり、ほかの表を指す値が実際にあることを検査しています。</p>"
+        "<p>例えば DuckDB では、公開しているファイルをそのまま読んで集計できます。</p>"
+        f"<pre><code>{escape(query)}</code></pre>"
+    )
+
+
 def _reading(label: str) -> str:
     if label == rules.BASIS_UNINTERPRETED:
         return "対象とは扱わない"
@@ -159,6 +193,7 @@ def about_page(
     dumps: dict[str, int],
     labels: dict[str, str],
     findings: Findings | None = None,
+    tables: list[TableSummary] | None = None,
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
     crop, judgments = example_judgments(uris, facts, labels)
@@ -293,11 +328,16 @@ def about_page(
         "「SPARQL で調べる」の画面が、crops.ttl、vocab.ttl、reach.nt.gz をブラウザの中の RDF ストアに読み込んで実行します。"
         f'ほかの例もこの画面で選べます(元のファイルは <a href="{REPOSITORY}/tree/main/queries">queries</a>)。</p>'
         + heading["files"]
+        + "<h3>RDF のファイル</h3>"
         + table(("ファイル", "トリプル数"), dump_rows)
         + f'<p>形の定義は <a href="data/rdf/{snapshot}/shapes.ttl">shapes.ttl</a>(SHACL)です。'
         "データの全件が、この形に合っています。</p>"
-        f'<p>RDF を使わない場合は、判定を1行ずつの表にした <a href="data/csv/{snapshot}/judgments.csv">judgments.csv</a>'
-        "(UTF-8)を使えます。</p>" + heading["scope"] + "<ul>"
+        f'<p>ファイルごとの場所、種類、大きさ、ハッシュ値(SHA-256)と、クラスごとの項目の数、データの出どころ、'
+        f'ほかのデータへのリンクの数は、<a href="dataset/{snapshot}.html">データセットのページ</a>に、'
+        "DCAT、VoID、PROV の語彙で書いています。</p>"
+        + _tables(snapshot, uris, tables or [])
+        + heading["scope"]
+        + "<ul>"
         f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
         f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
         "<li>判断できない作物名は、どの作物も対象とは扱いません"

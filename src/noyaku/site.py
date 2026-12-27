@@ -7,7 +7,6 @@
 同じ場所の `.ttl` と `.jsonld` が、同じ内容の RDF になる。
 """
 
-import csv
 import json
 import shutil
 import sys
@@ -19,12 +18,12 @@ from pathlib import Path
 from typing import Any
 
 from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, PROV, SKOS, VOID, XSD
+from rdflib.namespace import DCAT, DCTERMS, FOAF, PROV, SKOS, VOID, XSD
 
 from noyaku import crops as crop_kinds
 from noyaku import rules
 from noyaku.about_page import about_page
-from noyaku.build_rdf import describe, write_dataset
+from noyaku.build_rdf import SPDX, read_description, write_dataset
 from noyaku.english_page import FILE_NAME as ENGLISH_FILE
 from noyaku.english_page import english_page
 from noyaku.findings import source_findings
@@ -46,6 +45,7 @@ from noyaku.rdf import (
 )
 from noyaku.site_checks import SiteCheckError, check_links, compare_screen
 from noyaku.source_files import load_crop_master, read_applications
+from noyaku.tables import check_tables, summarize_tables
 from noyaku.usage_page import FILE_NAME as USAGE_FILE
 from noyaku.usage_page import usage_page
 
@@ -65,16 +65,6 @@ WEB_FILES = (
 )
 QUERIES = Path(__file__).resolve().parents[2] / "queries"
 PAIR_NUMBERS = Path(__file__).resolve().parents[2] / "video" / "facts.json"
-JUDGMENT_COLUMNS = (
-    "判定する作物の作物コード",
-    "判定する作物",
-    "適用表の作物名の作物コード",
-    "適用表の作物名",
-    "対象か",
-    "根拠",
-    "作物名の広さ",
-    "ラベルで確認",
-)
 _BUILT_IN_LABELS = {
     str(RDF.type): "種類",
     str(SKOS.prefLabel): "名前",
@@ -96,7 +86,43 @@ _BUILT_IN_LABELS = {
     str(DCTERMS.license): "利用条件",
     str(DCTERMS.source): "出典",
     str(DCTERMS.isPartOf): "収録されている文書",
-    str(DCTERMS.conformsTo): "出典の利用規約",
+    str(DCTERMS.conformsTo): "従っている定義",
+    str(DCTERMS.creator): "作成者",
+    str(DCTERMS.publisher): "公開者",
+    str(DCTERMS.language): "言語",
+    str(DCTERMS.spatial): "対象の地域",
+    str(DCAT.Dataset): "データセット(DCAT)",
+    str(DCAT.Distribution): "配布するファイル",
+    str(DCAT.distribution): "配布するファイル",
+    str(DCAT.downloadURL): "ダウンロードの場所",
+    str(DCAT.mediaType): "ファイルの種類",
+    str(DCAT.compressFormat): "圧縮の形式",
+    str(DCAT.byteSize): "大きさ(バイト)",
+    str(DCAT.keyword): "キーワード",
+    str(DCAT.theme): "分野",
+    str(DCAT.landingPage): "案内のページ",
+    str(DCAT) + "version": "版",
+    str(SPDX.checksum): "ハッシュ値",
+    str(SPDX.Checksum): "ハッシュ値",
+    str(SPDX.algorithm): "ハッシュ値の計算方法",
+    str(SPDX.checksumValue): "ハッシュ値(SHA-256)",
+    str(SPDX.checksumAlgorithm_sha256): "SHA-256",
+    str(FOAF.Agent): "人や組織",
+    str(FOAF.name): "名前",
+    str(VOID.classPartition): "クラスごとの項目の数",
+    str(VOID["class"]): "クラス",
+    str(VOID.entities): "項目の数",
+    str(VOID.exampleResource): "項目の例",
+    str(VOID.subset): "このデータの一部",
+    str(VOID.Linkset): "ほかのデータへのリンクの集まり",
+    str(VOID.subjectsTarget): "リンクのもとのデータ",
+    str(VOID.objectsTarget): "リンク先のデータ",
+    str(VOID.linkPredicate): "リンクの種類",
+    str(PROV.wasGeneratedBy): "このデータを作った処理",
+    str(PROV.Activity): "処理",
+    str(PROV.used): "使ったデータ",
+    str(PROV.wasAssociatedWith): "処理に使ったプログラム",
+    str(PROV.SoftwareAgent): "プログラム",
     str(VOID.dataDump): "ダウンロード用のファイル",
     str(VOID.triples): "トリプル数",
     str(VOID.uriSpace): "URI の先頭",
@@ -121,6 +147,23 @@ _BUILT_IN_LABELS = {
     str(DCTERMS.identifier): "識別子(Dublin Core)",
     "http://purl.org/vocab/vann/preferredNamespacePrefix": "接頭辞",
     "http://purl.org/vocab/vann/preferredNamespaceUri": "名前空間",
+}
+_BUILT_IN_LABELS |= {
+    "https://creativecommons.org/licenses/by/4.0/": "CC BY 4.0",
+    "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0": (
+        "公共データ利用規約(第1.0版)"
+    ),
+    "http://id.loc.gov/vocabulary/iso639-1/ja": "日本語",
+    "http://sws.geonames.org/1861060/": "日本",
+    "http://publications.europa.eu/resource/authority/data-theme/AGRI": "農業・漁業・林業・食料",
+    "https://github.com/tsutsuhiro": "tsutsuhiro",
+    "https://www.maff.go.jp/": "農林水産省",
+    "https://www.iana.org/assignments/media-types/text/turtle": "Turtle",
+    "https://www.iana.org/assignments/media-types/application/n-triples": "N-Triples",
+    "https://www.iana.org/assignments/media-types/text/csv": "CSV",
+    "https://www.iana.org/assignments/media-types/application/gzip": "gzip",
+    str(SKOS): "SKOS",
+    str(DCTERMS): "Dublin Core",
 }
 _LABEL_PROPERTIES = (SKOS.prefLabel, RDFS.label, DCTERMS.title)
 # 「この URI が表すもの」の表で、名前と番号の次に並べる項目(語彙の名前)
@@ -208,6 +251,7 @@ class Site:
             return f'<a href="{escape(uri)}">{shown}</a>'
         document, _, fragment = path.partition("#")
         is_document = self.uris.base + document in self.by_document
+        is_document = is_document or document == ""
         href = "../" * depth + (file_stem(document) + ".html" if is_document else document)
         return f'<a href="{escape(href + ("#" + fragment if fragment else ""))}">{shown}</a>'
 
@@ -505,36 +549,6 @@ def pair_numbers(snapshot: str) -> dict[str, Any] | None:
     return numbers if numbers.get("snapshot") == snapshot else None
 
 
-def write_judgments_table(site: Site, facts: dict[str, Any], path: Path) -> None:
-    """判定を、RDF を使わない人のために1行ずつの表(CSV)にする。"""
-    label_of = {str(site.uris.basis(label)): label for label in BASIS_SLUGS}
-    undecided = str(site.uris.basis(rules.BASIS_UNINTERPRETED))
-    crop = len(site.uris.base + "crop/")
-    lines = []
-    for target, records in facts["judgments"].items():
-        for record in records:
-            result = "対象" if record["covers"] else "対象外"
-            if record["basis"] == undecided:
-                result = "判断できない"
-            lines.append(
-                [
-                    target[crop:],
-                    site.labels.get(target, ""),
-                    record["registered"][crop:],
-                    site.labels.get(record["registered"], ""),
-                    result,
-                    BASIS_LABELS[label_of[record["basis"]]],
-                    record["level"],
-                    "はい" if record["review"] else "いいえ",
-                ]
-            )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.writer(handle, lineterminator="\n")
-        writer.writerow(JUDGMENT_COLUMNS)
-        writer.writerows(sorted(lines, key=lambda line: (line[0], line[6], line[2])))
-
-
 def example_queries(base: str) -> list[dict[str, Any]]:
     """リポジトリの queries/ にある例を、画面が読む形にする。
 
@@ -586,6 +600,10 @@ def _verify(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> N
     """書き出したサイトを確かめる。切れたリンクや、画面と読み方の実装の食い違いがあれば失敗にする。"""
     screen = compare_screen(uris, master, rows, out)
     links = check_links(out)
+    for folder in sorted((out / "data" / "csv").iterdir()):
+        problems = check_tables(folder)
+        if problems:
+            raise SiteCheckError("表がメタデータに合わない: " + "、".join(problems[:10]))
     if links.broken:
         raise SiteCheckError("切れたリンク: " + "、".join(links.broken[:10]))
     if screen is not None and screen.different:
@@ -599,7 +617,9 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     master = load_crop_master(source / "crops.json")
     pests = json.loads((source / "pests.json").read_text(encoding="utf-8"))
     rows = read_applications(source / "applications.csv")
-    counts = write_dataset(source, out / "data" / "rdf" / snapshot, base)
+    tables = out / "data" / "csv" / snapshot
+    counts = write_dataset(source, out / "data" / "rdf" / snapshot, base, tables)
+    description = read_description(out / "data" / "rdf" / snapshot)
     links = links_beside(source)
     onward = onward_beside(source)
 
@@ -611,7 +631,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
             build_products(uris, rows),
             build_reach(uris, master),
             build_links(uris, links, onward),
-            describe(uris, snapshot, counts),
+            description,
         ):
             yield from graph
         yield from build_applications(uris, master, pests, rows)
@@ -647,14 +667,27 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     facts = count_facts(uris, (t for triples in site.by_document.values() for t in triples))
     (out / "index.html").write_text(
         front_page(
-            uris, SITE_TITLE, NOTICE, snapshot, facts, counts, site.labels, pair_numbers(snapshot)
+            uris,
+            SITE_TITLE,
+            NOTICE,
+            snapshot,
+            facts,
+            counts,
+            site.labels,
+            pair_numbers(snapshot),
+            [table.name for table in summarize_tables(tables)],
         ),
         encoding="utf-8",
     )
-    write_judgments_table(site, facts, out / "data" / "csv" / snapshot / "judgments.csv")
     (out / ABOUT_FILE).write_text(
         about_page(
-            uris, snapshot, facts, counts, site.labels, source_findings(master, pests, rows)
+            uris,
+            snapshot,
+            facts,
+            counts,
+            site.labels,
+            source_findings(master, pests, rows),
+            summarize_tables(tables),
         ),
         encoding="utf-8",
     )

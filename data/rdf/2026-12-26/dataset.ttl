@@ -1,15 +1,278 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix void: <http://rdfs.org/ns/void#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> a void:Dataset ;
-    dcterms:conformsTo <https://www.digital.go.jp/resources/open_data/public_data_license_v1.0> ;
+<http://aims.fao.org/aos/agrovoc> dcterms:title "AGROVOC" .
+
+<http://cavoc.org/cvo/> dcterms:title "農作物語彙体系(CVO)" .
+
+<http://ja.dbpedia.org/> dcterms:title "DBpedia Japanese" .
+
+<https://github.com/tsutsuhiro/noyaku-rules-lod> a prov:SoftwareAgent ;
+    rdfs:label "書き出しの処理とテスト(ソースコード)"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#build> a prov:Activity ;
+    rdfs:label "元データを編集・加工して、RDF と表を書き出す処理"@ja ;
+    prov:used <https://pesticide.maff.go.jp/> ;
+    prov:wasAssociatedWith <https://github.com/tsutsuhiro/noyaku-rules-lod> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Application> void:class <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#Application> ;
+    void:entities 100272 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-CropItem> void:class <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#CropItem> ;
+    void:entities 1560 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Pest> void:class <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#Pest> ;
+    void:entities 2274 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Product> void:class <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#Product> ;
+    void:entities 3736 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Reach> void:class <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#Reach> ;
+    void:entities 34311 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-applications.nt.gz> a dcat:Distribution ;
+    dcterms:title "適用表の行"@ja ;
+    void:triples 1672196 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-applications.nt.gz> ;
+    dcat:byteSize "11190286"^^xsd:nonNegativeInteger ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/applications.nt.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-triples> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-crops.ttl> a dcat:Distribution ;
+    dcterms:title "適用表の作物名"@ja ;
+    void:triples 13597 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-crops.ttl> ;
+    dcat:byteSize "834818"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/crops.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-links.ttl> a dcat:Distribution ;
+    dcterms:title "ほかのデータへのリンク"@ja ;
+    void:triples 1138 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-links.ttl> ;
+    dcat:byteSize "96583"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/links.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-pests.ttl> a dcat:Distribution ;
+    dcterms:title "病害虫・雑草"@ja ;
+    void:triples 6822 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-pests.ttl> ;
+    dcat:byteSize "380961"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/pests.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-products.ttl> a dcat:Distribution ;
+    dcterms:title "農薬"@ja ;
+    void:triples 22416 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-products.ttl> ;
+    dcat:byteSize "1200918"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/products.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-reach.nt.gz> a dcat:Distribution ;
+    dcterms:title "作物名と作物の組の判定"@ja ;
+    void:triples 270297 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-reach.nt.gz> ;
+    dcat:byteSize "1023372"^^xsd:nonNegativeInteger ;
+    dcat:compressFormat <https://www.iana.org/assignments/media-types/application/gzip> ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/reach.nt.gz> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/n-triples> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-shapes.ttl> a dcat:Distribution ;
+    dcterms:title "データの形の定義(SHACL)"@ja ;
+    void:triples 158 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-shapes.ttl> ;
+    dcat:byteSize "4530"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/shapes.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-vocab.ttl> a dcat:Distribution ;
+    dcterms:title "語彙"@ja ;
+    void:triples 488 ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-vocab.ttl> ;
+    dcat:byteSize "24755"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/vocab.ttl> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-agrovoc> a void:Linkset ;
+    dcterms:title "作物名から AGROVOC へのリンク"@ja ;
+    void:linkPredicate rdfs:seeAlso ;
+    void:objectsTarget <http://aims.fao.org/aos/agrovoc> ;
+    void:subjectsTarget <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> ;
+    void:triples 217 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-cvo> a void:Linkset ;
+    dcterms:title "作物名から 農作物語彙体系(CVO) へのリンク"@ja ;
+    void:linkPredicate skos:closeMatch ;
+    void:objectsTarget <http://cavoc.org/cvo/> ;
+    void:subjectsTarget <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> ;
+    void:triples 320 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-dbpedia-ja> a void:Linkset ;
+    dcterms:title "作物名から DBpedia Japanese へのリンク"@ja ;
+    void:linkPredicate rdfs:seeAlso ;
+    void:objectsTarget <http://ja.dbpedia.org/> ;
+    void:subjectsTarget <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> ;
+    void:triples 298 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-ncbi-taxonomy> a void:Linkset ;
+    dcterms:title "作物名から NCBI Taxonomy へのリンク"@ja ;
+    void:linkPredicate rdfs:seeAlso ;
+    void:objectsTarget <https://www.ncbi.nlm.nih.gov/taxonomy> ;
+    void:subjectsTarget <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> ;
+    void:triples 303 .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-applications.nt.gz> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "af73de44a02ba53d2430f7d9f626225d979c4901635b8910c20bbb8a93dca5d8"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-crops.ttl> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "cf461187b504343c8af5ff8986ee9c8b57812f6a1701d55dd3fc1d7adea23087"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-links.ttl> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "05c395793d9b522fde4b940831108a2a25a8b4a943f6520c4fe993aa9a84dd6f"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-pests.ttl> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "f372b318c1b4ea665fae04d7497dc5ab19fd2fc9b383fa0dc83a7e488170a44d"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-products.ttl> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "e2bccd4ec68e0079ca1f7c99b4ad8ed1f34df2fdd38a13ec7e73c68e7d5f2736"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-reach.nt.gz> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "9c15564e3e1cddb87fa2097834ec6d9f9c7f4a8fd6f7a34750d5ef030e872a6a"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-shapes.ttl> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "c02ce25c497162db7271e52e62599964d003a5b31881f9d56cb1eb8ec4ed563b"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-vocab.ttl> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "1d909b40bdf6b8deb7a583c0ad21f35a13475270013cdc4aa91649ccc6d21635"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-applications.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "41b1ff6bbec047f6bf6527887ae4d54bbbac22ce8f2d578cc7c9bc681964d3c2"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-crop_names.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "1200a77478fc8becab1481dcb11275be0165767caccdec3ec84cd12d7cb7787b"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-crop_pesticides.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "0d1cbf347a5fa2341a44b234663bb808d9c796feb8d35b26d7b720e8018f488c"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-judgments.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "d24b8ed9d5916f325e53dee01354f7c106dc6ebcbdcc12ddb6faf8360dde4b12"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-links.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "71bcda255bc2bb6bffc54286eebc2f0991f2b149499e0a6c8e6679e0ce269a8a"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-pesticides.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "415820f4fbf8391336392367e4c2343232bf87276b34d1cc7a171293771c45b3"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-pests.csv> a spdx:Checksum ;
+    spdx:algorithm spdx:checksumAlgorithm_sha256 ;
+    spdx:checksumValue "7db6a88b211b8fa47be84f766fe1b22d355d08d53aa2db0b48cd807bf452fb47"^^xsd:hexBinary .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-applications.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: 適用表の行"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-applications.csv> ;
+    dcat:byteSize "24454935"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/applications.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-crop_names.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: 適用表の作物名"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-crop_names.csv> ;
+    dcat:byteSize "255695"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/crop_names.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-crop_pesticides.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: 作物と農薬の組"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-crop_pesticides.csv> ;
+    dcat:byteSize "23050396"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/crop_pesticides.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-judgments.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: 作物名と作物の組の判定"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-judgments.csv> ;
+    dcat:byteSize "8395032"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/judgments.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-links.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: ほかのデータへのリンク"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-links.csv> ;
+    dcat:byteSize "111674"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/links.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-pesticides.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: 農薬"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-pesticides.csv> ;
+    dcat:byteSize "390191"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/pesticides.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-pests.csv> a dcat:Distribution ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/csv-metadata.json> ;
+    dcterms:title "表: 病害虫・雑草"@ja ;
+    spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-pests.csv> ;
+    dcat:byteSize "98874"^^xsd:nonNegativeInteger ;
+    dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/csv/2026-12-26/pests.csv> ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/csv> .
+
+<https://www.ncbi.nlm.nih.gov/taxonomy> dcterms:title "NCBI Taxonomy" .
+
+<https://github.com/tsutsuhiro> a foaf:Agent ;
+    foaf:name "tsutsuhiro" .
+
+<https://pesticide.maff.go.jp/> dcterms:license <https://www.digital.go.jp/resources/open_data/public_data_license_v1.0> ;
+    dcterms:publisher <https://www.maff.go.jp/> ;
+    dcterms:title "農薬登録情報提供システム"@ja .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26> a void:Dataset,
+        dcat:Dataset ;
+    dcterms:conformsTo <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/shapes.ttl> ;
+    dcterms:creator <https://github.com/tsutsuhiro> ;
     dcterms:description "農薬の適用表の行と、適用表の作物名ごとにどの作物が対象になるかの判定を、農林水産省の通知と Q&A の読み方に従って収録したデータ。「農薬登録情報提供システム」(農林水産省)の情報を tsutsuhiro が編集・加工して作成した。農林水産省が作成・保証したものではない。農薬を使う前には、その農薬のラベルで使い方を確認すること。"@ja ;
     dcterms:issued "2026-12-26"^^xsd:date ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ja> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:publisher <https://github.com/tsutsuhiro> ;
     dcterms:source <https://pesticide.maff.go.jp/> ;
+    dcterms:spatial <http://sws.geonames.org/1861060/> ;
     dcterms:title "農薬適用作物LOD(2026-12-26 時点)"@ja ;
+    void:classPartition <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Application>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-CropItem>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Pest>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Product>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#class-Reach> ;
     void:dataDump <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/applications.nt.gz>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/crops.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/links.ttl>,
@@ -17,8 +280,44 @@
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/products.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/reach.nt.gz>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/vocab.ttl> ;
+    void:entities 142153 ;
+    void:exampleResource <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100000000000000000>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000020000#reach-100000000000000000>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/pest/00110100>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/product/10240>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/product/10240#a-d9b143ec2275> ;
+    void:subset <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-agrovoc>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-cvo>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-dbpedia-ja>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#links-ncbi-taxonomy> ;
     void:triples 1986954 ;
     void:uriSpace "https://tsutsuhiro.github.io/noyaku-rules-lod/" ;
-    void:vocabulary <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
-    prov:wasDerivedFrom <https://pesticide.maff.go.jp/> .
+    void:vocabulary dcterms:,
+        skos:,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
+    dcat:distribution <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-applications.nt.gz>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-crops.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-links.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-pests.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-products.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-reach.nt.gz>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-shapes.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#file-vocab.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-applications.csv>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-crop_names.csv>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-crop_pesticides.csv>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-judgments.csv>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-links.csv>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-pesticides.csv>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#table-pests.csv> ;
+    dcat:keyword "作物群"@ja,
+        "農薬"@ja,
+        "農薬登録"@ja,
+        "適用作物"@ja,
+        "適用表"@ja ;
+    dcat:landingPage <https://tsutsuhiro.github.io/noyaku-rules-lod/> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/AGRI> ;
+    dcat:version "2026-12-26" ;
+    prov:wasDerivedFrom <https://pesticide.maff.go.jp/> ;
+    prov:wasGeneratedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#build> .
 

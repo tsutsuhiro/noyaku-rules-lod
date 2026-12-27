@@ -4,9 +4,9 @@ from html import escape
 from typing import Any
 
 from noyaku import rules
-from noyaku.front_page import CVO_PAGE, LICENSE_URL, REPOSITORY, TERMS_URL
+from noyaku.front_page import CVO_PAGE, LICENSE_URL, TERMS_URL
 from noyaku.layout import shell
-from noyaku.rdf import QA_DOCUMENT, SOURCE_SYSTEM, Uris
+from noyaku.rdf import QA_DOCUMENT, REPOSITORY, SOURCE_SYSTEM, Uris
 
 FILE_NAME = "en.html"
 

@@ -3,6 +3,7 @@
 細部は「データの説明」のページに置く。数は、書き出すデータから数える。
 """
 
+import json
 from collections import Counter, defaultdict
 from html import escape
 from typing import Any
@@ -10,11 +11,11 @@ from typing import Any
 from rdflib import RDF
 from rdflib.namespace import RDFS, SKOS
 
+from noyaku.build_rdf import DESCRIPTION, KEYWORDS, MAINTAINER, MAINTAINER_NAME
 from noyaku.layout import shell
 from noyaku.links import OUTSIDE
 from noyaku.rdf import BASIS_SLUGS, SOURCE_SYSTEM, Uris
 
-REPOSITORY = "https://github.com/tsutsuhiro/noyaku-rules-lod"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 TERMS_URL = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
 CVO_PAGE = "https://cavoc.org/cvo.html"
@@ -160,6 +161,45 @@ def _problem(n: dict[str, str], pairs: dict[str, Any] | None) -> str:
     )
 
 
+def search_description(
+    uris: Uris, title: str, snapshot: str, dumps: dict[str, int], tables: list[str]
+) -> str:
+    """検索エンジンがデータセットとして読める説明(schema.org の Dataset)。"""
+
+    def download(folder: str, name: str, kind: str) -> dict[str, str]:
+        return {
+            "@type": "DataDownload",
+            "name": name,
+            "encodingFormat": kind,
+            "contentUrl": f"{uris.base}data/{folder}/{snapshot}/{name}",
+        }
+
+    described = {
+        "@context": "https://schema.org/",
+        "@type": "Dataset",
+        "@id": f"{uris.base}dataset/{snapshot}",
+        "name": title,
+        "description": DESCRIPTION,
+        "url": uris.base,
+        "version": snapshot,
+        "datePublished": snapshot,
+        "inLanguage": "ja",
+        "keywords": list(KEYWORDS),
+        "license": LICENSE_URL.rstrip("/") + "/",
+        "isAccessibleForFree": True,
+        "isBasedOn": SOURCE_SYSTEM,
+        "spatialCoverage": "日本",
+        "creator": {"@type": "Person", "name": MAINTAINER_NAME, "url": MAINTAINER},
+        "distribution": [
+            download("rdf", name, "application/n-triples" if ".nt" in name else "text/turtle")
+            for name in dumps
+        ]
+        + [download("csv", name, "text/csv") for name in tables],
+    }
+    text = json.dumps(described, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
 def front_page(
     uris: Uris,
     title: str,
@@ -169,6 +209,7 @@ def front_page(
     dumps: dict[str, int],
     labels: dict[str, str],
     pairs: dict[str, Any] | None = None,
+    tables: list[str] | None = None,
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
     tiles = "".join(
@@ -208,4 +249,5 @@ def front_page(
         "農林水産省が作成・保証したものではありません。"
         f'このデータの利用条件は <a href="{LICENSE_URL}">CC BY 4.0</a> です。</p>'
     )
-    return shell(title, body, snapshot, current="index.html")
+    head = search_description(uris, title, snapshot, dumps, tables or [])
+    return shell(title, body, snapshot, current="index.html", head=head)

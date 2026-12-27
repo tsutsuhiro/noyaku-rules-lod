@@ -141,3 +141,59 @@ def test_vocabulary_says_what_it_is_and_groups_its_code_lists(tmp_path: Path) ->
     for scheme, member in ((V.kinds, V["kind-base-group"]), (V.bases, V["basis-group"])):
         assert (scheme, RDF.type, SKOS.ConceptScheme) in graph
         assert (member, SKOS.inScheme, scheme) in graph
+
+
+def test_description_tells_files_contents_origin_and_links(tmp_path: Path) -> None:
+    from rdflib.namespace import DCAT, PROV, XSD
+
+    out = tmp_path / "rdf"
+    write_dataset(source_dir(tmp_path), out, BASE, tables=tmp_path / "csv")
+    graph = Graph().parse(out / "dataset.ttl", format="turtle")
+    dataset = URIRef(BASE + "dataset/2026-12-26")
+    assert (dataset, RDF.type, DCAT.Dataset) in graph
+    assert (dataset, DCAT.landingPage, URIRef(BASE)) in graph
+    assert (dataset, DCTERMS.conformsTo, URIRef(BASE + "data/rdf/2026-12-26/shapes.ttl")) in graph
+
+    # ファイルごとに、場所、種類、大きさ、ハッシュ値
+    reach = URIRef(f"{dataset}#file-reach.nt.gz")
+    assert (dataset, DCAT.distribution, reach) in graph
+    assert (
+        reach,
+        DCAT.downloadURL,
+        URIRef(BASE + "data/rdf/2026-12-26/reach.nt.gz"),
+    ) in graph
+    size = (out / "reach.nt.gz").stat().st_size
+    assert (reach, DCAT.byteSize, Literal(size, datatype=XSD.nonNegativeInteger)) in graph
+    table = URIRef(f"{dataset}#table-judgments.csv")
+    assert (
+        table,
+        DCAT.downloadURL,
+        URIRef(BASE + "data/csv/2026-12-26/judgments.csv"),
+    ) in graph
+    assert (
+        table,
+        DCTERMS.conformsTo,
+        URIRef(BASE + "data/csv/2026-12-26/csv-metadata.json"),
+    ) in graph
+
+    # 中身の数
+    partition = URIRef(f"{dataset}#class-Application")
+    assert (dataset, VOID.classPartition, partition) in graph
+    assert (partition, VOID.entities, Literal(2)) in graph
+
+    # 出どころと、その利用条件
+    source = URIRef("https://pesticide.maff.go.jp/")
+    assert (dataset, PROV.wasDerivedFrom, source) in graph
+    assert (
+        source,
+        DCTERMS.license,
+        URIRef("https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"),
+    ) in graph
+    assert (URIRef(f"{dataset}#build"), PROV.used, source) in graph
+
+    # ほかのデータへのリンクの集まり
+    linkset = URIRef(f"{dataset}#links-cvo")
+    assert (linkset, RDF.type, VOID.Linkset) in graph
+    assert (linkset, VOID.linkPredicate, SKOS.closeMatch) in graph
+    assert (linkset, VOID.triples, Literal(1)) in graph
+    assert (linkset, VOID.objectsTarget, URIRef("http://cavoc.org/cvo/")) in graph

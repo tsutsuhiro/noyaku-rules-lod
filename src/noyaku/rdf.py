@@ -31,6 +31,7 @@ from noyaku.usage_time import parse_pre_harvest_days
 DEFAULT_BASE = "https://tsutsuhiro.github.io/noyaku-rules-lod/"
 QA_DOCUMENT = "https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf"
 SOURCE_SYSTEM = "https://pesticide.maff.go.jp/"
+REPOSITORY = "https://github.com/tsutsuhiro/noyaku-rules-lod"
 LANG = "ja"
 
 Triple = tuple[Any, Any, Any]

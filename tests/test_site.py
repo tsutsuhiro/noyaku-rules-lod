@@ -5,7 +5,7 @@ from rdflib import RDF, Graph
 from rdflib.namespace import VOID
 
 from noyaku.rdf import Uris, application_id
-from noyaku.site import JUDGMENT_COLUMNS, build_site
+from noyaku.site import build_site
 from noyaku.site_checks import check_links
 from tests.test_build_rdf import BASE, COLUMNS, ROWS, source_dir
 
@@ -228,9 +228,15 @@ def test_about_page_tells_findings_update_policy_and_outside_links(site: Path) -
 
 
 def test_judgments_are_also_offered_as_a_plain_table(site: Path) -> None:
-    lines = (site / "data/csv/2026-12-26/judgments.csv").read_text(encoding="utf-8").splitlines()
-    assert lines[0].split(",") == list(JUDGMENT_COLUMNS)
-    assert f"{EGGPLANT},なす,{VEGETABLES},野菜類,対象,この作物を含む作物群,1,いいえ" in lines
+    folder = site / "data/csv/2026-12-26"
+    lines = (folder / "judgments.csv").read_text(encoding="utf-8").splitlines()
+    assert lines[0].startswith("target_crop_code,target_crop_name,registered_crop_code,")
+    assert (
+        f"{EGGPLANT},なす,{VEGETABLES},野菜類,対象,true,group,この作物を含む作物群,1,false,principle"
+        in lines
+    )
+    assert (folder / "csv-metadata.json").exists()
+    assert (folder / "crop_pesticides.csv").exists()
 
 
 def test_front_page_states_the_problem_in_numbers_when_they_are_given() -> None:
@@ -248,3 +254,28 @@ def test_front_page_states_the_problem_in_numbers_when_they_are_given() -> None:
     assert "567 件のうち 254 件(45%)" in text
     assert "180,690 のうち、作物の名前の行があるのは 14%" in text
     assert problem_in_numbers(None) == ""
+
+
+def test_about_page_lists_the_tables_with_their_columns_defined(site: Path) -> None:
+    html = (site / "about.html").read_text(encoding="utf-8")
+    assert 'href="data/csv/2026-12-26/crop_pesticides.csv"' in html
+    assert 'href="data/csv/2026-12-26/csv-metadata.json"' in html
+    assert "<td>作物と農薬の組</td><td>1</td>" in html
+    assert "read_csv(" in html
+    assert "DCAT" in html and "VoID" in html and "PROV" in html
+
+
+def test_front_page_describes_the_dataset_for_search_engines(site: Path) -> None:
+    import json
+    import re
+
+    html = (site / "index.html").read_text(encoding="utf-8")
+    found = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    assert found is not None
+    described = json.loads(found.group(1))
+    assert described["@type"] == "Dataset"
+    assert described["license"] == "https://creativecommons.org/licenses/by/4.0/"
+    assert described["isBasedOn"] == "https://pesticide.maff.go.jp/"
+    urls = [item["contentUrl"] for item in described["distribution"]]
+    assert BASE + "data/rdf/2026-12-26/reach.nt.gz" in urls
+    assert BASE + "data/csv/2026-12-26/judgments.csv" in urls
