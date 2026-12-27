@@ -63,6 +63,7 @@ WEB_FILES = (
     "vendor/oxigraph/web_bg.wasm",
     "vendor/oxigraph/NOTICE.txt",
 )
+BY_CROP = "by-crop"
 QUERIES = Path(__file__).resolve().parents[2] / "queries"
 PAIR_NUMBERS = Path(__file__).resolve().parents[2] / "video" / "facts.json"
 _BUILT_IN_LABELS = {
@@ -588,12 +589,47 @@ def _write_lookup_screen(
     _write_json(out / "index" / "products.json", products)
     _write_json(out / "index" / "crops.json", targets)
     basis = {f"basis-{slug}": BASIS_LABELS[label] for label, slug in BASIS_SLUGS.items()}
-    _write_json(out / "index" / "site.json", {"base": uris.base, "basis": basis, "rdf": rdf})
+    info = {"base": uris.base, "basis": basis, "rdf": rdf, "byCrop": rdf + BY_CROP + "/"}
+    _write_json(out / "index" / "site.json", info)
     for name in WEB_FILES:
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         with resources.as_file(resources.files("noyaku").joinpath("web", *name.split("/"))) as path:
             shutil.copyfile(path, out / name)
     _write_json(out / "queries.json", example_queries(uris.base))
+
+
+def write_rows_by_crop(site: Site, folder: Path) -> int:
+    """適用表の行を、作物名ごとのファイル(JSON-LD)に分けて書き出す。書いたファイルの数を返す。
+
+    1つの作物に関係する行だけを読みたいプログラムが、全行のファイルを読まずに済むようにする。
+    ファイルには、その作物名の行と、行が属する農薬を入れる。
+    """
+    vocab = site.uris.vocab
+    by_subject: dict[str, list[Triple]] = defaultdict(list)
+    crop_of: dict[str, str] = {}
+    for document, triples in site.by_document.items():
+        if not document.startswith(site.uris.base + "product/"):
+            continue
+        for triple in triples:
+            by_subject[str(triple[0])].append(triple)
+            if triple[1] == vocab.crop:
+                crop_of[str(triple[0])] = str(triple[2])
+    grouped: dict[str, list[Triple]] = defaultdict(list)
+    products: dict[str, set[str]] = defaultdict(set)
+    for row, crop in crop_of.items():
+        grouped[crop].extend(by_subject[row])
+        products[crop].add(document_of(row))
+    folder.mkdir(parents=True, exist_ok=True)
+    context = json_ld_context(site.uris)
+    for crop, triples in grouped.items():
+        for product in products[crop]:
+            triples.extend(by_subject[product])
+        graph = _graph_of(site.uris, triples)
+        document = json.loads(graph.serialize(format="json-ld", context=context))
+        (folder / f"{crop.rsplit('/', 1)[1]}.jsonld").write_text(
+            json.dumps(document, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+        )
+    return len(grouped)
 
 
 def _verify(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
@@ -693,6 +729,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     )
     (out / USAGE_FILE).write_text(usage_page(uris, snapshot, site.labels), encoding="utf-8")
     (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
+    write_rows_by_crop(site, out / "data" / "rdf" / snapshot / BY_CROP)
     _write_lookup_screen(uris, master, rows, out, f"data/rdf/{snapshot}/")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     _verify(uris, master, rows, out)

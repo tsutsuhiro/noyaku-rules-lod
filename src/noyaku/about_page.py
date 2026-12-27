@@ -335,6 +335,9 @@ def about_page(
         f'<p>ファイルごとの場所、種類、大きさ、ハッシュ値(SHA-256)と、クラスごとの項目の数、データの出どころ、'
         f'ほかのデータへのリンクの数は、<a href="dataset/{snapshot}.html">データセットのページ</a>に、'
         "DCAT、VoID、PROV の語彙で書いています。</p>"
+        + "<p>適用表の行は、作物名ごとに分けたファイルでも取り出せます。"
+        f"場所は data/rdf/{snapshot}/by-crop/&lt;作物コード&gt;.jsonld で、その作物名の行と、行が属する農薬が入っています。"
+        "1つの作物に関係する行だけを読みたいプログラムは、判定で分かった作物名のファイルだけを読めば済みます。</p>"
         + _tables(snapshot, uris, tables or [])
         + heading["scope"]
         + "<ul>"

@@ -279,3 +279,20 @@ def test_front_page_describes_the_dataset_for_search_engines(site: Path) -> None
     urls = [item["contentUrl"] for item in described["distribution"]]
     assert BASE + "data/rdf/2026-12-26/reach.nt.gz" in urls
     assert BASE + "data/csv/2026-12-26/judgments.csv" in urls
+
+
+def test_rows_are_also_published_in_one_file_per_crop_name(site: Path) -> None:
+    import json
+
+    folder = site / "data/rdf/2026-12-26/by-crop"
+    document = json.loads((folder / f"{VEGETABLES}.jsonld").read_text(encoding="utf-8"))
+    nodes = document["@graph"]
+    rows = [node for node in nodes if node["@type"] == "nrl:Application"]
+    assert len(rows) == 1
+    assert rows[0]["nrl:crop"]["@id"] == BASE + "crop/" + VEGETABLES
+    products = [node for node in nodes if node["@type"] == "nrl:Product"]
+    assert [node["nrl:registrationNumber"] for node in products] == [{"@value": "100"}]
+    assert (folder / f"{EGGPLANT}.jsonld").exists()
+    info = json.loads((site / "index/site.json").read_text(encoding="utf-8"))
+    assert info["byCrop"] == "data/rdf/2026-12-26/by-crop/"
+    assert "by-crop" in (site / "about.html").read_text(encoding="utf-8")
