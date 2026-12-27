@@ -2,7 +2,7 @@
 
     uv run python -m noyaku.site data/source/2026-12-26 site
 
-文書になるのは、作物名・病害虫雑草・製品・語彙・データの説明。
+文書になるのは、作物名・病害虫雑草・農薬・語彙・データの説明。
 `<URI の先頭>crop/<作物コード>` を開くと `crop/<作物コード>.html` が返り、
 同じ場所の `.ttl` と `.jsonld` が、同じ内容の RDF になる。
 """
@@ -130,7 +130,7 @@ def file_stem(path: str) -> str:
     return path + "index" if path == "" or path.endswith("/") else path
 
 
-LISTINGS = {"crop": "作物名", "pest": "病害虫・雑草", "product": "製品"}
+LISTINGS = {"crop": "作物名", "pest": "病害虫・雑草", "product": "農薬"}
 
 
 class Site:
@@ -227,7 +227,7 @@ class Site:
                 if undecided
                 else '<span class="badge no">対象外</span>'
             )
-            review_badge = '<span class="badge check">要確認</span>' if review else ""
+            review_badge = '<span class="badge check">ラベルで確認</span>' if review else ""
             html = (
                 f'<tr id="{escape(uri.split("#", 1)[1])}" class="{row_class}">'
                 f"<td>{self._cells(cells[str(vocab.registeredAs)], depth)}</td>"
@@ -247,8 +247,8 @@ class Site:
                 "適用表の作物名",
                 f"{crop}は対象か",
                 "根拠",
-                "上位の段数",
-                "ラベルでの確認",
+                "作物名の広さ",
+                "ラベルで確認",
                 "根拠の Q&amp;A",
             )
         )
@@ -258,11 +258,12 @@ class Site:
             "<ul>"
             f"<li>対象: 適用表にこの作物名が書かれた農薬は、{crop}にも使えます。</li>"
             f"<li>対象外: {crop}は、この作物名から除かれています。</li>"
-            "<li>判断できない: 作物名の書き方からは決められません。</li>"
-            "<li>要確認: 除外や条件の付いた作物名です。製品のラベルで確かめてください。</li>"
+            "<li>判断できない: 作物名の書き方からは、対象かどうかを判断できません。</li>"
+            "<li>ラベルで確認: 条件の付いた作物名や、一部の作物を除いた作物名です。"
+            "農薬のラベルで確認してください。</li>"
             "</ul>"
-            f"<p>上位の段数は、作物名の広さです。0 は{crop}そのもの、数が大きいほど広い作物群です。"
-            "同じ農薬に複数の作物名で登録があるときは、数の小さいほうの内容に従います。</p>"
+            f"<p>作物名の広さは、0 が{crop}そのもの、数が大きいほど広い作物群です。"
+            "同じ農薬の適用表に複数の作物名の行があるときは、広さの小さい行に従います。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
@@ -299,7 +300,7 @@ class Site:
         body = "".join(html for _, html in sorted(rows))
         return (
             f'<p class="count">{len(rows):,} 行。希釈倍数と散布液量を数値と単位に分けた値は、'
-            "RDF(Turtle、JSON-LD)にだけ収めています。</p>"
+            "RDF(Turtle、JSON-LD)にだけ収録しています。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
@@ -358,7 +359,7 @@ class Site:
         kind = path.split("/", 1)[0]
         vocab = self.uris.vocab
         title = self.labels.get(subject, subject)
-        sections = [f"<h2>この URI が表すもの</h2>{self.property_table(subject, triples, depth)}"]
+        sections = [f"<h2>基本の情報</h2>{self.property_table(subject, triples, depth)}"]
         if kind == "crop":
             table = self.reach_table(subject, triples, depth)
             heading = f"{escape(title)}が対象になる作物名、ならない作物名"
@@ -371,9 +372,9 @@ class Site:
         if table:
             sections.append(f"<h2>{heading}</h2>{table}")
         for predicate, heading, by_document in (
-            (vocab.registeredAs, "この作物名の対象になるかを判定した作物", False),
-            (vocab.crop, "この作物名で登録している製品", True),
-            (vocab.pest, "この病害虫・雑草の登録がある製品", True),
+            (vocab.registeredAs, "この作物名について、対象かどうかを判定した作物", False),
+            (vocab.crop, "適用表にこの作物名がある農薬", True),
+            (vocab.pest, "適用表にこの病害虫・雑草がある農薬", True),
         ):
             listing = self.incoming_list(predicate, subject, depth, by_document)
             if listing:

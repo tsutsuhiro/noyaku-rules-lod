@@ -89,7 +89,7 @@ def example_judgments(
 
 
 def _example(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
-    """1つの作物について、登録を使える作物名を、実際の判定から抜き出して見せる。"""
+    """1つの作物について、その作物が対象になる作物名を、実際の判定から抜き出して見せる。"""
     crop, records = example_judgments(uris, facts, labels)
     covering = [r for r in records if r["covers"]]
     if not covering:
@@ -106,12 +106,11 @@ def _example(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
     return (
         f"<h2>例: {EXAMPLE_CROP}が対象になる作物名</h2>"
         f"<p>適用表に次のような作物名が書かれた農薬は、{EXAMPLE_CROP}も対象です。"
-        f"{EXAMPLE_CROP}が対象になる作物名は {len(covering):,} 件あり、表はその一部です。</p>"
+        f"こうした作物名は全部で {len(covering):,} 件あり、表はその一部です。</p>"
         + table(("適用表の作物名",), rows)
-        + f"<p>このほか、{EXAMPLE_CROP}を含む作物群の名前でも、{EXAMPLE_CROP}が除かれているなどの理由で"
-        f"対象外になる作物名や、読み方を決められない作物名が {others:,} 件あります。</p>"
-        f'<p><a href="{path}.html">{EXAMPLE_CROP}の判定をすべて見る</a>'
-        f'(同じ内容の RDF: <a href="{path}.ttl">Turtle</a>、<a href="{path}.jsonld">JSON-LD</a>)</p>'
+        + f"<p>このほか、{EXAMPLE_CROP}を含む作物群の名前でも、「{EXAMPLE_CROP}を除く」と書かれていて対象外になる作物名や、"
+        f"判断できない作物名が、合わせて {others:,} 件あります。</p>"
+        f'<p><a href="{path}.html">{EXAMPLE_CROP}の判定をすべて見る</a></p>'
     )
 
 
@@ -119,21 +118,22 @@ def _problem(n: dict[str, str]) -> str:
     """このデータがないと何に困るかと、このデータがそれをどう解決するか。"""
     return (
         "<h2>解決したい課題</h2>"
-        "<p>農薬を使う前には、その農薬がその作物に登録されているかを確かめます。"
-        "ところが、適用表に書かれているのは、作物の名前とは限りません。"
-        "「野菜類」のような作物群の名前で登録された農薬は、ブロッコリーにもなすにも使えます。"
-        "一方、「野菜類(なすを除く)」と書かれていれば、なすには使えません。</p>"
+        "<p>農薬は、国に登録された内容に従って使います。"
+        "どの作物に使えるかは、農薬ごとの「適用表」に書かれていて、農薬のラベルにも載っています。</p>"
+        "<p>適用表には、作物の名前がそのまま書かれているとは限りません。"
+        "「野菜類」のように、複数の作物をまとめた名前(作物群)で書かれていることがあります。"
+        "この場合は、ブロッコリーもなすも対象です。"
+        "一方、「野菜類(なすを除く)」と書かれていれば、なすは対象外です。</p>"
         "<p>このため、ある作物に使える農薬を漏れなく調べるには、その作物を含む作物群をすべて知り、"
         "「〜を除く」の中身を1つずつ読む必要があります。"
-        "作物の名前で探すだけでは、作物群の名前で登録された農薬が見つかりません。"
-        "プログラムで調べる場合も、適用表の作物名は文字で書かれているため、"
-        "どの作物名がどの作物を含むかの読み方を、利用者がそれぞれ実装することになります。</p>"
+        "作物の名前で調べるだけでは、作物群の名前で書かれた農薬が見つかりません。"
+        "プログラムで調べる場合も、作物名の読み方を、利用者がそれぞれ作り込むことになります。</p>"
         "<h2>このデータが解決すること</h2>"
-        f"<p>このデータでは、作物名 {n['crop_items']} 件のそれぞれについて、どの作物が対象になるかを、"
-        "農林水産省の通知と Q&amp;A の読み方に沿って、あらかじめ判定してあります。"
-        "作物を1つ指定すれば、その作物が対象になる作物名が、作物群の名前や除外付きの名前も含めて得られます。"
-        "判定ごとに、根拠の種類と根拠にした Q&amp;A の項目を付けているので、"
-        "対象になる理由と対象外になる理由を確かめられます。</p>"
+        f"<p>このデータでは、適用表の作物名 {n['crop_items']} 件のそれぞれについて、"
+        "どの作物が対象になるかを、あらかじめ判定してあります。"
+        "作物名の読み方は、農林水産省の通知と、その Q&amp;A に従っています。</p>"
+        "<p>作物を1つ選ぶと、その作物が対象になる作物名が、作物群の名前も含めてすべて分かります。"
+        "判定には根拠を付けているので、なぜ対象なのか、なぜ対象外なのかを確認できます。</p>"
     )
 
 
@@ -147,34 +147,31 @@ def front_page(
     labels: dict[str, str],
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
-    total = sum(c for name, c in dumps.items() if name not in ("dataset.ttl", "shapes.ttl"))
     tiles = "".join(
         f'<div class="tile"><b>{value}</b><span>{label}</span></div>'
         for value, label in (
-            (n["products"], "農薬の製品"),
+            (n["products"], "農薬"),
             (n["applications"], "適用表の行"),
-            (n["crop_items"], "作物名(作物群を含む)"),
+            (n["crop_items"], "適用表の作物名"),
             (n["reaches"], "作物名と作物の組の判定"),
-            (n["links"], "農作物語彙体系へのリンク"),
-            (f"{total:,}", "トリプル"),
         )
     )
     body = (
         f"<h1>{title}</h1>"
-        f'<p class="lead">農薬登録情報提供システム(農林水産省)に載っている農薬 {n["products"]} 製品の適用表を、'
-        "Linked Open Data にしました。適用表の作物名ごとに、どの作物が対象になるかを、"
-        "農林水産省の通知と Q&amp;A に沿って判定し、根拠とともに収めています。</p>"
+        f'<p class="lead">日本で登録されている農薬 {n["products"]} 件について、どの作物が対象かを調べやすくしたデータです。'
+        "農林水産省の農薬登録情報提供システムの情報をもとに、"
+        "Linked Open Data(プログラムからも使える公開データ)として公開しています。</p>"
         f'<p class="count">{snapshot} 時点のデータ</p>'
         f'<p class="notice">{notice}</p>'
         '<form class="lookup" action="crop/index.html" method="get">'
-        '<label>作物名から探す<input name="q" type="search" placeholder="例: ブロッコリー" '
-        'autocomplete="off"></label><button>探す</button></form>'
+        '<label>作物名で調べる<input name="q" type="search" placeholder="例: ブロッコリー" '
+        'autocomplete="off"></label><button>調べる</button></form>'
         + _problem(n)
         + _example(uris, facts, labels)
         + "<h2>収録しているデータ</h2>"
         f'<div class="tiles">{tiles}</div>'
         '<p>調べ方とデータの取り出し方は「<a href="usage.html">使い方</a>」に、'
-        f'データの構成、URI の形、判定の根拠、扱いの範囲は「<a href="{ABOUT_FILE}">データの説明</a>」にまとめています。</p>'
+        f'データの構成と形式、判定の根拠は「<a href="{ABOUT_FILE}">データの説明</a>」にまとめています。</p>'
         "<h2>出典と利用条件</h2>"
         f'<p>出典:「農薬登録情報提供システム」(農林水産省)(<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)'
         f'({snapshot} に利用)、<a href="{TERMS_URL}">公共データ利用規約(第1.0版)</a>。'

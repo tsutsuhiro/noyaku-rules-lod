@@ -1,15 +1,15 @@
-// 公開している JSON-LD(製品の文書と、作物の文書)だけを使って、
-// ある製品の適用表の行の登録内容を、ある作物に使えるかを判定する。
+// 公開している JSON-LD(農薬の文書と、作物の文書)だけを使って、
+// ある農薬の適用表の行ごとに、ある作物が対象かを判定する。
 //
-// 使える行が複数の段数にあるとき、段数のいちばん小さい登録の内容に従う(通知 Q&A の Q3、Q7)。
-// 段数を製品の全行で比べた結果と、同じ病害虫・雑草の行どうしで比べた結果の両方を返す。
+// 対象の行が複数の広さにあるとき、広さのいちばん小さい行に従う(通知 Q&A の Q3、Q7)。
+// 広さを適用表全体で比べた結果と、同じ病害虫・雑草の行どうしで比べた結果の両方を返す。
 // 2つの結果が違う行は、どちらとも決めない。
 
-export const STATUS_APPLIES = "この登録内容に従う";
-export const STATUS_OVERRIDDEN = "より狭い作物名の登録に従う";
-export const STATUS_EXCLUDED = "除外されている";
-export const STATUS_NOT_EXTENDED = "この作物には使えない";
-export const STATUS_UNINTERPRETED = "読み方を決められない";
+export const STATUS_APPLIES = "この行に従う";
+export const STATUS_OVERRIDDEN = "より狭い作物名の行に従う";
+export const STATUS_EXCLUDED = "対象外(除かれている)";
+export const STATUS_NOT_EXTENDED = "対象外";
+export const STATUS_UNINTERPRETED = "判断できない";
 
 const NOT_COVERING = {
   "basis-excluded": STATUS_EXCLUDED,
@@ -37,7 +37,7 @@ function statuses(rows, keyOf) {
   });
 }
 
-// 製品の文書と作物の文書から、その作物に関係する適用表の行を返す。関係しない行は返さない。
+// 農薬の文書と作物の文書から、その作物に関係する適用表の行を返す。関係しない行は返さない。
 export function judge(productDocument, cropDocument, cropUri) {
   const reaches = new Map();
   for (const reach of nodes(cropDocument, "nrl:Reach")) {
@@ -85,7 +85,7 @@ export function compareDays(application, daysBeforeHarvest) {
   return daysBeforeHarvest >= limit ? DAYS_WITHIN : DAYS_OUTSIDE;
 }
 
-// 作物名の一覧にない作物名の行。どの作物に使えるかを判定できない。
+// 作物名の一覧にない作物名の行。どの作物が対象かを判定できない。
 export function unreadableRows(productDocument) {
   return nodes(productDocument, "nrl:Application")
     .filter((application) => !application["nrl:crop"])
@@ -96,17 +96,17 @@ export function unreadableRows(productDocument) {
     }));
 }
 
-const REVIEW = "ラベルでの確認が必要です。";
+const REVIEW = "農薬のラベルで確認してください。";
 
-// 画面に出す1行ぶんの結論。確信が持てないときは、ラベルでの確認を求める。
-// unreadable は、その製品の、作物名を判定できない行。あれば「見つかりません」とは言わない。
+// 画面に出す1行ぶんの結論。確信が持てないときは、ラベルで確認するよう求める。
+// unreadable は、その農薬の、作物名を判定できない行。あれば「見つかりません」とは言わない。
 export function conclusion(rows, unreadable = []) {
-  const nothing = unreadable.length > 0 ? REVIEW : "この作物に使える登録は見つかりませんでした。";
+  const nothing = unreadable.length > 0 ? REVIEW : "この作物を対象にした行は見つかりませんでした。";
   if (rows.length === 0) return nothing;
   const applying = rows.filter((row) => row.strict === STATUS_APPLIES || row.perPest === STATUS_APPLIES);
   const undecided = rows.some((row) => row.strict === STATUS_UNINTERPRETED);
   if (applying.length === 0) return undecided ? REVIEW : nothing;
   const unsure = undecided || rows.some((row) => row.strict !== row.perPest);
   const reviewed = applying.some((row) => row.needsReview);
-  return unsure || reviewed ? REVIEW : "この作物に使える登録があります。";
+  return unsure || reviewed ? REVIEW : "この作物は、この農薬の対象です。";
 }

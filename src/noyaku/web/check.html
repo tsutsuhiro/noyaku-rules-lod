@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>使えるか調べる - 農薬登録の内容と読み方の規則</title>
+<title>農薬と作物から調べる - 農薬登録の内容と読み方の規則</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,19 +12,19 @@
 <nav class="site-nav" aria-label="このサイトの中">
 <a href="index.html">トップ</a>
 <a href="usage.html">使い方</a>
-<a href="check.html" aria-current="page">使えるか調べる</a>
-<a href="crop/index.html">作物名</a>
-<a href="product/index.html">製品</a>
-<a href="pest/index.html">病害虫・雑草</a>
+<a href="crop/index.html">作物名の一覧</a>
+<a href="check.html" aria-current="page">農薬と作物から調べる</a>
+<a href="product/index.html">農薬の一覧</a>
+<a href="pest/index.html">病害虫・雑草の一覧</a>
 <a href="about.html">データの説明</a>
 <a href="en.html">English</a>
 </nav></div></header>
 <main>
-<h1>使えるか調べる</h1>
-<p class="lead">製品と作物を選ぶと、その製品の適用表のうち作物に関係する行を取り出し、行ごとに、その作物に使えるかを根拠とともに示します。</p>
-<p>読み方を決められない行がある場合、比べ方によって従う登録が変わる場合、除外や条件の付いた作物名や廃止された作物群を通した行に従う場合は、「ラベルでの確認が必要です」と表示します。</p>
+<h1>農薬と作物から調べる</h1>
+<p class="lead">農薬と作物を選ぶと、その農薬の適用表から、その作物に関係する行を取り出します。行ごとに、その作物が対象かどうかと、その根拠を表示します。</p>
+<p>次の場合は「農薬のラベルで確認してください。」と表示します。判断できない行がある場合、比べ方によって従う行が変わる場合、条件の付いた作物名や一部の作物を除いた作物名の行に従う場合です。</p>
 <form id="form" class="lookup">
-<label>製品(登録番号または名称)<input id="product" list="products" required autocomplete="off"></label>
+<label>農薬(登録番号または名称)<input id="product" list="products" required autocomplete="off"></label>
 <label>作物<input id="crop" list="crops" required autocomplete="off"></label>
 <label>使用日(任意)<input id="useDate" type="date"></label>
 <label>収穫日(任意)<input id="harvestDate" type="date"></label>
@@ -40,7 +40,7 @@
 <p id="unreadable"></p>
 <p id="days"></p>
 <div class="scroll"><table id="rows"></table></div>
-<p>上位の段数は、0 が作物そのものへの登録で、数が大きいほど広い作物群への登録です。作物そのものへの登録と作物群への登録が重なるときは、段数の小さい登録の内容に従います。重なりを適用表全体で比べるか、同じ病害虫・雑草の行どうしで比べるかは Q&amp;A から決まらないため、両方の結果を示します。</p>
+<p>作物名の広さは、0 がその作物そのもの、数が大きいほど広い作物群です。同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるときは、広さの小さい行に従います。適用表全体で比べるか、同じ病害虫・雑草の行どうしで比べるかは Q&amp;A から決まらないため、両方の結果を表示します。</p>
 </div>
 </main>
 <footer class="site-footer">出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。農林水産省が作成・保証したものではありません。</footer>

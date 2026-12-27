@@ -49,11 +49,11 @@ COVERING_BASES = frozenset(
 )
 
 # 行ごとの結果
-STATUS_APPLIES = "この登録内容に従う"
-STATUS_OVERRIDDEN = "より狭い作物名の登録に従う"
-STATUS_EXCLUDED = "除外されている"
-STATUS_NOT_EXTENDED = "この作物には使えない"
-STATUS_UNINTERPRETED = "読み方を決められない"
+STATUS_APPLIES = "この行に従う"
+STATUS_OVERRIDDEN = "より狭い作物名の行に従う"
+STATUS_EXCLUDED = "対象外(除かれている)"
+STATUS_NOT_EXTENDED = "対象外"
+STATUS_UNINTERPRETED = "判断できない"
 
 # 優先の単位(通知の文面からは決まらないので、2つの読みを持つ)
 MODE_STRICT = "製品単位"

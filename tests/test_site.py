@@ -52,7 +52,7 @@ def test_crop_document_holds_the_names_that_reach_it(site: Path) -> None:
     assert (U.reach(VEGETABLES, EGGPLANT), V.registeredAs, U.crop(VEGETABLES)) in graph
     html = (site / f"crop/{EGGPLANT}.html").read_text(encoding="utf-8")
     assert f'id="reach-{VEGETABLES}"' in html
-    assert "作物群への登録" in html
+    assert "この作物を含む作物群" in html
 
 
 def test_registered_name_page_lists_the_crops_and_products_it_concerns(site: Path) -> None:
@@ -103,7 +103,7 @@ def test_ways_to_use_are_on_their_own_page(site: Path) -> None:
 def test_listing_has_a_filter_and_marks_where_you_are(site: Path) -> None:
     html = (site / "product/index.html").read_text(encoding="utf-8")
     assert 'id="filter"' in html
-    assert '<a href="../product/index.html" aria-current="page">製品</a>' in html
+    assert '<a href="../product/index.html" aria-current="page">農薬の一覧</a>' in html
     assert 'href="../product/100.html"' in html
 
 
@@ -162,14 +162,13 @@ def test_front_page_shows_the_judgments_of_one_crop(
         < html.index("例: なす")
     )
     assert f'href="crop/{EGGPLANT}.html"' in html
-    assert f'href="crop/{EGGPLANT}.ttl"' in html
 
 
 def test_about_page_explains_the_data_with_counts_a_figure_and_a_query(site: Path) -> None:
     html = (site / "about.html").read_text(encoding="utf-8")
-    assert "<td>作物名(作物群を含む)</td><td>2</td>" in html
+    assert "<td>適用表の作物名</td><td>2</td>" in html
     assert "<td>適用表の行</td><td>2</td>" in html
-    assert "<td>作物群への登録</td><td>1</td><td>対象</td>" in html
+    assert "<td>この作物を含む作物群</td><td>1</td><td>対象</td>" in html
     assert "<svg" in html
     assert "SELECT ?registeredName" in html
     assert '<a href="about.html" aria-current="page">データの説明</a>' in html

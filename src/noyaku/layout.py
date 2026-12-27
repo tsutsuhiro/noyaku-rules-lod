@@ -6,16 +6,16 @@ from noyaku.rdf import SOURCE_SYSTEM
 
 SITE_TITLE = "農薬登録の内容と読み方の規則"
 NOTICE = (
-    "このサイトが示すのは、登録の内容から読み取れることです。"
-    "農薬を使う前に、必ず製品のラベルで使用方法を確かめてください。"
+    "このサイトは、農薬の登録の内容を調べやすくしたものです。"
+    "農薬を使う前には、必ずその農薬のラベルで使い方を確認してください。"
 )
 NAVIGATION = (
     ("index.html", "トップ"),
     ("usage.html", "使い方"),
-    ("check.html", "使えるか調べる"),
-    ("crop/index.html", "作物名"),
-    ("product/index.html", "製品"),
-    ("pest/index.html", "病害虫・雑草"),
+    ("crop/index.html", "作物名の一覧"),
+    ("check.html", "農薬と作物から調べる"),
+    ("product/index.html", "農薬の一覧"),
+    ("pest/index.html", "病害虫・雑草の一覧"),
     ("about.html", "データの説明"),
     ("en.html", "English"),
 )

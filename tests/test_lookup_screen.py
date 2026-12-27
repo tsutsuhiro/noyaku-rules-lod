@@ -116,20 +116,26 @@ def test_screen_never_says_there_is_a_basis_when_it_is_unsure(
     conclusions = dict(
         zip(CASES, [r["conclusion"] for r in from_screen(site, tmp_path)], strict=True)
     )
-    assert conclusions[("100", EGGPLANT)] == "ラベルでの確認が必要です。"  # 2つの読みで結果が違う
-    assert conclusions[("200", EGGPLANT)] == "この作物に使える登録があります。"
     assert (
-        conclusions[("300", EGGPLANT)] == "この作物に使える登録は見つかりませんでした。"
+        conclusions[("100", EGGPLANT)] == "農薬のラベルで確認してください。"
+    )  # 2つの読みで結果が違う
+    assert conclusions[("200", EGGPLANT)] == "この作物は、この農薬の対象です。"
+    assert (
+        conclusions[("300", EGGPLANT)] == "この作物を対象にした行は見つかりませんでした。"
     )  # 除外に該当
-    assert conclusions[("300", TOMATO)] == "ラベルでの確認が必要です。"  # 除外付きの作物群を通す
-    assert conclusions[("400", EGGPLANT)] == "ラベルでの確認が必要です。"  # 読み方を決められない
     assert (
-        conclusions[("500", EGGPLANT)] == "この作物に使える登録は見つかりませんでした。"
+        conclusions[("300", TOMATO)] == "農薬のラベルで確認してください。"
+    )  # 除外付きの作物群を通す
+    assert (
+        conclusions[("400", EGGPLANT)] == "農薬のラベルで確認してください。"
+    )  # 読み方を決められない
+    assert (
+        conclusions[("500", EGGPLANT)] == "この作物を対象にした行は見つかりませんでした。"
     )  # 関係する行がない
-    assert conclusions[("500", TOMATO)] == "この作物に使える登録があります。"
+    assert conclusions[("500", TOMATO)] == "この作物は、この農薬の対象です。"
     # 作物名を読めない行がある製品では、「見つかりません」とは言わない
-    assert conclusions[("600", EGGPLANT)] == "ラベルでの確認が必要です。"
-    assert conclusions[("600", TOMATO)] == "この作物に使える登録があります。"
+    assert conclusions[("600", EGGPLANT)] == "農薬のラベルで確認してください。"
+    assert conclusions[("600", TOMATO)] == "この作物は、この農薬の対象です。"
 
 
 def test_screen_lists_rows_whose_crop_name_it_cannot_read(
