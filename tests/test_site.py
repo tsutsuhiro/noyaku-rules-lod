@@ -5,7 +5,7 @@ from rdflib import RDF, Graph
 from rdflib.namespace import VOID
 
 from noyaku.rdf import Uris, application_id
-from noyaku.site import build_site
+from noyaku.site import JUDGMENT_COLUMNS, build_site
 from noyaku.site_checks import check_links
 from tests.test_build_rdf import BASE, COLUMNS, ROWS, source_dir
 
@@ -216,3 +216,35 @@ def test_front_page_plays_the_introduction_video(site: Path) -> None:
     assert (site / "intro.mp4").stat().st_size > 100_000
     assert (site / "intro.jpg").exists()
     assert html.index("<video") < html.index("解決したい課題")
+
+
+def test_about_page_tells_findings_update_policy_and_outside_links(site: Path) -> None:
+    html = (site / "about.html").read_text(encoding="utf-8")
+    for anchor in ("findings", "updates", "links"):
+        assert f'<h2 id="{anchor}">' in html, anchor
+    assert "この時点の元データでは、該当するものはありませんでした" in html
+    assert 'href="data/csv/2026-12-26/judgments.csv"' in html
+    assert 'href="query.html?example=0&amp;run=1"' in html
+
+
+def test_judgments_are_also_offered_as_a_plain_table(site: Path) -> None:
+    lines = (site / "data/csv/2026-12-26/judgments.csv").read_text(encoding="utf-8").splitlines()
+    assert lines[0].split(",") == list(JUDGMENT_COLUMNS)
+    assert f"{EGGPLANT},なす,{VEGETABLES},野菜類,対象,この作物を含む作物群,1,いいえ" in lines
+
+
+def test_front_page_states_the_problem_in_numbers_when_they_are_given() -> None:
+    from noyaku.front_page import problem_in_numbers
+
+    text = problem_in_numbers(
+        {
+            "crop": "ブロッコリー",
+            "crop_pesticides": 567,
+            "crop_pesticides_by_own_name": 313,
+            "pairs": 180690,
+            "pairs_by_own_name": 25967,
+        }
+    )
+    assert "567 件のうち 254 件(45%)" in text
+    assert "180,690 のうち、作物の名前の行があるのは 14%" in text
+    assert problem_in_numbers(None) == ""

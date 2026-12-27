@@ -1,0 +1,4 @@
+Oxigraph 0.5.14 (JavaScript/WebAssembly build, npm package "oxigraph")
+https://github.com/oxigraph/oxigraph
+License: MIT OR Apache-2.0
+Files: web.js, web_bg.wasm (unmodified)

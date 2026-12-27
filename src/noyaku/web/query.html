@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPARQL で調べる - 農薬登録の内容と読み方の規則</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+<a class="site-name" href="index.html">農薬登録の内容と読み方の規則</a>
+<nav class="site-nav" aria-label="このサイトの中">
+<a href="index.html">トップ</a>
+<a href="usage.html">使い方</a>
+<a href="crop/index.html">作物名の一覧</a>
+<a href="check.html">農薬と作物から調べる</a>
+<a href="query.html" aria-current="page">SPARQL で調べる</a>
+<a href="product/index.html">農薬の一覧</a>
+<a href="pest/index.html">病害虫・雑草の一覧</a>
+<a href="about.html">データの説明</a>
+<a href="en.html">English</a>
+</nav></div></header>
+<main>
+<h1>SPARQL で調べる</h1>
+<p class="lead">公開している RDF のファイルを、このページの中の RDF ストアに読み込み、SPARQL(RDF 用の問い合わせ言語)で調べます。</p>
+<p>例を選んで「実行する」を押すと、クエリの「読むファイル」の行に書かれたファイルを読み込んで実行します。クエリは書き換えられます。データはブラウザの中だけで扱い、外へは送りません。</p>
+<form id="form">
+<p><label>例<br><select id="examples" class="filter"></select></label></p>
+<p><label>クエリ<br><textarea id="query" rows="18" spellcheck="false"></textarea></label></p>
+<p id="files" class="count"></p>
+<p><button id="run">実行する</button></p>
+</form>
+<p id="status" role="status"></p>
+<div id="result" hidden>
+<div class="scroll"><table id="rows"></table></div>
+</div>
+<p class="count">適用表の全行(applications.nt.gz、約 200 万トリプル)を読むクエリは、この画面では実行しません。RDF ストアには <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a>(MIT または Apache-2.0)を使っています。</p>
+</main>
+<footer class="site-footer">出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。農林水産省が作成・保証したものではありません。</footer>
+<script type="module" src="query.js"></script>
+</body>
+</html>

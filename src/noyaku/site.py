@@ -7,6 +7,7 @@
 同じ場所の `.ttl` と `.jsonld` が、同じ内容の RDF になる。
 """
 
+import csv
 import json
 import shutil
 import sys
@@ -26,9 +27,10 @@ from noyaku.about_page import about_page
 from noyaku.build_rdf import describe, write_dataset
 from noyaku.english_page import FILE_NAME as ENGLISH_FILE
 from noyaku.english_page import english_page
+from noyaku.findings import source_findings
 from noyaku.front_page import ABOUT_FILE, count_facts, front_page
 from noyaku.layout import NOTICE, SITE_TITLE, shell
-from noyaku.links import build_links, links_beside
+from noyaku.links import build_links, links_beside, onward_beside
 from noyaku.rdf import (
     BASIS_LABELS,
     BASIS_SLUGS,
@@ -47,7 +49,32 @@ from noyaku.source_files import load_crop_master, read_applications
 from noyaku.usage_page import FILE_NAME as USAGE_FILE
 from noyaku.usage_page import usage_page
 
-WEB_FILES = ("check.html", "check.js", "judge.js", "style.css", "intro.mp4", "intro.jpg")
+WEB_FILES = (
+    "check.html",
+    "check.js",
+    "judge.js",
+    "style.css",
+    "intro.mp4",
+    "intro.jpg",
+    "query.html",
+    "query.js",
+    "sparql.js",
+    "vendor/oxigraph/web.js",
+    "vendor/oxigraph/web_bg.wasm",
+    "vendor/oxigraph/NOTICE.txt",
+)
+QUERIES = Path(__file__).resolve().parents[2] / "queries"
+PAIR_NUMBERS = Path(__file__).resolve().parents[2] / "video" / "facts.json"
+JUDGMENT_COLUMNS = (
+    "判定する作物の作物コード",
+    "判定する作物",
+    "適用表の作物名の作物コード",
+    "適用表の作物名",
+    "対象か",
+    "根拠",
+    "作物名の広さ",
+    "ラベルで確認",
+)
 _BUILT_IN_LABELS = {
     str(RDF.type): "種類",
     str(SKOS.prefLabel): "名前",
@@ -55,6 +82,7 @@ _BUILT_IN_LABELS = {
     str(SKOS.notation): "番号",
     str(SKOS.broader): "上位の作物群",
     str(SKOS.closeMatch): "近い意味の概念(他の語彙)",
+    str(RDFS.seeAlso): "関連するデータ(CVO の対応による)",
     str(SKOS.Concept): "SKOS の概念",
     str(SKOS.inScheme): "属する体系",
     str(SKOS.topConceptOf): "最上位として属する体系",
@@ -454,7 +482,71 @@ def _write_json(path: Path, value: Any) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-def _write_lookup_screen(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
+def pair_numbers(snapshot: str) -> dict[str, Any] | None:
+    """作物と農薬の組を数えた結果(video/facts.json)。時点が同じものがあれば使う。"""
+    if not PAIR_NUMBERS.exists():
+        return None
+    numbers = json.loads(PAIR_NUMBERS.read_text(encoding="utf-8"))
+    return numbers if numbers.get("snapshot") == snapshot else None
+
+
+def write_judgments_table(site: Site, facts: dict[str, Any], path: Path) -> None:
+    """判定を、RDF を使わない人のために1行ずつの表(CSV)にする。"""
+    label_of = {str(site.uris.basis(label)): label for label in BASIS_SLUGS}
+    undecided = str(site.uris.basis(rules.BASIS_UNINTERPRETED))
+    crop = len(site.uris.base + "crop/")
+    lines = []
+    for target, records in facts["judgments"].items():
+        for record in records:
+            result = "対象" if record["covers"] else "対象外"
+            if record["basis"] == undecided:
+                result = "判断できない"
+            lines.append(
+                [
+                    target[crop:],
+                    site.labels.get(target, ""),
+                    record["registered"][crop:],
+                    site.labels.get(record["registered"], ""),
+                    result,
+                    BASIS_LABELS[label_of[record["basis"]]],
+                    record["level"],
+                    "はい" if record["review"] else "いいえ",
+                ]
+            )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(JUDGMENT_COLUMNS)
+        writer.writerows(sorted(lines, key=lambda line: (line[0], line[6], line[2])))
+
+
+def example_queries(base: str) -> list[dict[str, Any]]:
+    """リポジトリの queries/ にある例を、画面が読む形にする。
+
+    1行目が問い、「読むファイル」の行が読むファイル。URI の先頭は、このサイトのものに合わせる。
+    """
+    examples = []
+    for path in sorted(QUERIES.glob("*.rq")):
+        text = path.read_text(encoding="utf-8").replace(DEFAULT_BASE, base)
+        lines = text.splitlines()
+        files_line = next((line for line in lines if line.startswith("# 読むファイル:")), "")
+        files = [
+            name.strip() for name in files_line.partition(":")[2].replace(",", "、").split("、")
+        ]
+        examples.append(
+            {
+                "file": path.name,
+                "question": lines[0].lstrip("# ").strip(),
+                "files": [name for name in files if name],
+                "text": text,
+            }
+        )
+    return examples
+
+
+def _write_lookup_screen(
+    uris: Uris, master: Any, rows: list[dict[str, str]], out: Path, rdf: str
+) -> None:
     """製品と作物を1組入れて使えるか調べる画面と、その入力の候補。"""
     products = sorted(
         {(row["登録番号"], row["農薬の名称"]) for row in rows}, key=lambda p: int(p[0])
@@ -467,10 +559,12 @@ def _write_lookup_screen(uris: Uris, master: Any, rows: list[dict[str, str]], ou
     _write_json(out / "index" / "products.json", products)
     _write_json(out / "index" / "crops.json", targets)
     basis = {f"basis-{slug}": BASIS_LABELS[label] for label, slug in BASIS_SLUGS.items()}
-    _write_json(out / "index" / "site.json", {"base": uris.base, "basis": basis})
+    _write_json(out / "index" / "site.json", {"base": uris.base, "basis": basis, "rdf": rdf})
     for name in WEB_FILES:
-        with resources.as_file(resources.files("noyaku").joinpath("web", name)) as path:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        with resources.as_file(resources.files("noyaku").joinpath("web", *name.split("/"))) as path:
             shutil.copyfile(path, out / name)
+    _write_json(out / "queries.json", example_queries(uris.base))
 
 
 def _verify(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
@@ -492,6 +586,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     rows = read_applications(source / "applications.csv")
     counts = write_dataset(source, out / "data" / "rdf" / snapshot, base)
     links = links_beside(source)
+    onward = onward_beside(source)
 
     def all_triples() -> Iterable[Triple]:
         for graph in (
@@ -500,7 +595,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
             build_pests(uris, pests),
             build_products(uris, rows),
             build_reach(uris, master),
-            build_links(uris, links),
+            build_links(uris, links, onward),
             describe(uris, snapshot, counts),
         ):
             yield from graph
@@ -509,6 +604,10 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     site = Site(uris, snapshot, set(all_triples()))
     for link in links:
         site.labels[link.target] = f"農作物語彙体系(CVO)の「{link.target_name}」"
+    for step in onward:
+        site.labels[step.target] = (
+            f"{step.resource}({step.target.rsplit('/', 1)[-1].rsplit('=', 1)[-1]})"
+        )
     written: dict[str, int] = defaultdict(int)
     for subject, triples in site.by_document.items():
         path = site.path_of(subject)
@@ -532,15 +631,21 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         (out / kind / "index.html").write_text(_listing_page(site, kind, label), encoding="utf-8")
     facts = count_facts(uris, (t for triples in site.by_document.values() for t in triples))
     (out / "index.html").write_text(
-        front_page(uris, SITE_TITLE, NOTICE, snapshot, facts, counts, site.labels),
+        front_page(
+            uris, SITE_TITLE, NOTICE, snapshot, facts, counts, site.labels, pair_numbers(snapshot)
+        ),
         encoding="utf-8",
     )
+    write_judgments_table(site, facts, out / "data" / "csv" / snapshot / "judgments.csv")
     (out / ABOUT_FILE).write_text(
-        about_page(uris, snapshot, facts, counts, site.labels), encoding="utf-8"
+        about_page(
+            uris, snapshot, facts, counts, site.labels, source_findings(master, pests, rows)
+        ),
+        encoding="utf-8",
     )
     (out / USAGE_FILE).write_text(usage_page(uris, snapshot, site.labels), encoding="utf-8")
     (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
-    _write_lookup_screen(uris, master, rows, out)
+    _write_lookup_screen(uris, master, rows, out, f"data/rdf/{snapshot}/")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     _verify(uris, master, rows, out)
     return dict(written)

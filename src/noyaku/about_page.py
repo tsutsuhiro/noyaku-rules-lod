@@ -4,6 +4,7 @@ from html import escape
 from typing import Any
 
 from noyaku import rules
+from noyaku.findings import Findings
 from noyaku.front_page import (
     ABOUT_FILE,
     CVO_PAGE,
@@ -24,11 +25,13 @@ SECTIONS = (
     ("model", "2. データの構成"),
     ("uri", "3. URI と形式"),
     ("basis", "4. 判定の根拠"),
-    ("links", "5. 農作物語彙体系へのリンク"),
+    ("links", "5. ほかのデータへのリンク"),
     ("query", "6. 問い合わせの例"),
     ("files", "7. ダウンロード"),
     ("scope", "8. 扱いの範囲"),
-    ("source", "9. 出典と利用条件"),
+    ("findings", "9. 元データを読んで分かったこと"),
+    ("updates", "10. 更新の方針"),
+    ("source", "11. 出典と利用条件"),
 )
 
 _BOXES = (
@@ -94,6 +97,55 @@ def _query(crop: str) -> str:
     )
 
 
+def _findings(found: Findings | None) -> str:
+    """元データを読む人が知っておくとよいこと。数は元データから数える。"""
+    if found is None:
+        return "<p>このサイトを書き出した環境では、数えていません。</p>"
+    items = []
+    if found.duplicate_rows:
+        items.append(
+            f"<li>適用表 {found.rows:,} 行のうち、全部の列が同じ行が {found.duplicate_rows:,} 行あります。"
+            "このデータでは1行にまとめています。</li>"
+        )
+    if found.unlisted_crop_names:
+        names = "、".join(f"「{escape(name)}」" for name in found.unlisted_crop_names)
+        items.append(
+            f"<li>適用表にあって、作物名の一覧にない作物名が {len(found.unlisted_crop_names):,} 件あります"
+            f"({names})。この作物名の行は {found.rows_with_unlisted_crop_name:,} 行で、"
+            "作物コードがないため判定していません。</li>"
+        )
+    if found.pest_names_with_two_numbers:
+        names = "、".join(f"「{escape(name)}」" for name in found.pest_names_with_two_numbers)
+        items.append(
+            f"<li>病害虫・雑草の一覧で、同じ名前に番号が2つあるものが "
+            f"{len(found.pest_names_with_two_numbers):,} 件あります({names})。"
+            "名前からは番号を1つに決められないため、この名前の行は病害虫・雑草の URI につないでいません。</li>"
+        )
+    if not items:
+        return "<p>この時点の元データでは、該当するものはありませんでした。</p>"
+    return (
+        "<p>元データを RDF にする過程で分かったことです。元データをそのまま使う人にも関係します。</p>"
+        f"<ul>{''.join(items)}</ul>"
+    )
+
+
+def _updates(snapshot: str) -> str:
+    return (
+        "<ul>"
+        "<li>作物名、農薬、病害虫・雑草の URI は、作物コード、登録番号、番号から作っています。"
+        "元データの時点が変わっても、同じものは同じ URI で指せます。</li>"
+        f"<li>データセットの URI とファイルの置き場所は、時点ごとに分けています(いまは {snapshot})。"
+        "新しい時点を足しても、前の時点のファイルは残ります。</li>"
+        "<li>新しい時点の元データを置くと、同じ処理で RDF とサイトを書き出せます。"
+        "前の時点との違い(加わった農薬、なくなった農薬、行の出入り)を出す処理もあります。</li>"
+        "<li>公開の前に、毎回、読み方のテスト、RDF の形の検査、サイト内のリンクの検査、"
+        "画面と読み方の実装の結果の比較を行います。1つでも通らなければ、公開されません。</li>"
+        "<li>通知や Q&amp;A が改められたときは、読み方の実装と、Q&amp;A の事例から作ったテストを直します。</li>"
+        f'<li>誤りの報告や要望は、<a href="{REPOSITORY}/issues">GitHub の Issues</a> で受け付けます。</li>'
+        "</ul>"
+    )
+
+
 def _reading(label: str) -> str:
     if label == rules.BASIS_UNINTERPRETED:
         return "対象とは扱わない"
@@ -106,6 +158,7 @@ def about_page(
     facts: dict[str, Any],
     dumps: dict[str, int],
     labels: dict[str, str],
+    findings: Findings | None = None,
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
     crop, judgments = example_judgments(uris, facts, labels)
@@ -225,18 +278,26 @@ def about_page(
         f'<a href="{CVO_PAGE}">農作物語彙体系(CVO)</a>の概念に skos:closeMatch でつないでいます。'
         "つなぐのは、作物名が CVO の概念1つの日本語の優先ラベルと一致し、"
         "ほかの概念のラベルとは一致しない場合だけです。"
-        "CVO の概念からは、AGROVOC などの語彙へのリンクをたどれます。"
         f'対応表は <a href="{REPOSITORY}/blob/main/data/links/cvo.csv">cvo.csv</a> です。</p>'
+        "<p>つないだ CVO の概念が示す、CVO の外のデータへも、作物名から rdfs:seeAlso でたどれます。"
+        + "、".join(f"{name} へ {count:,} 件" for name, count in facts["outside"].items())
+        + "です。こちらは CVO の対応をそのまま引いたもので、対応表は "
+        f'<a href="{REPOSITORY}/blob/main/data/links/via_cvo.csv">via_cvo.csv</a> です。</p>'
+        "<p>判定の根拠は、農林水産省の通知の Q&amp;A の項目を指します。"
+        "作物名の分類(上位の作物群)は SKOS の skos:broader で表しています。</p>"
         + heading["query"]
         + f"<p>問い: 適用表にどの作物名が書かれていれば、{EXAMPLE_CROP}は対象になるか。</p>"
         + f"<pre><code>{escape(_query(EXAMPLE_CROP))}</code></pre>"
         + result
-        + "<p>crops.ttl、vocab.ttl、reach.nt.gz を RDF ストアに読み込むと実行できます。"
-        f'ほかの例は <a href="{REPOSITORY}/tree/main/queries">queries</a> にあります。</p>'
+        + '<p><a href="query.html?example=0&amp;run=1">この問いを、ページの上で実行する</a>。'
+        "「SPARQL で調べる」の画面が、crops.ttl、vocab.ttl、reach.nt.gz をブラウザの中の RDF ストアに読み込んで実行します。"
+        f'ほかの例もこの画面で選べます(元のファイルは <a href="{REPOSITORY}/tree/main/queries">queries</a>)。</p>'
         + heading["files"]
         + table(("ファイル", "トリプル数"), dump_rows)
         + f'<p>形の定義は <a href="data/rdf/{snapshot}/shapes.ttl">shapes.ttl</a>(SHACL)です。'
-        "データの全件が、この形に合っています。</p>" + heading["scope"] + "<ul>"
+        "データの全件が、この形に合っています。</p>"
+        f'<p>RDF を使わない場合は、判定を1行ずつの表にした <a href="data/csv/{snapshot}/judgments.csv">judgments.csv</a>'
+        "(UTF-8)を使えます。</p>" + heading["scope"] + "<ul>"
         f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
         f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
         "<li>判断できない作物名は、どの作物も対象とは扱いません"
@@ -247,6 +308,10 @@ def about_page(
         "適用表全体で比べるか、同じ病害虫・雑草の行どうしで比べるかは、Q&amp;A の文面から決まりません。"
         "「農薬と作物から調べる」の画面では、両方の結果を表示します。</li>"
         "<li>有効成分、剤型、登録者の情報は含みません。</li></ul>"
+        + heading["findings"]
+        + _findings(findings)
+        + heading["updates"]
+        + _updates(snapshot)
         + heading["source"]
         + f'<p>出典:「農薬登録情報提供システム」(農林水産省)(<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)'
         f'({snapshot} に利用)、<a href="{TERMS_URL}">公共データ利用規約(第1.0版)</a>。'

@@ -1,642 +1,1461 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1134> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1642>,
+        <http://ja.dbpedia.org/resource/河内晩柑>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=37334> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1134> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1171> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000040000> rdfs:seeAlso <http://ja.dbpedia.org/resource/タンカン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1008980> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1171> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1141> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ナツミカン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=109792> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1141> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1147> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000060000> rdfs:seeAlso <http://ja.dbpedia.org/resource/オレンジ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=558545> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1147> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1126> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000070000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハッサク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=488171> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1126> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1136> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1642>,
+        <http://ja.dbpedia.org/resource/ブンタン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=37334> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1136> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1144> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1646>,
+        <http://ja.dbpedia.org/resource/ポンカン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=85571> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1144> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C9> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4568>,
+        <http://ja.dbpedia.org/resource/ミカン> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C9> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1173> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000120000> rdfs:seeAlso <http://ja.dbpedia.org/resource/清見> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1173> .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1152> .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1158> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1176> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000160000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3070>,
+        <http://ja.dbpedia.org/resource/キンカン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=76966> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1176> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1129> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000170000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37111>,
+        <http://ja.dbpedia.org/resource/ユズ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=135197> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1129> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000180000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1161> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000180000> rdfs:seeAlso <http://ja.dbpedia.org/resource/はるみ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1161> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000190000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1150> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000190000> rdfs:seeAlso <http://ja.dbpedia.org/resource/カボス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=650012> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1150> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000200000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1166> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000200000> rdfs:seeAlso <http://ja.dbpedia.org/resource/スダチ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=558546> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1166> .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1156> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1132> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C10> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C817> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C816> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C819> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100201000000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C833> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100300000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C825> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100301000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C829> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100301000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C828> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C824> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C827> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C831> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100400000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C950> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C692> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C597> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C604> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C603> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C494> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C811> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C815> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1217> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C780> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C363> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C27> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1191> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C841> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C840> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C717> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1178> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1036> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000180000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C471> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C781> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1025> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000230000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C802> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000240000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C705> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000260000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1182> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000270000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C487> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000280000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C496> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000290000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C373> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000300000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1037> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000310000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1029> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000320000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C486> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000330000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C480> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C513> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C515> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1196> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C521> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C369> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C168> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C378> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C591> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C595> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C214> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C414> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C13> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C648> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C650> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C218> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C417> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C33> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C583> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1223> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1224> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1237> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1238> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1226> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1239> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1244> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1243> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1242> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C8> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1245> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1108> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1076> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1083> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1105> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C3> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1062> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1070> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1042> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1052> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1075> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1085> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1090> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1118> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1063> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C341> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C344> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C332> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C351> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C308> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C360> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C361> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C357> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C354> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C309> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C336> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C312> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000220000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1643>,
+        <http://ja.dbpedia.org/resource/レモン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=2708> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1132> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_541>,
+        <http://ja.dbpedia.org/resource/リンゴ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=283210> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C10> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000130000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2062>,
+        <http://ja.dbpedia.org/resource/マルメロ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36610> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C817> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000140000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6335>,
+        <http://ja.dbpedia.org/resource/カリン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36622> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C816> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000170000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2646>,
+        <http://ja.dbpedia.org/resource/ビワ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32224> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C819> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100201000000000000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5645>,
+        <http://ja.dbpedia.org/resource/ナシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=23211>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=309349>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3767> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C833> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100300000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6281>,
+        <http://ja.dbpedia.org/resource/オウトウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=42229> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C825> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100301000000120000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6289>,
+        <http://ja.dbpedia.org/resource/モモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3760> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C829> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100301000000160000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5100>,
+        <http://ja.dbpedia.org/resource/ネクタリン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3760> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C828> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6280>,
+        <http://ja.dbpedia.org/resource/アンズ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36596> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C824> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000030000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ウメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=102107> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C827> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_24364>,
+        <http://ja.dbpedia.org/resource/スモモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3758>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=88123> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C831> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100400000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8283>,
+        <http://ja.dbpedia.org/resource/ブドウ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C950> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_974>,
+        <http://ja.dbpedia.org/resource/ブルーベリー> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C692> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000030000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハスカップ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=134520> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C597> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000040000> rdfs:seeAlso <http://ja.dbpedia.org/resource/スグリ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C604> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000060000> rdfs:seeAlso <http://ja.dbpedia.org/resource/フサスグリ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C603> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4948>,
+        <http://ja.dbpedia.org/resource/クワ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C494> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6687>,
+        <http://ja.dbpedia.org/resource/ラズベリー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32247> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C811> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_23895>,
+        <http://ja.dbpedia.org/resource/アロニア>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=23199> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C815> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000100000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ヤマモモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=262757> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1217> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_386>,
+        <http://ja.dbpedia.org/resource/パイナップル>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4615> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C780> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4575>,
+        <http://ja.dbpedia.org/resource/マンゴー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=29780> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C363> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_33276>,
+        <http://ja.dbpedia.org/resource/アケビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13331>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=155132> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C27> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5339>,
+        <http://ja.dbpedia.org/resource/オリーブ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4146> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1191> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_449>,
+        <http://ja.dbpedia.org/resource/チェリモヤ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49314> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C841> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000100000> rdfs:seeAlso <http://ja.dbpedia.org/resource/アテモヤ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=169284> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C840> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000130000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_13127>,
+        <http://ja.dbpedia.org/resource/パッションフルーツ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=78168> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C717> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000150000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8503>,
+        <http://ja.dbpedia.org/resource/サンショウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=354529> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1178> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000160000> rdfs:seeAlso <http://ja.dbpedia.org/resource/サルナシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=64478> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1036> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000180000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4545>,
+        <http://ja.dbpedia.org/resource/アセロラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=71611> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C471> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000210000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_12705>,
+        <http://ja.dbpedia.org/resource/バナナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=214697> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C781> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000220000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6315>,
+        <http://ja.dbpedia.org/resource/グアバ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=120290> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1025> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000230000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハマナス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=74645> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C802> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000240000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ツバキ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C705> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000260000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4384>,
+        <http://ja.dbpedia.org/resource/レイシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=151069> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1182> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000270000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ナツメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=326968> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C487> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000280000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2886>,
+        <http://ja.dbpedia.org/resource/イチジク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3494> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C496> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000290000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_11934>,
+        <http://ja.dbpedia.org/resource/カキノキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35925> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C373> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000300000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_108>,
+        <http://ja.dbpedia.org/resource/キウイフルーツ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3625>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3627> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1037> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000310000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_26433>,
+        <http://ja.dbpedia.org/resource/クリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=103480>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=60419> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1029> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000320000> rdfs:seeAlso <http://ja.dbpedia.org/resource/クルミ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C486> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000330000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5723>,
+        <http://ja.dbpedia.org/resource/アボカド>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3435> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C480> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_357>,
+        <http://ja.dbpedia.org/resource/コンニャク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=78372> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C513> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1765>,
+        <http://ja.dbpedia.org/resource/サトイモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4460> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C515> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ヤマノイモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4673>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=55571>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=55575> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1196> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1765>,
+        <http://ja.dbpedia.org/resource/ミズイモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4460> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C521> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000010000> rdfs:seeAlso <http://ja.dbpedia.org/resource/カノコソウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=105907> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C369> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1062>,
+        <http://ja.dbpedia.org/resource/カブ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51350> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C168> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000040000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ゴボウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4217> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C378> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8521>,
+        <http://ja.dbpedia.org/resource/ショウガ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=94328> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C591> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8521>,
+        <http://ja.dbpedia.org/resource/ショウガ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=94328> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C595> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6455>,
+        <http://ja.dbpedia.org/resource/ダイコン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41679> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C214> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9786>,
+        <http://ja.dbpedia.org/resource/チコリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13427> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C414> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7499>,
+        <http://ja.dbpedia.org/resource/テンサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3555> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C13> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2132>,
+        <http://ja.dbpedia.org/resource/ニンジン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4039> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C648> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2132>,
+        <http://ja.dbpedia.org/resource/ニンジン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4039> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C650> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000120000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハツカダイコン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=240228> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C218> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000130000> rdfs:seeAlso <http://ja.dbpedia.org/resource/モリアザミ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C417> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000150000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_621>,
+        <http://ja.dbpedia.org/resource/ワサビダイコン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3704> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C33> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000160000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2034>,
+        <http://ja.dbpedia.org/resource/ウコン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=136209> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C583> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_281>,
+        <http://ja.dbpedia.org/resource/タマネギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4679> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1223> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_281>,
+        <http://ja.dbpedia.org/resource/タマネギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4679> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1224> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_290>,
+        <http://ja.dbpedia.org/resource/ニンニク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4682> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1237> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_290>,
+        <http://ja.dbpedia.org/resource/ニンニク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4682> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1238> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_282>,
+        <http://ja.dbpedia.org/resource/ラッキョウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=130426> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1226> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_284>,
+        <http://ja.dbpedia.org/resource/アサツキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=74900> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1239> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ギョウジャニンニク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=88845> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1244> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_292>,
+        <http://ja.dbpedia.org/resource/ニラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4683> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1243> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_292>,
+        <http://ja.dbpedia.org/resource/ニラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4683> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1242> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_283>,
+        <http://ja.dbpedia.org/resource/ネギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35875> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C8> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000070000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ワケギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=88846> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1245> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8231>,
+        <http://ja.dbpedia.org/resource/アズキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3914> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1108> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5767>,
+        <http://ja.dbpedia.org/resource/インゲンマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3885> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1076> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4098>,
+        <http://ja.dbpedia.org/resource/エンドウマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3888> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1083> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_10722>,
+        <http://ja.dbpedia.org/resource/ソラマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3906> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1105> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3301>,
+        <http://ja.dbpedia.org/resource/ダイズ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3847> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C3> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4125>,
+        <http://ja.dbpedia.org/resource/フジマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35936> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1062> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5765>,
+        <http://ja.dbpedia.org/resource/ベニバナインゲン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3886> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1070> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_572>,
+        <http://ja.dbpedia.org/resource/ラッカセイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3818> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1042> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3301>,
+        <http://ja.dbpedia.org/resource/エダマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3847> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1052> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5767>,
+        <http://ja.dbpedia.org/resource/サヤインゲン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3885> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1075> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4098>,
+        <http://ja.dbpedia.org/resource/サヤエンドウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3888> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1085> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4098>,
+        <http://ja.dbpedia.org/resource/エンドウマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3888> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1090> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8247>,
+        <http://ja.dbpedia.org/resource/ササゲ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3917> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1118> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4125>,
+        <http://ja.dbpedia.org/resource/フジマメ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35936> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1063> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2004>,
+        <http://ja.dbpedia.org/resource/キュウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3659> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C341> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2004>,
+        <http://ja.dbpedia.org/resource/キュウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3659> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C344> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000040000> rdfs:seeAlso <http://ja.dbpedia.org/resource/シロウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3657> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C332> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_12414>,
+        <http://ja.dbpedia.org/resource/ズッキーニ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3665> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C351> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_876>,
+        <http://ja.dbpedia.org/resource/トウガン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=102211> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C308> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4903>,
+        <http://ja.dbpedia.org/resource/ニガウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3673> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C360> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6920>,
+        <http://ja.dbpedia.org/resource/ハヤトウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=184140> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C361> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4154>,
+        <http://ja.dbpedia.org/resource/ユウガオ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C357> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37735>,
+        <http://ja.dbpedia.org/resource/カボチャ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C354> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1636>,
+        <http://ja.dbpedia.org/resource/スイカ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3654> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C309> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000040000> rdfs:seeAlso <http://ja.dbpedia.org/resource/マクワウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1194695> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C336> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2003>,
+        <http://ja.dbpedia.org/resource/メロン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3656> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C312> .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C750> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C6> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4475>,
+        <http://ja.dbpedia.org/resource/トマト>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4081> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C6> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C757> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_36700>,
+        <http://ja.dbpedia.org/resource/ミニトマト>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4081> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C757> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C758> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8998>,
+        <http://ja.dbpedia.org/resource/ナス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4111> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C758> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C737> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_14727>,
+        <http://ja.dbpedia.org/resource/ピーマン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C737> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C721> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1288>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C721> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C730> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_14727>,
+        <http://ja.dbpedia.org/resource/シシトウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C730> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C732> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1288>,
+        <http://ja.dbpedia.org/resource/トウガラシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C732> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C741> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1290>,
+        <http://ja.dbpedia.org/resource/ハバネロ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=80379> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C741> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C81> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9403>,
+        <http://ja.dbpedia.org/resource/カリフラワー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3715> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C81> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C90> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000020000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36774> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C90> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C92> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9407>,
+        <http://ja.dbpedia.org/resource/ブロッコリー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36774> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C92> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150702000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C43> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150702000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1064>,
+        <http://ja.dbpedia.org/resource/ザーサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3707> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C43> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C302> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000010000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ウコギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=257409> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C302> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C873> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3936>,
+        <http://ja.dbpedia.org/resource/エンサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=89636> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C873> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C343> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2004>,
+        <http://ja.dbpedia.org/resource/キュウリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3659> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C343> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C711> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ツルナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=45318> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C711> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C713> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_834>,
+        <http://ja.dbpedia.org/resource/ツルムラサキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3589> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C713> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C734> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1288>,
+        <http://ja.dbpedia.org/resource/トウガラシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C734> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C767> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000080000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハコベ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13274> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C767> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C290> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1885>,
+        <http://ja.dbpedia.org/resource/モロヘイヤ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=93759> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C290> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C681> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000100000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ヤナギタデ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=46901> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C681> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1219> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000110000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ユキノシタ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=182070> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1219> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C253> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000120000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_35540>,
+        <http://ja.dbpedia.org/resource/レモングラス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=66014> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C253> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C39> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1064>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3707> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C39> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C64> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1064>,
+        <http://ja.dbpedia.org/resource/カラシナ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C64> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C82> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4070>,
+        <http://ja.dbpedia.org/resource/ケール>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3713> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C82> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C158> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9399>,
+        <http://ja.dbpedia.org/resource/コマツナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=344680> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C158> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C46> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1064>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3707> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C46> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C108> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000070000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C108> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C123> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000080000> rdfs:seeAlso <http://ja.dbpedia.org/resource/タアサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=267281> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C123> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C65> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1064>,
+        <http://ja.dbpedia.org/resource/タカナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1940530> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C65> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C132> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9398>,
+        <http://ja.dbpedia.org/resource/チンゲンサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=93385> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C132> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C206> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_32089>,
+        <http://ja.dbpedia.org/resource/ナズナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3719> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C206> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C222> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000130000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5aa520c2>,
+        <http://ja.dbpedia.org/resource/ワサビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=75806> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C222> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C223> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000140000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5aa520c2>,
+        <http://ja.dbpedia.org/resource/ワサビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=75806> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C223> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C86> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000150000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9405>,
+        <http://ja.dbpedia.org/resource/メキャベツ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=178616> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C86> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C149> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000160000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ミズナ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C149> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C208> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000170000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ルッコラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=180536> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C208> .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C185> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C97> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C186> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C184> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C154> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C115> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C127> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C85> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C155> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C88> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C617> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C639> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C662> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C618> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C612> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C668> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C644> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C411> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C412> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C436> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C435> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C441> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C444> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C404> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C460> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C425> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C381> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C379> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C424> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C383> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C553> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C573> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C559> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C568> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C550> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C539> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C551> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C538> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C854> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C22> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C14> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C23> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1255> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C304> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C434> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C497> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150901000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C517> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150901000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C526> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150902000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C423> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150902000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C453> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1276> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C766> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C410> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C863> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C506> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C761> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C607> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C510> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C397> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C806> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C534> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C419> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C570> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C28> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C7> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C11> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1192> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C375> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C446> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1027> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C213> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C371> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1180> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C599> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1280> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000030000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C97> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ナバナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3708>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C186> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000060000> rdfs:seeAlso <http://ja.dbpedia.org/resource/はなっこりー> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C184> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000010000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51351> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C154> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000030000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C115> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000040000> rdfs:seeAlso <http://ja.dbpedia.org/resource/タイサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=93385> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C127> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1173>,
+        <http://ja.dbpedia.org/resource/キャベツ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3716> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C85> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1063>,
+        <http://ja.dbpedia.org/resource/ハクサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51351> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C155> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9405>,
+        <http://ja.dbpedia.org/resource/メキャベツ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=178616> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C88> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000010000> rdfs:seeAlso <http://ja.dbpedia.org/resource/アシタバ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=357850> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C617> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_10097>,
+        <http://ja.dbpedia.org/resource/コリアンダー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4047> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C639> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000030000> rdfs:seeAlso <http://ja.dbpedia.org/resource/セリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49556> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C662> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9772>,
+        <http://ja.dbpedia.org/resource/チャービル>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=40888> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C618> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_10377>,
+        <http://ja.dbpedia.org/resource/ディル>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=40922> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C612> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_13120>,
+        <http://ja.dbpedia.org/resource/パセリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4043> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C668> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000110000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ミツバ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=54828> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C644> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1614>,
+        <http://ja.dbpedia.org/resource/エンダイブ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=114280> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C411> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/トレビス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13427> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C412> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4149>,
+        <http://ja.dbpedia.org/resource/レタス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1049369> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C436> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804010000010000> rdfs:seeAlso <http://ja.dbpedia.org/resource/サラダ菜>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1049369> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C435> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804010000030000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=466611> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C441> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/コオニタビラコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1495213> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C444> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1601>,
+        <http://ja.dbpedia.org/resource/シュンギク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=99038> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C404> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_36116>,
+        <http://ja.dbpedia.org/resource/タンポポ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=50225> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C460> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/スイゼンジナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=714476> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C425> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_633>,
+        <http://ja.dbpedia.org/resource/タラゴン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=72341> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C381> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000070000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ゴボウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4217> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C379> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000080000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハハコグサ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=59425> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C424> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37288>,
+        <http://ja.dbpedia.org/resource/ヨモギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=318067> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C383> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_34066>,
+        <http://ja.dbpedia.org/resource/オレガノ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39352> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C553> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_16274>,
+        <http://ja.dbpedia.org/resource/シソ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=48386> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C573> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_14025>,
+        <http://ja.dbpedia.org/resource/セージ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=38868> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C559> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_14877>,
+        <http://ja.dbpedia.org/resource/タイム_(植物)>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49992> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C568> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5305>,
+        <http://ja.dbpedia.org/resource/バジル>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39350> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C550> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000070000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_12606>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=294733> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C539> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_34636>,
+        <http://ja.dbpedia.org/resource/マジョラム>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=268884> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C551> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_25464>,
+        <http://ja.dbpedia.org/resource/レモンバーム>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39338> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C538> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_324>,
+        <http://ja.dbpedia.org/resource/アマランサス> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C854> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/オカヒジキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=175695> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C22> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7303>,
+        <http://ja.dbpedia.org/resource/フダンソウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1527200> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C14> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7304>,
+        <http://ja.dbpedia.org/resource/ホウレンソウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3562> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C23> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_26366>,
+        <http://ja.dbpedia.org/resource/アスパラガス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4686> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1255> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ウド>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=29746> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C304> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000030000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1049370> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C434> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37462>,
+        <http://ja.dbpedia.org/resource/ワラビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32101> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C497> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150901000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1765>,
+        <http://ja.dbpedia.org/resource/サトイモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4460> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C517> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150901000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ハスイモ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=227243> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C526> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150902000000010000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ツワブキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=186951> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C423> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150902000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/フキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=186965> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C453> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000010000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13525> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1276> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_32110>,
+        <http://ja.dbpedia.org/resource/カーネーション>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3570> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C766> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_33343>,
+        <http://ja.dbpedia.org/resource/キク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41568> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C410> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/センニチコウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=221775> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C863> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000060000> rdfs:seeAlso <http://ja.dbpedia.org/resource/トレニア>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=68875> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C506> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000070000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ナデシコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3569> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C761> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8254>,
+        <http://ja.dbpedia.org/resource/パンジー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1917366> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C607> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_13576>,
+        <http://ja.dbpedia.org/resource/プリムラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49647> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C510> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1341>,
+        <http://ja.dbpedia.org/resource/ベニバナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4222> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C397> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_13964>,
+        <http://ja.dbpedia.org/resource/バラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3764> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C806> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000120000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ラベンダー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39329> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C534> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000130000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_23912>,
+        <http://ja.dbpedia.org/resource/コスモス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51277> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C419> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000150000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_16274>,
+        <http://ja.dbpedia.org/resource/シソ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=48386> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C570> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_33276>,
+        <http://ja.dbpedia.org/resource/アケビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13331>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=155132> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C28> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7443>,
+        <http://ja.dbpedia.org/resource/イチゴ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3747> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C7> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8557>,
+        <http://ja.dbpedia.org/resource/オクラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=455045> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C11> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5339>,
+        <http://ja.dbpedia.org/resource/オリーブ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4146> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1192> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_11934>,
+        <http://ja.dbpedia.org/resource/カキノキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35925> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C375> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9733>,
+        <http://ja.dbpedia.org/resource/カモミール>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=127986>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=99037> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C446> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6315>,
+        <http://ja.dbpedia.org/resource/グアバ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=120290> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1027> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_15275>,
+        <http://ja.dbpedia.org/resource/クレソン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=65948> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C213> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000100000> rdfs:seeAlso <http://ja.dbpedia.org/resource/クワイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=63789> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C371> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8503>,
+        <http://ja.dbpedia.org/resource/サンショウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=354529> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1180> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000130000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ジュンサイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4424> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C599> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000140000> rdfs:seeAlso <http://ja.dbpedia.org/resource/アジアンタム> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1280> .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C372> .
 
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C495> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C800> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000180000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C801> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000190000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1193> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000200000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C276> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C305> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C416> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000240000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C820> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000260000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C20> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000270000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C300> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000290000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C296> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000300000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C234> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000320000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C784> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000330000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C715> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000001010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C587> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000001020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1496> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C385> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C847> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C634> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1278> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C686> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C615> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C627> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1521> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C465> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C467> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1189> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C867> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C676> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C813> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C269> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C265> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C268> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100020000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C270> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250300000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C677> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250301000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C21> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C287> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C252> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C285> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C255> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250303000000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C294> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250303000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C295> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C554> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C62> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C500> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C281> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C366> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C204> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C350> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C32> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C288> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C250> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C283> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300400000000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C291> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1279> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C394> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C236> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C708> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C765> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001200000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C406> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C390> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001300000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C418> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001340000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C449> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001350000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1032> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001450000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C211> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001490000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C864> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001600000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C808> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001610000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C608> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001620000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C428> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001670000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C511> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001700000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C748> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001710000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C398> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001720000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C753> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001790000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1266> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001800000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C535> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001850000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1287> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001860000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C876> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1320> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000410000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C799> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000480000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1342> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000550000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1329> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000580000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1351> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000800000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1186> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000001090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C243> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500400000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1315> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500500000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1338> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C241> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1286> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C746> .
-
-<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/910100000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C267> .
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000160000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4948>,
+        <http://ja.dbpedia.org/resource/クワ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C495> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000170000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6276>,
+        <http://ja.dbpedia.org/resource/サクラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3754> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C800> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000180000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6276>,
+        <http://ja.dbpedia.org/resource/サクラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3754> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C801> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000190000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ホオノキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=349509> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1193> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000200000> rdfs:seeAlso <http://ja.dbpedia.org/resource/タケノコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=281083>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35706>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=38705> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C276> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000210000> rdfs:seeAlso <http://ja.dbpedia.org/resource/タラノキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=82095> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C305> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000220000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_9786>,
+        <http://ja.dbpedia.org/resource/チコリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13427> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C416> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000240000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2646>,
+        <http://ja.dbpedia.org/resource/ビワ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32224> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C820> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000260000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ホウキギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=83154> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C20> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000270000> rdfs:seeAlso <http://ja.dbpedia.org/resource/マコモタケ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=58934> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C300> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000290000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8504>,
+        <http://ja.dbpedia.org/resource/ヤングコーン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C296> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000300000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5aa520c2>,
+        <http://ja.dbpedia.org/resource/ワサビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=75806> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C234> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000320000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5106>,
+        <http://ja.dbpedia.org/resource/レンコン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4432> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C784> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000330000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ドクダミ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=16752> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C715> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000001010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37309>,
+        <http://ja.dbpedia.org/resource/ミョウガ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=136225> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C587> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000001020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37309>,
+        <http://ja.dbpedia.org/resource/ミョウガ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=136225> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1496> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000030000> rdfs:seeAlso <http://ja.dbpedia.org/resource/オケラ(植物)>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41486> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C385> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/セネガ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=174549> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C847> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000060000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=54711> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C634> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000070000> rdfs:seeAlso <http://ja.dbpedia.org/resource/センブリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=137129> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1278> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000080000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ダイオウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=240185> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C686> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000090000> rdfs:seeAlso <http://ja.dbpedia.org/resource/トウキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=55605> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C615> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000110000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ミシマサイコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=2593986> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C627> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000160000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ゴボウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4217> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1521> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_36285>,
+        <http://ja.dbpedia.org/resource/エノキタケ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=38945> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C465> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_33757>,
+        <http://ja.dbpedia.org/resource/シイタケ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5353> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C467> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000030000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ナメコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=61267> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1189> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_34562>,
+        <http://ja.dbpedia.org/resource/ヒラタケ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5322> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C867> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/マイタケ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5627> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C676> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000060000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2487>,
+        <http://ja.dbpedia.org/resource/マッシュルーム>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5341> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C813> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000000000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2979>,
+        <http://ja.dbpedia.org/resource/水稲>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C269> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5438>,
+        <http://ja.dbpedia.org/resource/イネ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C265> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5438>,
+        <http://ja.dbpedia.org/resource/イネ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C268> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100020000000000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8076>,
+        <http://ja.dbpedia.org/resource/陸稲>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C270> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250300000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2777>,
+        <http://ja.dbpedia.org/resource/ソバ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3617> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C677> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250301000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1531>,
+        <http://ja.dbpedia.org/resource/キノア>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=63459> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C21> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7247>,
+        <http://ja.dbpedia.org/resource/ソルガム>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4558> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C287> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1736>,
+        <http://ja.dbpedia.org/resource/ハトムギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4505> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C252> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302010000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7002>,
+        <http://ja.dbpedia.org/resource/アワ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4555> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C285> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302010000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2454>,
+        <http://ja.dbpedia.org/resource/ヒエ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=121770> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C255> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250303000000000000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8504>,
+        <http://ja.dbpedia.org/resource/トウモロコシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C294> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250303000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8504>,
+        <http://ja.dbpedia.org/resource/トウモロコシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C295> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000010000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_16274>,
+        <http://ja.dbpedia.org/resource/エゴマ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=48386> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C554> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000020000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1064>,
+        <http://ja.dbpedia.org/resource/カラシナ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C62> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6992>,
+        <http://ja.dbpedia.org/resource/ゴマ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4182> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C500> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6727>,
+        <http://ja.dbpedia.org/resource/サトウキビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4547> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C281> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000060000> rdfs:seeAlso <http://ja.dbpedia.org/resource/オオバコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=197796> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C366> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_25499>,
+        <http://ja.dbpedia.org/resource/ナタネ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C204> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000100000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_2012>,
+        <http://ja.dbpedia.org/resource/ペポカボチャ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3663> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C350> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000110000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3692>,
+        <http://ja.dbpedia.org/resource/ホップ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3486> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C32> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_7247>,
+        <http://ja.dbpedia.org/resource/ソルガム>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4558> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C288> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000040000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_731>,
+        <http://ja.dbpedia.org/resource/エンバク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4498> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C250> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000050000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6727>,
+        <http://ja.dbpedia.org/resource/サトウキビ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4547> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C283> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300400000000000000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8504>,
+        <http://ja.dbpedia.org/resource/トウモロコシ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C291> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001050000> rdfs:seeAlso <http://ja.dbpedia.org/resource/アジアンタム> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1279> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001060000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13379> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C394> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_4355>,
+        <http://ja.dbpedia.org/resource/アマ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4006> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C236> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001120000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37129>,
+        <http://ja.dbpedia.org/resource/インパチェンス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=127142> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C708> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001140000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_32110>,
+        <http://ja.dbpedia.org/resource/カーネーション>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3570> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C765> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001200000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_33343>,
+        <http://ja.dbpedia.org/resource/キク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41568> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C406> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001220000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_331483>,
+        <http://ja.dbpedia.org/resource/キンセンカ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41496> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C390> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001300000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_23912>,
+        <http://ja.dbpedia.org/resource/コスモス>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51277> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C418> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001340000> rdfs:seeAlso <http://ja.dbpedia.org/resource/シネラリア> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C449> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001350000> rdfs:seeAlso <http://ja.dbpedia.org/resource/シャクヤク>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35924> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1032> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001450000> rdfs:seeAlso <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3724> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C211> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001490000> rdfs:seeAlso <http://ja.dbpedia.org/resource/センニチコウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=221775> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C864> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001600000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_13964>,
+        <http://ja.dbpedia.org/resource/バラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3764> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C808> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001610000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_8254>,
+        <http://ja.dbpedia.org/resource/パンジー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1917366> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C608> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001620000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3539>,
+        <http://ja.dbpedia.org/resource/ヒマワリ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4232> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C428> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001670000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_13576>,
+        <http://ja.dbpedia.org/resource/プリムラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49647> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C511> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001700000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5752>,
+        <http://ja.dbpedia.org/resource/ペチュニア>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4101> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C748> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001710000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1341>,
+        <http://ja.dbpedia.org/resource/ベニバナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4222> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C398> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001720000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ホオズキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=33120> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C753> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001790000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_12174>,
+        <http://ja.dbpedia.org/resource/ユリ> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1266> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001800000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ラベンダー>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39329> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C535> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001850000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_37107>,
+        <http://ja.dbpedia.org/resource/ゲンゲ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=47065> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1287> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001860000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1926>,
+        <http://ja.dbpedia.org/resource/ワタ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3635> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C876> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000210000> rdfs:seeAlso <http://ja.dbpedia.org/resource/アオキ_(植物)>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=16901> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1320> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000410000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6276>,
+        <http://ja.dbpedia.org/resource/サクラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3754> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C799> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000480000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_1989>,
+        <http://ja.dbpedia.org/resource/スギ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3369> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1342> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000550000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_34592>,
+        <http://ja.dbpedia.org/resource/ヒノキ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13415> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1329> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000580000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_24635>,
+        <http://ja.dbpedia.org/resource/ブナ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=28929> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1351> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000800000> rdfs:seeAlso <http://ja.dbpedia.org/resource/ナンテン>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41776> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1186> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000001090000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_3265>,
+        <http://ja.dbpedia.org/resource/イチョウ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3311> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C243> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500400000000010000> rdfs:seeAlso <http://ja.dbpedia.org/resource/スダジイ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=115717> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1315> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500500000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_33852>,
+        <http://ja.dbpedia.org/resource/コナラ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=103482> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1338> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000020000> rdfs:seeAlso <http://ja.dbpedia.org/resource/イグサ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=388580> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C241> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000080000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_24633>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=866555> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C1286> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000120000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_5177>,
+        <http://ja.dbpedia.org/resource/タバコ>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4097> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C746> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/910100000000030000> rdfs:seeAlso <http://aims.fao.org/aos/agrovoc/c_6599>,
+        <http://ja.dbpedia.org/resource/米>,
+        <https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530> ;
+    skos:closeMatch <http://cavoc.org/cvo/ns/3/C267> .
 

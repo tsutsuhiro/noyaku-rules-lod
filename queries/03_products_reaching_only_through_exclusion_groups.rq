@@ -1,6 +1,6 @@
-# 一部の作物を除いた作物群の行だけで、ある作物が対象になる農薬。
-# 作物そのものの名前や、除外の付かない作物群の名前で探しても、これらの製品の行は見つからない。
-# 読むファイル: 全部
+# 一部の作物を除いた作物群の行だけで、ある作物が対象になる農薬はどれか。
+# 作物そのものの名前や、作物を除かない作物群の名前で調べても、これらの農薬の行は見つからない。
+# 読むファイル: crops.ttl、vocab.ttl、products.ttl、reach.nt.gz、applications.nt.gz
 PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>

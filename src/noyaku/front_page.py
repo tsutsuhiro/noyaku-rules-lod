@@ -8,9 +8,10 @@ from html import escape
 from typing import Any
 
 from rdflib import RDF
-from rdflib.namespace import SKOS
+from rdflib.namespace import RDFS, SKOS
 
 from noyaku.layout import shell
+from noyaku.links import OUTSIDE
 from noyaku.rdf import BASIS_SLUGS, SOURCE_SYSTEM, Uris
 
 REPOSITORY = "https://github.com/tsutsuhiro/noyaku-rules-lod"
@@ -35,12 +36,14 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
         vocab.covers: "covers",
         vocab.basis: "basis",
         vocab.level: "level",
+        vocab.needsReview: "review",
     }
+    outside: Counter[str] = Counter()
     for subject, predicate, value in triples:
         if predicate == RDF.type:
             types[str(value)] += 1
         elif predicate in reach_properties:
-            literal = predicate in (vocab.covers, vocab.level)
+            literal = predicate in (vocab.covers, vocab.level, vocab.needsReview)
             reach[str(subject)][reach_properties[predicate]] = (
                 value.value if literal else str(value)
             )
@@ -48,6 +51,10 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
                 basis[str(value)] += 1
         elif predicate in (vocab.preHarvestDays, vocab.crop, vocab.usageTime, SKOS.closeMatch):
             predicates[str(predicate)] += 1
+        elif predicate == RDFS.seeAlso:
+            for prefix, name in OUTSIDE:
+                if str(value).startswith(prefix):
+                    outside[name] += 1
     applications = types[str(vocab.Application)]
     by_target: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for record in reach.values():
@@ -65,6 +72,7 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
         "links": predicates[str(SKOS.closeMatch)],
         "basis": {label: basis[str(uris.basis(label))] for label in BASIS_SLUGS},
         "judgments": by_target,
+        "outside": {name: outside[name] for _, name in OUTSIDE},
     }
 
 
@@ -114,7 +122,21 @@ def _example(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
     )
 
 
-def _problem(n: dict[str, str]) -> str:
+def problem_in_numbers(pairs: dict[str, Any] | None) -> str:
+    """課題の大きさを、数えた結果で示す文。数字がなければ何も出さない。"""
+    if not pairs:
+        return ""
+    total, own = pairs["crop_pesticides"], pairs["crop_pesticides_by_own_name"]
+    share = round(100 * pairs["pairs_by_own_name"] / pairs["pairs"])
+    return (
+        f"<p>{pairs['crop']}の場合、対象になる農薬 {total:,} 件のうち {total - own:,} 件"
+        f"({round(100 * (total - own) / total)}%)は、適用表に作物群の名前でしか書かれていません。"
+        f"すべての作物で見ると、対象になる作物と農薬の組 {pairs['pairs']:,} のうち、"
+        f"作物の名前の行があるのは {share}% です。</p>"
+    )
+
+
+def _problem(n: dict[str, str], pairs: dict[str, Any] | None) -> str:
     """このデータがないと何に困るかと、このデータがそれをどう解決するか。"""
     return (
         "<h2>解決したい課題</h2>"
@@ -128,7 +150,8 @@ def _problem(n: dict[str, str]) -> str:
         "「〜を除く」の中身を1つずつ読む必要があります。"
         "作物の名前で調べるだけでは、作物群の名前で書かれた農薬が見つかりません。"
         "プログラムで調べる場合も、作物名の読み方を、利用者がそれぞれ作り込むことになります。</p>"
-        "<h2>このデータが解決すること</h2>"
+        + problem_in_numbers(pairs)
+        + "<h2>このデータが解決すること</h2>"
         f"<p>このデータでは、適用表の作物名 {n['crop_items']} 件のそれぞれについて、"
         "どの作物が対象になるかを、あらかじめ判定してあります。"
         "作物名の読み方は、農林水産省の通知と、その Q&amp;A に従っています。</p>"
@@ -145,6 +168,7 @@ def front_page(
     facts: dict[str, Any],
     dumps: dict[str, int],
     labels: dict[str, str],
+    pairs: dict[str, Any] | None = None,
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
     tiles = "".join(
@@ -171,7 +195,7 @@ def front_page(
         '<form class="lookup" action="crop/index.html" method="get">'
         '<label>作物名で調べる<input name="q" type="search" placeholder="例: ブロッコリー" '
         'autocomplete="off"></label><button>調べる</button></form>'
-        + _problem(n)
+        + _problem(n, pairs)
         + _example(uris, facts, labels)
         + "<h2>収録しているデータ</h2>"
         f'<div class="tiles">{tiles}</div>'

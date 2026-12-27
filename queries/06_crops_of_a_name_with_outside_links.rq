@@ -1,0 +1,17 @@
+# 適用表にある作物名が書かれているとき、対象になる作物はどれか。AGROVOC と DBpedia Japanese へのリンクも示す。
+# 読むファイル: crops.ttl、vocab.ttl、reach.nt.gz、links.ttl
+PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?cropName ?agrovoc ?dbpedia WHERE {
+  VALUES ?registeredName { "はなやさい類"@ja }
+  ?registered skos:prefLabel ?registeredName .
+  ?reach nrl:registeredAs ?registered ;
+         nrl:covers true ;
+         nrl:targetCrop ?crop .
+  ?crop skos:prefLabel ?cropName .
+  OPTIONAL { ?crop rdfs:seeAlso ?agrovoc . FILTER STRSTARTS(STR(?agrovoc), "http://aims.fao.org/") }
+  OPTIONAL { ?crop rdfs:seeAlso ?dbpedia . FILTER STRSTARTS(STR(?dbpedia), "http://ja.dbpedia.org/") }
+}
+ORDER BY ?cropName

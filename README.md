@@ -41,7 +41,7 @@
 
 ## RDF のファイル
 
-`data/rdf/2026-12-26/` にあります。データのファイルは合計 1,985,993 トリプルです。`uv run python -m noyaku.build_rdf data/source/2026-12-26 data/rdf/2026-12-26` で、同じ内容を書き出せます。
+`data/rdf/2026-12-26/` にあります。データのファイルは合計 1,986,811 トリプルです。`uv run python -m noyaku.build_rdf data/source/2026-12-26 data/rdf/2026-12-26` で、同じ内容を書き出せます。
 
 | ファイル | 中身 | トリプル数 |
 |---|---|---:|
@@ -49,7 +49,7 @@
 | `crops.ttl` | 作物名 1,560 件。名前、作物コード、種類、上位の作物群、もとの作物名、除かれる作物名、条件 | 13,597 |
 | `pests.ttl` | 病害虫・雑草 2,274 件 | 6,822 |
 | `products.ttl` | 農薬 3,736 件。名称、登録番号、農薬の種類、用途、登録年月日 | 22,416 |
-| `links.ttl` | 作物名から農作物語彙体系(CVO)の概念へのリンク | 320 |
+| `links.ttl` | 作物名から、農作物語彙体系(CVO)の概念と、CVO が示す外のデータへのリンク | 1,138 |
 | `reach.nt.gz` | 作物名と作物の組の判定 34,311 組。対象かどうか、根拠の種類、作物名の広さ、根拠の Q&A | 270,297 |
 | `applications.nt.gz` | 適用表の行 100,272 行。農薬、作物名、病害虫・雑草、使用方法、希釈倍数、使用時期、使用回数など | 1,672,196 |
 | `dataset.ttl` | データの説明(出典、利用条件、トリプル数、ファイルの一覧)。上の合計には含めない | 18 |
@@ -83,11 +83,13 @@ URI の先頭は `https://tsutsuhiro.github.io/noyaku-rules-lod/` です。
 
 作物名のうち 320 件を、農作物語彙体系(CVO、https://cavoc.org/cvo.html)の概念に `skos:closeMatch` でつないでいます。対応表は `data/links/cvo.csv` です。
 
+つないだ CVO の概念が `skos:closeMatch` で示す CVO の外のデータ(AGROVOC 217 件、DBpedia Japanese 298 件、NCBI Taxonomy 303 件)へも、作物名から `rdfs:seeAlso` でたどれます。こちらは CVO の対応をそのまま引いたもので、対応表は `data/links/via_cvo.csv` です。
+
 - つなぐのは、作物名が CVO の概念1つの日本語の優先ラベルと一致し、ほかの概念のラベルとは一致しない場合だけです。全角と半角、ひらがなとカタカナの違いは区別しません
 - 例えば「パパイヤ」は、CVO に同じ名前で別のもの(ウリ科の品種)を指す概念があるため、つないでいません
 - CVO の概念と登録の作物名で範囲が同じかは確認していないため、`skos:exactMatch` ではなく `skos:closeMatch` を使っています
 - リンクを調べたのは、条件が付かず作物も除かない作物群 82 と、作物 574 です。残りの 336 件は、CVO に同じ名前がないか、上の条件に合いません
-- 対応表は `uv run python -m noyaku.links data/source/2026-12-26 <CVO の Turtle> data/links/cvo.csv` で作り直せます
+- 対応表は `uv run python -m noyaku.links data/source/2026-12-26 <CVO の Turtle> data/links` で作り直せます
 
 ## 農薬と作物から調べる画面
 
@@ -109,7 +111,7 @@ URI の先頭は `https://tsutsuhiro.github.io/noyaku-rules-lod/` です。
 
 ## SPARQL の例
 
-`queries/` に問い合わせの例があります。作物名や登録番号は、`VALUES` の行を書き換えて使います。
+`queries/` に問い合わせの例があります。作物名や登録番号は、`VALUES` の行を書き換えて使います。サイトの「SPARQL で調べる」(`query.html`)では、例を選んでページの上で実行できます(ブラウザの中の RDF ストアに、クエリの「読むファイル」の行にあるファイルを読み込みます)。適用表の全行(`applications.nt.gz`)を読む 3 と 5 は、手元の RDF ストアで実行します。
 
 | ファイル | 問い | 2026-12-26 時点の結果 |
 |---|---|---|
@@ -117,6 +119,7 @@ URI の先頭は `https://tsutsuhiro.github.io/noyaku-rules-lod/` です。
 | `02_names_that_do_not_reach.rq` | その作物を含む作物群の名前なのに、その作物が対象外になる作物名はどれか | ブロッコリーで 12 件 |
 | `03_products_reaching_only_through_exclusion_groups.rq` | 一部の作物を除いた作物群の行だけで、ある作物が対象になる農薬はどれか | ブロッコリーで 70 件 |
 | `04_rows_of_a_product_for_a_crop.rq` | ある農薬の適用表のうち、ある作物に関係する行を、根拠と作物名の広さとともに並べる | 登録番号 24000 とブロッコリーで 20 行 |
+| `06_crops_of_a_name_with_outside_links.rq` | 適用表にある作物名が書かれているとき、対象になる作物はどれか。AGROVOC と DBpedia Japanese へのリンクも示す | 「はなやさい類」で 3 件 |
 | `05_overlap_with_different_days.rq` | 同じ農薬・同じ病害虫・雑草で、作物そのものの名前の行と作物群の名前の行の収穫前日数が違う組 | 全作物で 3 組 |
 
 1〜3 の件数は、RDF を使わずに読み方を直接当てはめた結果と一致しています。5 の3組は、はまぼうふう(葉)の農薬2件(作物そのものの名前の行は 7 日、作物群の名前の行は 14 日)と、畑わさびの農薬1件(作物そのものの名前の行は 7 日、作物群の名前の行は 3 日)です。

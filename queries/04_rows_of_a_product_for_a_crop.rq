@@ -1,6 +1,7 @@
-# ある製品の適用表のうち、ある作物に関係する行を、根拠と上位の段数とともに並べる。
-# 上位の段数(level)がいちばん小さい行が、より個別の登録。
-# 読むファイル: 全部
+# ある農薬の適用表のうち、ある作物に関係する行を、根拠と作物名の広さとともに並べる。
+# 作物名の広さ(level)がいちばん小さい行に従う。
+# 農薬1件なら、その農薬のページの Turtle(product/<登録番号>.ttl)に適用表の行が入っている。
+# 読むファイル: crops.ttl、vocab.ttl、reach.nt.gz、product/24000.ttl
 PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 

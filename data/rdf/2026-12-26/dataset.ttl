@@ -17,7 +17,7 @@
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/products.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/reach.nt.gz>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/vocab.ttl> ;
-    void:triples 1985993 ;
+    void:triples 1986811 ;
     void:uriSpace "https://tsutsuhiro.github.io/noyaku-rules-lod/" ;
     void:vocabulary <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
     prov:wasDerivedFrom <https://pesticide.maff.go.jp/> .

@@ -55,10 +55,12 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         + f'<p>URI の形は「<a href="{ABOUT_FILE}#uri">データの説明</a>」にあります。</p>'
         "<h2>4. まとめてダウンロードする</h2>"
         "<p>全件を、Turtle と N-Triples のファイルでダウンロードできます。"
+        "判定だけなら、1行ずつの表(CSV)もあります。"
         f'ファイルの一覧は「<a href="{ABOUT_FILE}#files">データの説明</a>」にあります。</p>'
         "<h2>5. SPARQL で問い合わせる</h2>"
-        "<p>ダウンロードしたファイルを RDF ストアに読み込むと、SPARQL(RDF 用の問い合わせ言語)で調べられます。"
-        f'問いとクエリの例は「<a href="{ABOUT_FILE}#query">データの説明</a>」に、'
-        f'ほかの例は <a href="{REPOSITORY}/tree/main/queries">queries</a> にあります。</p>'
+        '<p>「<a href="query.html">SPARQL で調べる</a>」の画面では、SPARQL(RDF 用の問い合わせ言語)の例を選んで、'
+        "ページの上でそのまま実行できます。ファイルを手元に用意する必要はありません。"
+        "適用表の全行を読むクエリは、ファイルをダウンロードして、手元の RDF ストアで実行してください"
+        f'(例は <a href="{REPOSITORY}/tree/main/queries">queries</a>、説明は「<a href="{ABOUT_FILE}#query">データの説明</a>」)。</p>'
     )
     return shell("使い方", body, snapshot, current=FILE_NAME)

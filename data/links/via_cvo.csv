@@ -1,0 +1,819 @@
+作物コード,適用表の作物名,CVO の URI,リンク先,リンク先の URI
+100100000000030000,河内晩柑,http://cavoc.org/cvo/ns/3/C1134,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1642
+100100000000030000,河内晩柑,http://cavoc.org/cvo/ns/3/C1134,DBpedia Japanese,http://ja.dbpedia.org/resource/河内晩柑
+100100000000030000,河内晩柑,http://cavoc.org/cvo/ns/3/C1134,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=37334
+100100000000040000,たんかん,http://cavoc.org/cvo/ns/3/C1171,DBpedia Japanese,http://ja.dbpedia.org/resource/タンカン
+100100000000040000,たんかん,http://cavoc.org/cvo/ns/3/C1171,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1008980
+100100000000050000,なつみかん,http://cavoc.org/cvo/ns/3/C1141,DBpedia Japanese,http://ja.dbpedia.org/resource/ナツミカン
+100100000000050000,なつみかん,http://cavoc.org/cvo/ns/3/C1141,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=109792
+100100000000060000,ネーブル,http://cavoc.org/cvo/ns/3/C1147,DBpedia Japanese,http://ja.dbpedia.org/resource/オレンジ
+100100000000060000,ネーブル,http://cavoc.org/cvo/ns/3/C1147,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=558545
+100100000000070000,はっさく,http://cavoc.org/cvo/ns/3/C1126,DBpedia Japanese,http://ja.dbpedia.org/resource/ハッサク
+100100000000070000,はっさく,http://cavoc.org/cvo/ns/3/C1126,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=488171
+100100000000090000,ぶんたん,http://cavoc.org/cvo/ns/3/C1136,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1642
+100100000000090000,ぶんたん,http://cavoc.org/cvo/ns/3/C1136,DBpedia Japanese,http://ja.dbpedia.org/resource/ブンタン
+100100000000090000,ぶんたん,http://cavoc.org/cvo/ns/3/C1136,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=37334
+100100000000100000,ぽんかん,http://cavoc.org/cvo/ns/3/C1144,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1646
+100100000000100000,ぽんかん,http://cavoc.org/cvo/ns/3/C1144,DBpedia Japanese,http://ja.dbpedia.org/resource/ポンカン
+100100000000100000,ぽんかん,http://cavoc.org/cvo/ns/3/C1144,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=85571
+100100000000110000,みかん,http://cavoc.org/cvo/ns/3/C9,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4568
+100100000000110000,みかん,http://cavoc.org/cvo/ns/3/C9,DBpedia Japanese,http://ja.dbpedia.org/resource/ミカン
+100100000000120000,清見,http://cavoc.org/cvo/ns/3/C1173,DBpedia Japanese,http://ja.dbpedia.org/resource/清見
+100100000000160000,きんかん,http://cavoc.org/cvo/ns/3/C1176,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3070
+100100000000160000,きんかん,http://cavoc.org/cvo/ns/3/C1176,DBpedia Japanese,http://ja.dbpedia.org/resource/キンカン
+100100000000160000,きんかん,http://cavoc.org/cvo/ns/3/C1176,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=76966
+100100000000170000,ゆず,http://cavoc.org/cvo/ns/3/C1129,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37111
+100100000000170000,ゆず,http://cavoc.org/cvo/ns/3/C1129,DBpedia Japanese,http://ja.dbpedia.org/resource/ユズ
+100100000000170000,ゆず,http://cavoc.org/cvo/ns/3/C1129,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=135197
+100100000000180000,はるみ,http://cavoc.org/cvo/ns/3/C1161,DBpedia Japanese,http://ja.dbpedia.org/resource/はるみ
+100100000000190000,かぼす,http://cavoc.org/cvo/ns/3/C1150,DBpedia Japanese,http://ja.dbpedia.org/resource/カボス
+100100000000190000,かぼす,http://cavoc.org/cvo/ns/3/C1150,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=650012
+100100000000200000,すだち,http://cavoc.org/cvo/ns/3/C1166,DBpedia Japanese,http://ja.dbpedia.org/resource/スダチ
+100100000000200000,すだち,http://cavoc.org/cvo/ns/3/C1166,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=558546
+100100000000220000,レモン,http://cavoc.org/cvo/ns/3/C1132,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1643
+100100000000220000,レモン,http://cavoc.org/cvo/ns/3/C1132,DBpedia Japanese,http://ja.dbpedia.org/resource/レモン
+100100000000220000,レモン,http://cavoc.org/cvo/ns/3/C1132,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=2708
+100200000000110000,りんご,http://cavoc.org/cvo/ns/3/C10,AGROVOC,http://aims.fao.org/aos/agrovoc/c_541
+100200000000110000,りんご,http://cavoc.org/cvo/ns/3/C10,DBpedia Japanese,http://ja.dbpedia.org/resource/リンゴ
+100200000000110000,りんご,http://cavoc.org/cvo/ns/3/C10,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=283210
+100200000000130000,マルメロ,http://cavoc.org/cvo/ns/3/C817,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2062
+100200000000130000,マルメロ,http://cavoc.org/cvo/ns/3/C817,DBpedia Japanese,http://ja.dbpedia.org/resource/マルメロ
+100200000000130000,マルメロ,http://cavoc.org/cvo/ns/3/C817,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36610
+100200000000140000,かりん,http://cavoc.org/cvo/ns/3/C816,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6335
+100200000000140000,かりん,http://cavoc.org/cvo/ns/3/C816,DBpedia Japanese,http://ja.dbpedia.org/resource/カリン
+100200000000140000,かりん,http://cavoc.org/cvo/ns/3/C816,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36622
+100200000000170000,びわ,http://cavoc.org/cvo/ns/3/C819,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2646
+100200000000170000,びわ,http://cavoc.org/cvo/ns/3/C819,DBpedia Japanese,http://ja.dbpedia.org/resource/ビワ
+100200000000170000,びわ,http://cavoc.org/cvo/ns/3/C819,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32224
+100201000000000000,なし,http://cavoc.org/cvo/ns/3/C833,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5645
+100201000000000000,なし,http://cavoc.org/cvo/ns/3/C833,DBpedia Japanese,http://ja.dbpedia.org/resource/ナシ
+100201000000000000,なし,http://cavoc.org/cvo/ns/3/C833,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=23211
+100201000000000000,なし,http://cavoc.org/cvo/ns/3/C833,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=309349
+100201000000000000,なし,http://cavoc.org/cvo/ns/3/C833,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3767
+100300000000040000,おうとう,http://cavoc.org/cvo/ns/3/C825,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6281
+100300000000040000,おうとう,http://cavoc.org/cvo/ns/3/C825,DBpedia Japanese,http://ja.dbpedia.org/resource/オウトウ
+100300000000040000,おうとう,http://cavoc.org/cvo/ns/3/C825,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=42229
+100301000000120000,もも,http://cavoc.org/cvo/ns/3/C829,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6289
+100301000000120000,もも,http://cavoc.org/cvo/ns/3/C829,DBpedia Japanese,http://ja.dbpedia.org/resource/モモ
+100301000000120000,もも,http://cavoc.org/cvo/ns/3/C829,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3760
+100301000000160000,ネクタリン,http://cavoc.org/cvo/ns/3/C828,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5100
+100301000000160000,ネクタリン,http://cavoc.org/cvo/ns/3/C828,DBpedia Japanese,http://ja.dbpedia.org/resource/ネクタリン
+100301000000160000,ネクタリン,http://cavoc.org/cvo/ns/3/C828,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3760
+100302000000010000,あんず,http://cavoc.org/cvo/ns/3/C824,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6280
+100302000000010000,あんず,http://cavoc.org/cvo/ns/3/C824,DBpedia Japanese,http://ja.dbpedia.org/resource/アンズ
+100302000000010000,あんず,http://cavoc.org/cvo/ns/3/C824,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36596
+100302000000030000,うめ,http://cavoc.org/cvo/ns/3/C827,DBpedia Japanese,http://ja.dbpedia.org/resource/ウメ
+100302000000030000,うめ,http://cavoc.org/cvo/ns/3/C827,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=102107
+100302000000080000,すもも,http://cavoc.org/cvo/ns/3/C831,AGROVOC,http://aims.fao.org/aos/agrovoc/c_24364
+100302000000080000,すもも,http://cavoc.org/cvo/ns/3/C831,DBpedia Japanese,http://ja.dbpedia.org/resource/スモモ
+100302000000080000,すもも,http://cavoc.org/cvo/ns/3/C831,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3758
+100302000000080000,すもも,http://cavoc.org/cvo/ns/3/C831,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=88123
+100400000000100000,ぶどう,http://cavoc.org/cvo/ns/3/C950,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8283
+100400000000100000,ぶどう,http://cavoc.org/cvo/ns/3/C950,DBpedia Japanese,http://ja.dbpedia.org/resource/ブドウ
+100401000000010000,ブルーベリー,http://cavoc.org/cvo/ns/3/C692,AGROVOC,http://aims.fao.org/aos/agrovoc/c_974
+100401000000010000,ブルーベリー,http://cavoc.org/cvo/ns/3/C692,DBpedia Japanese,http://ja.dbpedia.org/resource/ブルーベリー
+100401000000030000,ハスカップ,http://cavoc.org/cvo/ns/3/C597,DBpedia Japanese,http://ja.dbpedia.org/resource/ハスカップ
+100401000000030000,ハスカップ,http://cavoc.org/cvo/ns/3/C597,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=134520
+100401000000040000,すぐり,http://cavoc.org/cvo/ns/3/C604,DBpedia Japanese,http://ja.dbpedia.org/resource/スグリ
+100401000000060000,ふさすぐり,http://cavoc.org/cvo/ns/3/C603,DBpedia Japanese,http://ja.dbpedia.org/resource/フサスグリ
+100401000000070000,食用桑(果実),http://cavoc.org/cvo/ns/3/C494,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4948
+100401000000070000,食用桑(果実),http://cavoc.org/cvo/ns/3/C494,DBpedia Japanese,http://ja.dbpedia.org/resource/クワ
+100401000000080000,ラズベリー,http://cavoc.org/cvo/ns/3/C811,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6687
+100401000000080000,ラズベリー,http://cavoc.org/cvo/ns/3/C811,DBpedia Japanese,http://ja.dbpedia.org/resource/ラズベリー
+100401000000080000,ラズベリー,http://cavoc.org/cvo/ns/3/C811,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32247
+100401000000090000,アロニア,http://cavoc.org/cvo/ns/3/C815,AGROVOC,http://aims.fao.org/aos/agrovoc/c_23895
+100401000000090000,アロニア,http://cavoc.org/cvo/ns/3/C815,DBpedia Japanese,http://ja.dbpedia.org/resource/アロニア
+100401000000090000,アロニア,http://cavoc.org/cvo/ns/3/C815,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=23199
+100401000000100000,やまもも,http://cavoc.org/cvo/ns/3/C1217,DBpedia Japanese,http://ja.dbpedia.org/resource/ヤマモモ
+100401000000100000,やまもも,http://cavoc.org/cvo/ns/3/C1217,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=262757
+109900000000030000,パイナップル,http://cavoc.org/cvo/ns/3/C780,AGROVOC,http://aims.fao.org/aos/agrovoc/c_386
+109900000000030000,パイナップル,http://cavoc.org/cvo/ns/3/C780,DBpedia Japanese,http://ja.dbpedia.org/resource/パイナップル
+109900000000030000,パイナップル,http://cavoc.org/cvo/ns/3/C780,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4615
+109900000000060000,マンゴー,http://cavoc.org/cvo/ns/3/C363,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4575
+109900000000060000,マンゴー,http://cavoc.org/cvo/ns/3/C363,DBpedia Japanese,http://ja.dbpedia.org/resource/マンゴー
+109900000000060000,マンゴー,http://cavoc.org/cvo/ns/3/C363,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=29780
+109900000000070000,あけび(果実),http://cavoc.org/cvo/ns/3/C27,AGROVOC,http://aims.fao.org/aos/agrovoc/c_33276
+109900000000070000,あけび(果実),http://cavoc.org/cvo/ns/3/C27,DBpedia Japanese,http://ja.dbpedia.org/resource/アケビ
+109900000000070000,あけび(果実),http://cavoc.org/cvo/ns/3/C27,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13331
+109900000000070000,あけび(果実),http://cavoc.org/cvo/ns/3/C27,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=155132
+109900000000080000,オリーブ,http://cavoc.org/cvo/ns/3/C1191,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5339
+109900000000080000,オリーブ,http://cavoc.org/cvo/ns/3/C1191,DBpedia Japanese,http://ja.dbpedia.org/resource/オリーブ
+109900000000080000,オリーブ,http://cavoc.org/cvo/ns/3/C1191,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4146
+109900000000090000,チェリモヤ,http://cavoc.org/cvo/ns/3/C841,AGROVOC,http://aims.fao.org/aos/agrovoc/c_449
+109900000000090000,チェリモヤ,http://cavoc.org/cvo/ns/3/C841,DBpedia Japanese,http://ja.dbpedia.org/resource/チェリモヤ
+109900000000090000,チェリモヤ,http://cavoc.org/cvo/ns/3/C841,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49314
+109900000000100000,アテモヤ,http://cavoc.org/cvo/ns/3/C840,DBpedia Japanese,http://ja.dbpedia.org/resource/アテモヤ
+109900000000100000,アテモヤ,http://cavoc.org/cvo/ns/3/C840,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=169284
+109900000000130000,パッションフルーツ,http://cavoc.org/cvo/ns/3/C717,AGROVOC,http://aims.fao.org/aos/agrovoc/c_13127
+109900000000130000,パッションフルーツ,http://cavoc.org/cvo/ns/3/C717,DBpedia Japanese,http://ja.dbpedia.org/resource/パッションフルーツ
+109900000000130000,パッションフルーツ,http://cavoc.org/cvo/ns/3/C717,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=78168
+109900000000150000,さんしょう(果実),http://cavoc.org/cvo/ns/3/C1178,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8503
+109900000000150000,さんしょう(果実),http://cavoc.org/cvo/ns/3/C1178,DBpedia Japanese,http://ja.dbpedia.org/resource/サンショウ
+109900000000150000,さんしょう(果実),http://cavoc.org/cvo/ns/3/C1178,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=354529
+109900000000160000,さるなし,http://cavoc.org/cvo/ns/3/C1036,DBpedia Japanese,http://ja.dbpedia.org/resource/サルナシ
+109900000000160000,さるなし,http://cavoc.org/cvo/ns/3/C1036,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=64478
+109900000000180000,アセロラ,http://cavoc.org/cvo/ns/3/C471,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4545
+109900000000180000,アセロラ,http://cavoc.org/cvo/ns/3/C471,DBpedia Japanese,http://ja.dbpedia.org/resource/アセロラ
+109900000000180000,アセロラ,http://cavoc.org/cvo/ns/3/C471,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=71611
+109900000000210000,バナナ,http://cavoc.org/cvo/ns/3/C781,AGROVOC,http://aims.fao.org/aos/agrovoc/c_12705
+109900000000210000,バナナ,http://cavoc.org/cvo/ns/3/C781,DBpedia Japanese,http://ja.dbpedia.org/resource/バナナ
+109900000000210000,バナナ,http://cavoc.org/cvo/ns/3/C781,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=214697
+109900000000220000,グアバ(果実),http://cavoc.org/cvo/ns/3/C1025,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6315
+109900000000220000,グアバ(果実),http://cavoc.org/cvo/ns/3/C1025,DBpedia Japanese,http://ja.dbpedia.org/resource/グアバ
+109900000000220000,グアバ(果実),http://cavoc.org/cvo/ns/3/C1025,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=120290
+109900000000230000,はまなす(果実),http://cavoc.org/cvo/ns/3/C802,DBpedia Japanese,http://ja.dbpedia.org/resource/ハマナス
+109900000000230000,はまなす(果実),http://cavoc.org/cvo/ns/3/C802,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=74645
+109900000000240000,食用つばき(種子),http://cavoc.org/cvo/ns/3/C705,DBpedia Japanese,http://ja.dbpedia.org/resource/ツバキ
+109900000000260000,レイシ,http://cavoc.org/cvo/ns/3/C1182,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4384
+109900000000260000,レイシ,http://cavoc.org/cvo/ns/3/C1182,DBpedia Japanese,http://ja.dbpedia.org/resource/レイシ
+109900000000260000,レイシ,http://cavoc.org/cvo/ns/3/C1182,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=151069
+109900000000270000,なつめ,http://cavoc.org/cvo/ns/3/C487,DBpedia Japanese,http://ja.dbpedia.org/resource/ナツメ
+109900000000270000,なつめ,http://cavoc.org/cvo/ns/3/C487,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=326968
+109900000000280000,いちじく,http://cavoc.org/cvo/ns/3/C496,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2886
+109900000000280000,いちじく,http://cavoc.org/cvo/ns/3/C496,DBpedia Japanese,http://ja.dbpedia.org/resource/イチジク
+109900000000280000,いちじく,http://cavoc.org/cvo/ns/3/C496,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3494
+109900000000290000,かき,http://cavoc.org/cvo/ns/3/C373,AGROVOC,http://aims.fao.org/aos/agrovoc/c_11934
+109900000000290000,かき,http://cavoc.org/cvo/ns/3/C373,DBpedia Japanese,http://ja.dbpedia.org/resource/カキノキ
+109900000000290000,かき,http://cavoc.org/cvo/ns/3/C373,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35925
+109900000000300000,キウイフルーツ,http://cavoc.org/cvo/ns/3/C1037,AGROVOC,http://aims.fao.org/aos/agrovoc/c_108
+109900000000300000,キウイフルーツ,http://cavoc.org/cvo/ns/3/C1037,DBpedia Japanese,http://ja.dbpedia.org/resource/キウイフルーツ
+109900000000300000,キウイフルーツ,http://cavoc.org/cvo/ns/3/C1037,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3625
+109900000000300000,キウイフルーツ,http://cavoc.org/cvo/ns/3/C1037,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3627
+109900000000310000,くり,http://cavoc.org/cvo/ns/3/C1029,AGROVOC,http://aims.fao.org/aos/agrovoc/c_26433
+109900000000310000,くり,http://cavoc.org/cvo/ns/3/C1029,DBpedia Japanese,http://ja.dbpedia.org/resource/クリ
+109900000000310000,くり,http://cavoc.org/cvo/ns/3/C1029,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=103480
+109900000000310000,くり,http://cavoc.org/cvo/ns/3/C1029,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=60419
+109900000000320000,くるみ,http://cavoc.org/cvo/ns/3/C486,DBpedia Japanese,http://ja.dbpedia.org/resource/クルミ
+109900000000330000,アボカド,http://cavoc.org/cvo/ns/3/C480,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5723
+109900000000330000,アボカド,http://cavoc.org/cvo/ns/3/C480,DBpedia Japanese,http://ja.dbpedia.org/resource/アボカド
+109900000000330000,アボカド,http://cavoc.org/cvo/ns/3/C480,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3435
+150100000000020000,こんにゃく,http://cavoc.org/cvo/ns/3/C513,AGROVOC,http://aims.fao.org/aos/agrovoc/c_357
+150100000000020000,こんにゃく,http://cavoc.org/cvo/ns/3/C513,DBpedia Japanese,http://ja.dbpedia.org/resource/コンニャク
+150100000000020000,こんにゃく,http://cavoc.org/cvo/ns/3/C513,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=78372
+150100000000030000,さといも,http://cavoc.org/cvo/ns/3/C515,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1765
+150100000000030000,さといも,http://cavoc.org/cvo/ns/3/C515,DBpedia Japanese,http://ja.dbpedia.org/resource/サトイモ
+150100000000030000,さといも,http://cavoc.org/cvo/ns/3/C515,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4460
+150100000000050000,やまのいも,http://cavoc.org/cvo/ns/3/C1196,DBpedia Japanese,http://ja.dbpedia.org/resource/ヤマノイモ
+150100000000050000,やまのいも,http://cavoc.org/cvo/ns/3/C1196,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4673
+150100000000050000,やまのいも,http://cavoc.org/cvo/ns/3/C1196,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=55571
+150100000000050000,やまのいも,http://cavoc.org/cvo/ns/3/C1196,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=55575
+150100000000060000,みずいも,http://cavoc.org/cvo/ns/3/C521,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1765
+150100000000060000,みずいも,http://cavoc.org/cvo/ns/3/C521,DBpedia Japanese,http://ja.dbpedia.org/resource/ミズイモ
+150100000000060000,みずいも,http://cavoc.org/cvo/ns/3/C521,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4460
+150200000000010000,かのこそう,http://cavoc.org/cvo/ns/3/C369,DBpedia Japanese,http://ja.dbpedia.org/resource/カノコソウ
+150200000000010000,かのこそう,http://cavoc.org/cvo/ns/3/C369,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=105907
+150200000000020000,かぶ,http://cavoc.org/cvo/ns/3/C168,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1062
+150200000000020000,かぶ,http://cavoc.org/cvo/ns/3/C168,DBpedia Japanese,http://ja.dbpedia.org/resource/カブ
+150200000000020000,かぶ,http://cavoc.org/cvo/ns/3/C168,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51350
+150200000000040000,ごぼう,http://cavoc.org/cvo/ns/3/C378,DBpedia Japanese,http://ja.dbpedia.org/resource/ゴボウ
+150200000000040000,ごぼう,http://cavoc.org/cvo/ns/3/C378,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4217
+150200000000050000,しょうが,http://cavoc.org/cvo/ns/3/C591,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8521
+150200000000050000,しょうが,http://cavoc.org/cvo/ns/3/C591,DBpedia Japanese,http://ja.dbpedia.org/resource/ショウガ
+150200000000050000,しょうが,http://cavoc.org/cvo/ns/3/C591,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=94328
+150200000000060000,葉しょうが,http://cavoc.org/cvo/ns/3/C595,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8521
+150200000000060000,葉しょうが,http://cavoc.org/cvo/ns/3/C595,DBpedia Japanese,http://ja.dbpedia.org/resource/ショウガ
+150200000000060000,葉しょうが,http://cavoc.org/cvo/ns/3/C595,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=94328
+150200000000070000,だいこん,http://cavoc.org/cvo/ns/3/C214,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6455
+150200000000070000,だいこん,http://cavoc.org/cvo/ns/3/C214,DBpedia Japanese,http://ja.dbpedia.org/resource/ダイコン
+150200000000070000,だいこん,http://cavoc.org/cvo/ns/3/C214,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41679
+150200000000080000,チコリ(根株),http://cavoc.org/cvo/ns/3/C414,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9786
+150200000000080000,チコリ(根株),http://cavoc.org/cvo/ns/3/C414,DBpedia Japanese,http://ja.dbpedia.org/resource/チコリ
+150200000000080000,チコリ(根株),http://cavoc.org/cvo/ns/3/C414,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13427
+150200000000090000,てんさい,http://cavoc.org/cvo/ns/3/C13,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7499
+150200000000090000,てんさい,http://cavoc.org/cvo/ns/3/C13,DBpedia Japanese,http://ja.dbpedia.org/resource/テンサイ
+150200000000090000,てんさい,http://cavoc.org/cvo/ns/3/C13,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3555
+150200000000100000,にんじん,http://cavoc.org/cvo/ns/3/C648,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2132
+150200000000100000,にんじん,http://cavoc.org/cvo/ns/3/C648,DBpedia Japanese,http://ja.dbpedia.org/resource/ニンジン
+150200000000100000,にんじん,http://cavoc.org/cvo/ns/3/C648,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4039
+150200000000110000,にんじん(葉),http://cavoc.org/cvo/ns/3/C650,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2132
+150200000000110000,にんじん(葉),http://cavoc.org/cvo/ns/3/C650,DBpedia Japanese,http://ja.dbpedia.org/resource/ニンジン
+150200000000110000,にんじん(葉),http://cavoc.org/cvo/ns/3/C650,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4039
+150200000000120000,はつかだいこん,http://cavoc.org/cvo/ns/3/C218,DBpedia Japanese,http://ja.dbpedia.org/resource/ハツカダイコン
+150200000000120000,はつかだいこん,http://cavoc.org/cvo/ns/3/C218,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=240228
+150200000000130000,もりあざみ,http://cavoc.org/cvo/ns/3/C417,DBpedia Japanese,http://ja.dbpedia.org/resource/モリアザミ
+150200000000150000,わさびだいこん,http://cavoc.org/cvo/ns/3/C33,AGROVOC,http://aims.fao.org/aos/agrovoc/c_621
+150200000000150000,わさびだいこん,http://cavoc.org/cvo/ns/3/C33,DBpedia Japanese,http://ja.dbpedia.org/resource/ワサビダイコン
+150200000000150000,わさびだいこん,http://cavoc.org/cvo/ns/3/C33,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3704
+150200000000160000,うこん,http://cavoc.org/cvo/ns/3/C583,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2034
+150200000000160000,うこん,http://cavoc.org/cvo/ns/3/C583,DBpedia Japanese,http://ja.dbpedia.org/resource/ウコン
+150200000000160000,うこん,http://cavoc.org/cvo/ns/3/C583,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=136209
+150301000000010000,たまねぎ,http://cavoc.org/cvo/ns/3/C1223,AGROVOC,http://aims.fao.org/aos/agrovoc/c_281
+150301000000010000,たまねぎ,http://cavoc.org/cvo/ns/3/C1223,DBpedia Japanese,http://ja.dbpedia.org/resource/タマネギ
+150301000000010000,たまねぎ,http://cavoc.org/cvo/ns/3/C1223,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4679
+150301000000020000,葉たまねぎ,http://cavoc.org/cvo/ns/3/C1224,AGROVOC,http://aims.fao.org/aos/agrovoc/c_281
+150301000000020000,葉たまねぎ,http://cavoc.org/cvo/ns/3/C1224,DBpedia Japanese,http://ja.dbpedia.org/resource/タマネギ
+150301000000020000,葉たまねぎ,http://cavoc.org/cvo/ns/3/C1224,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4679
+150301000000040000,にんにく,http://cavoc.org/cvo/ns/3/C1237,AGROVOC,http://aims.fao.org/aos/agrovoc/c_290
+150301000000040000,にんにく,http://cavoc.org/cvo/ns/3/C1237,DBpedia Japanese,http://ja.dbpedia.org/resource/ニンニク
+150301000000040000,にんにく,http://cavoc.org/cvo/ns/3/C1237,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4682
+150301000000050000,葉にんにく,http://cavoc.org/cvo/ns/3/C1238,AGROVOC,http://aims.fao.org/aos/agrovoc/c_290
+150301000000050000,葉にんにく,http://cavoc.org/cvo/ns/3/C1238,DBpedia Japanese,http://ja.dbpedia.org/resource/ニンニク
+150301000000050000,葉にんにく,http://cavoc.org/cvo/ns/3/C1238,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4682
+150301000000060000,らっきょう,http://cavoc.org/cvo/ns/3/C1226,AGROVOC,http://aims.fao.org/aos/agrovoc/c_282
+150301000000060000,らっきょう,http://cavoc.org/cvo/ns/3/C1226,DBpedia Japanese,http://ja.dbpedia.org/resource/ラッキョウ
+150301000000060000,らっきょう,http://cavoc.org/cvo/ns/3/C1226,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=130426
+150302000000010000,あさつき,http://cavoc.org/cvo/ns/3/C1239,AGROVOC,http://aims.fao.org/aos/agrovoc/c_284
+150302000000010000,あさつき,http://cavoc.org/cvo/ns/3/C1239,DBpedia Japanese,http://ja.dbpedia.org/resource/アサツキ
+150302000000010000,あさつき,http://cavoc.org/cvo/ns/3/C1239,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=74900
+150302000000020000,ぎょうじゃにんにく,http://cavoc.org/cvo/ns/3/C1244,DBpedia Japanese,http://ja.dbpedia.org/resource/ギョウジャニンニク
+150302000000020000,ぎょうじゃにんにく,http://cavoc.org/cvo/ns/3/C1244,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=88845
+150302000000040000,にら,http://cavoc.org/cvo/ns/3/C1243,AGROVOC,http://aims.fao.org/aos/agrovoc/c_292
+150302000000040000,にら,http://cavoc.org/cvo/ns/3/C1243,DBpedia Japanese,http://ja.dbpedia.org/resource/ニラ
+150302000000040000,にら,http://cavoc.org/cvo/ns/3/C1243,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4683
+150302000000050000,にら(花茎),http://cavoc.org/cvo/ns/3/C1242,AGROVOC,http://aims.fao.org/aos/agrovoc/c_292
+150302000000050000,にら(花茎),http://cavoc.org/cvo/ns/3/C1242,DBpedia Japanese,http://ja.dbpedia.org/resource/ニラ
+150302000000050000,にら(花茎),http://cavoc.org/cvo/ns/3/C1242,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4683
+150302000000060000,ねぎ,http://cavoc.org/cvo/ns/3/C8,AGROVOC,http://aims.fao.org/aos/agrovoc/c_283
+150302000000060000,ねぎ,http://cavoc.org/cvo/ns/3/C8,DBpedia Japanese,http://ja.dbpedia.org/resource/ネギ
+150302000000060000,ねぎ,http://cavoc.org/cvo/ns/3/C8,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35875
+150302000000070000,わけぎ,http://cavoc.org/cvo/ns/3/C1245,DBpedia Japanese,http://ja.dbpedia.org/resource/ワケギ
+150302000000070000,わけぎ,http://cavoc.org/cvo/ns/3/C1245,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=88846
+150401000000010000,あずき,http://cavoc.org/cvo/ns/3/C1108,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8231
+150401000000010000,あずき,http://cavoc.org/cvo/ns/3/C1108,DBpedia Japanese,http://ja.dbpedia.org/resource/アズキ
+150401000000010000,あずき,http://cavoc.org/cvo/ns/3/C1108,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3914
+150401000000020000,いんげんまめ,http://cavoc.org/cvo/ns/3/C1076,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5767
+150401000000020000,いんげんまめ,http://cavoc.org/cvo/ns/3/C1076,DBpedia Japanese,http://ja.dbpedia.org/resource/インゲンマメ
+150401000000020000,いんげんまめ,http://cavoc.org/cvo/ns/3/C1076,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3885
+150401000000030000,えんどうまめ,http://cavoc.org/cvo/ns/3/C1083,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4098
+150401000000030000,えんどうまめ,http://cavoc.org/cvo/ns/3/C1083,DBpedia Japanese,http://ja.dbpedia.org/resource/エンドウマメ
+150401000000030000,えんどうまめ,http://cavoc.org/cvo/ns/3/C1083,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3888
+150401000000040000,そらまめ,http://cavoc.org/cvo/ns/3/C1105,AGROVOC,http://aims.fao.org/aos/agrovoc/c_10722
+150401000000040000,そらまめ,http://cavoc.org/cvo/ns/3/C1105,DBpedia Japanese,http://ja.dbpedia.org/resource/ソラマメ
+150401000000040000,そらまめ,http://cavoc.org/cvo/ns/3/C1105,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3906
+150401000000050000,だいず,http://cavoc.org/cvo/ns/3/C3,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3301
+150401000000050000,だいず,http://cavoc.org/cvo/ns/3/C3,DBpedia Japanese,http://ja.dbpedia.org/resource/ダイズ
+150401000000050000,だいず,http://cavoc.org/cvo/ns/3/C3,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3847
+150401000000060000,ふじまめ,http://cavoc.org/cvo/ns/3/C1062,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4125
+150401000000060000,ふじまめ,http://cavoc.org/cvo/ns/3/C1062,DBpedia Japanese,http://ja.dbpedia.org/resource/フジマメ
+150401000000060000,ふじまめ,http://cavoc.org/cvo/ns/3/C1062,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35936
+150401000000070000,べにばないんげん,http://cavoc.org/cvo/ns/3/C1070,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5765
+150401000000070000,べにばないんげん,http://cavoc.org/cvo/ns/3/C1070,DBpedia Japanese,http://ja.dbpedia.org/resource/ベニバナインゲン
+150401000000070000,べにばないんげん,http://cavoc.org/cvo/ns/3/C1070,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3886
+150401000000080000,らっかせい,http://cavoc.org/cvo/ns/3/C1042,AGROVOC,http://aims.fao.org/aos/agrovoc/c_572
+150401000000080000,らっかせい,http://cavoc.org/cvo/ns/3/C1042,DBpedia Japanese,http://ja.dbpedia.org/resource/ラッカセイ
+150401000000080000,らっかせい,http://cavoc.org/cvo/ns/3/C1042,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3818
+150402000000010000,えだまめ,http://cavoc.org/cvo/ns/3/C1052,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3301
+150402000000010000,えだまめ,http://cavoc.org/cvo/ns/3/C1052,DBpedia Japanese,http://ja.dbpedia.org/resource/エダマメ
+150402000000010000,えだまめ,http://cavoc.org/cvo/ns/3/C1052,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3847
+150402000000020000,さやいんげん,http://cavoc.org/cvo/ns/3/C1075,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5767
+150402000000020000,さやいんげん,http://cavoc.org/cvo/ns/3/C1075,DBpedia Japanese,http://ja.dbpedia.org/resource/サヤインゲン
+150402000000020000,さやいんげん,http://cavoc.org/cvo/ns/3/C1075,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3885
+150402000000030000,さやえんどう,http://cavoc.org/cvo/ns/3/C1085,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4098
+150402000000030000,さやえんどう,http://cavoc.org/cvo/ns/3/C1085,DBpedia Japanese,http://ja.dbpedia.org/resource/サヤエンドウ
+150402000000030000,さやえんどう,http://cavoc.org/cvo/ns/3/C1085,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3888
+150402000000040000,実えんどう,http://cavoc.org/cvo/ns/3/C1090,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4098
+150402000000040000,実えんどう,http://cavoc.org/cvo/ns/3/C1090,DBpedia Japanese,http://ja.dbpedia.org/resource/エンドウマメ
+150402000000040000,実えんどう,http://cavoc.org/cvo/ns/3/C1090,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3888
+150402000000050000,未成熟ささげ,http://cavoc.org/cvo/ns/3/C1118,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8247
+150402000000050000,未成熟ささげ,http://cavoc.org/cvo/ns/3/C1118,DBpedia Japanese,http://ja.dbpedia.org/resource/ササゲ
+150402000000050000,未成熟ささげ,http://cavoc.org/cvo/ns/3/C1118,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3917
+150402000000070000,未成熟ふじまめ,http://cavoc.org/cvo/ns/3/C1063,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4125
+150402000000070000,未成熟ふじまめ,http://cavoc.org/cvo/ns/3/C1063,DBpedia Japanese,http://ja.dbpedia.org/resource/フジマメ
+150402000000070000,未成熟ふじまめ,http://cavoc.org/cvo/ns/3/C1063,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35936
+150501000000010000,きゅうり,http://cavoc.org/cvo/ns/3/C341,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2004
+150501000000010000,きゅうり,http://cavoc.org/cvo/ns/3/C341,DBpedia Japanese,http://ja.dbpedia.org/resource/キュウリ
+150501000000010000,きゅうり,http://cavoc.org/cvo/ns/3/C341,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3659
+150501000000020000,きゅうり(花),http://cavoc.org/cvo/ns/3/C344,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2004
+150501000000020000,きゅうり(花),http://cavoc.org/cvo/ns/3/C344,DBpedia Japanese,http://ja.dbpedia.org/resource/キュウリ
+150501000000020000,きゅうり(花),http://cavoc.org/cvo/ns/3/C344,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3659
+150501000000040000,しろうり,http://cavoc.org/cvo/ns/3/C332,DBpedia Japanese,http://ja.dbpedia.org/resource/シロウリ
+150501000000040000,しろうり,http://cavoc.org/cvo/ns/3/C332,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3657
+150501000000050000,ズッキーニ,http://cavoc.org/cvo/ns/3/C351,AGROVOC,http://aims.fao.org/aos/agrovoc/c_12414
+150501000000050000,ズッキーニ,http://cavoc.org/cvo/ns/3/C351,DBpedia Japanese,http://ja.dbpedia.org/resource/ズッキーニ
+150501000000050000,ズッキーニ,http://cavoc.org/cvo/ns/3/C351,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3665
+150501000000070000,とうがん,http://cavoc.org/cvo/ns/3/C308,AGROVOC,http://aims.fao.org/aos/agrovoc/c_876
+150501000000070000,とうがん,http://cavoc.org/cvo/ns/3/C308,DBpedia Japanese,http://ja.dbpedia.org/resource/トウガン
+150501000000070000,とうがん,http://cavoc.org/cvo/ns/3/C308,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=102211
+150501000000080000,にがうり,http://cavoc.org/cvo/ns/3/C360,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4903
+150501000000080000,にがうり,http://cavoc.org/cvo/ns/3/C360,DBpedia Japanese,http://ja.dbpedia.org/resource/ニガウリ
+150501000000080000,にがうり,http://cavoc.org/cvo/ns/3/C360,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3673
+150501000000090000,はやとうり,http://cavoc.org/cvo/ns/3/C361,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6920
+150501000000090000,はやとうり,http://cavoc.org/cvo/ns/3/C361,DBpedia Japanese,http://ja.dbpedia.org/resource/ハヤトウリ
+150501000000090000,はやとうり,http://cavoc.org/cvo/ns/3/C361,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=184140
+150501000000100000,ゆうがお,http://cavoc.org/cvo/ns/3/C357,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4154
+150501000000100000,ゆうがお,http://cavoc.org/cvo/ns/3/C357,DBpedia Japanese,http://ja.dbpedia.org/resource/ユウガオ
+150502000000010000,かぼちゃ,http://cavoc.org/cvo/ns/3/C354,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37735
+150502000000010000,かぼちゃ,http://cavoc.org/cvo/ns/3/C354,DBpedia Japanese,http://ja.dbpedia.org/resource/カボチャ
+150502000000020000,すいか,http://cavoc.org/cvo/ns/3/C309,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1636
+150502000000020000,すいか,http://cavoc.org/cvo/ns/3/C309,DBpedia Japanese,http://ja.dbpedia.org/resource/スイカ
+150502000000020000,すいか,http://cavoc.org/cvo/ns/3/C309,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3654
+150502000000040000,まくわうり,http://cavoc.org/cvo/ns/3/C336,DBpedia Japanese,http://ja.dbpedia.org/resource/マクワウリ
+150502000000040000,まくわうり,http://cavoc.org/cvo/ns/3/C336,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1194695
+150502000000050000,メロン,http://cavoc.org/cvo/ns/3/C312,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2003
+150502000000050000,メロン,http://cavoc.org/cvo/ns/3/C312,DBpedia Japanese,http://ja.dbpedia.org/resource/メロン
+150502000000050000,メロン,http://cavoc.org/cvo/ns/3/C312,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3656
+150600000000020000,トマト,http://cavoc.org/cvo/ns/3/C6,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4475
+150600000000020000,トマト,http://cavoc.org/cvo/ns/3/C6,DBpedia Japanese,http://ja.dbpedia.org/resource/トマト
+150600000000020000,トマト,http://cavoc.org/cvo/ns/3/C6,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4081
+150600000000030000,ミニトマト,http://cavoc.org/cvo/ns/3/C757,AGROVOC,http://aims.fao.org/aos/agrovoc/c_36700
+150600000000030000,ミニトマト,http://cavoc.org/cvo/ns/3/C757,DBpedia Japanese,http://ja.dbpedia.org/resource/ミニトマト
+150600000000030000,ミニトマト,http://cavoc.org/cvo/ns/3/C757,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4081
+150600000000040000,なす,http://cavoc.org/cvo/ns/3/C758,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8998
+150600000000040000,なす,http://cavoc.org/cvo/ns/3/C758,DBpedia Japanese,http://ja.dbpedia.org/resource/ナス
+150600000000040000,なす,http://cavoc.org/cvo/ns/3/C758,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4111
+150601000000010000,ピーマン,http://cavoc.org/cvo/ns/3/C737,AGROVOC,http://aims.fao.org/aos/agrovoc/c_14727
+150601000000010000,ピーマン,http://cavoc.org/cvo/ns/3/C737,DBpedia Japanese,http://ja.dbpedia.org/resource/ピーマン
+150601000000010000,ピーマン,http://cavoc.org/cvo/ns/3/C737,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072
+150601010000010000,甘長とうがらし,http://cavoc.org/cvo/ns/3/C721,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1288
+150601010000010000,甘長とうがらし,http://cavoc.org/cvo/ns/3/C721,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072
+150601010000020000,ししとう,http://cavoc.org/cvo/ns/3/C730,AGROVOC,http://aims.fao.org/aos/agrovoc/c_14727
+150601010000020000,ししとう,http://cavoc.org/cvo/ns/3/C730,DBpedia Japanese,http://ja.dbpedia.org/resource/シシトウ
+150601010000020000,ししとう,http://cavoc.org/cvo/ns/3/C730,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072
+150601010000030000,とうがらし,http://cavoc.org/cvo/ns/3/C732,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1288
+150601010000030000,とうがらし,http://cavoc.org/cvo/ns/3/C732,DBpedia Japanese,http://ja.dbpedia.org/resource/トウガラシ
+150601010000030000,とうがらし,http://cavoc.org/cvo/ns/3/C732,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072
+150601010000040000,ハバネロ,http://cavoc.org/cvo/ns/3/C741,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1290
+150601010000040000,ハバネロ,http://cavoc.org/cvo/ns/3/C741,DBpedia Japanese,http://ja.dbpedia.org/resource/ハバネロ
+150601010000040000,ハバネロ,http://cavoc.org/cvo/ns/3/C741,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=80379
+150701000000010000,カリフラワー,http://cavoc.org/cvo/ns/3/C81,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9403
+150701000000010000,カリフラワー,http://cavoc.org/cvo/ns/3/C81,DBpedia Japanese,http://ja.dbpedia.org/resource/カリフラワー
+150701000000010000,カリフラワー,http://cavoc.org/cvo/ns/3/C81,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3715
+150701000000020000,茎ブロッコリー,http://cavoc.org/cvo/ns/3/C90,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36774
+150701000000030000,ブロッコリー,http://cavoc.org/cvo/ns/3/C92,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9407
+150701000000030000,ブロッコリー,http://cavoc.org/cvo/ns/3/C92,DBpedia Japanese,http://ja.dbpedia.org/resource/ブロッコリー
+150701000000030000,ブロッコリー,http://cavoc.org/cvo/ns/3/C92,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=36774
+150702000000010000,ザーサイ,http://cavoc.org/cvo/ns/3/C43,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1064
+150702000000010000,ザーサイ,http://cavoc.org/cvo/ns/3/C43,DBpedia Japanese,http://ja.dbpedia.org/resource/ザーサイ
+150702000000010000,ザーサイ,http://cavoc.org/cvo/ns/3/C43,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3707
+150800000000010000,うこぎ,http://cavoc.org/cvo/ns/3/C302,DBpedia Japanese,http://ja.dbpedia.org/resource/ウコギ
+150800000000010000,うこぎ,http://cavoc.org/cvo/ns/3/C302,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=257409
+150800000000020000,エンサイ,http://cavoc.org/cvo/ns/3/C873,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3936
+150800000000020000,エンサイ,http://cavoc.org/cvo/ns/3/C873,DBpedia Japanese,http://ja.dbpedia.org/resource/エンサイ
+150800000000020000,エンサイ,http://cavoc.org/cvo/ns/3/C873,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=89636
+150800000000040000,きゅうり(葉),http://cavoc.org/cvo/ns/3/C343,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2004
+150800000000040000,きゅうり(葉),http://cavoc.org/cvo/ns/3/C343,DBpedia Japanese,http://ja.dbpedia.org/resource/キュウリ
+150800000000040000,きゅうり(葉),http://cavoc.org/cvo/ns/3/C343,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3659
+150800000000050000,つるな,http://cavoc.org/cvo/ns/3/C711,DBpedia Japanese,http://ja.dbpedia.org/resource/ツルナ
+150800000000050000,つるな,http://cavoc.org/cvo/ns/3/C711,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=45318
+150800000000060000,つるむらさき,http://cavoc.org/cvo/ns/3/C713,AGROVOC,http://aims.fao.org/aos/agrovoc/c_834
+150800000000060000,つるむらさき,http://cavoc.org/cvo/ns/3/C713,DBpedia Japanese,http://ja.dbpedia.org/resource/ツルムラサキ
+150800000000060000,つるむらさき,http://cavoc.org/cvo/ns/3/C713,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3589
+150800000000070000,とうがらし(葉),http://cavoc.org/cvo/ns/3/C734,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1288
+150800000000070000,とうがらし(葉),http://cavoc.org/cvo/ns/3/C734,DBpedia Japanese,http://ja.dbpedia.org/resource/トウガラシ
+150800000000070000,とうがらし(葉),http://cavoc.org/cvo/ns/3/C734,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4072
+150800000000080000,はこべ,http://cavoc.org/cvo/ns/3/C767,DBpedia Japanese,http://ja.dbpedia.org/resource/ハコベ
+150800000000080000,はこべ,http://cavoc.org/cvo/ns/3/C767,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13274
+150800000000090000,モロヘイヤ,http://cavoc.org/cvo/ns/3/C290,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1885
+150800000000090000,モロヘイヤ,http://cavoc.org/cvo/ns/3/C290,DBpedia Japanese,http://ja.dbpedia.org/resource/モロヘイヤ
+150800000000090000,モロヘイヤ,http://cavoc.org/cvo/ns/3/C290,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=93759
+150800000000100000,やなぎたで,http://cavoc.org/cvo/ns/3/C681,DBpedia Japanese,http://ja.dbpedia.org/resource/ヤナギタデ
+150800000000100000,やなぎたで,http://cavoc.org/cvo/ns/3/C681,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=46901
+150800000000110000,ゆきのした,http://cavoc.org/cvo/ns/3/C1219,DBpedia Japanese,http://ja.dbpedia.org/resource/ユキノシタ
+150800000000110000,ゆきのした,http://cavoc.org/cvo/ns/3/C1219,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=182070
+150800000000120000,レモングラス,http://cavoc.org/cvo/ns/3/C253,AGROVOC,http://aims.fao.org/aos/agrovoc/c_35540
+150800000000120000,レモングラス,http://cavoc.org/cvo/ns/3/C253,DBpedia Japanese,http://ja.dbpedia.org/resource/レモングラス
+150800000000120000,レモングラス,http://cavoc.org/cvo/ns/3/C253,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=66014
+150801000000020000,大山そだち,http://cavoc.org/cvo/ns/3/C39,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1064
+150801000000020000,大山そだち,http://cavoc.org/cvo/ns/3/C39,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3707
+150801000000030000,からしな,http://cavoc.org/cvo/ns/3/C64,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1064
+150801000000030000,からしな,http://cavoc.org/cvo/ns/3/C64,DBpedia Japanese,http://ja.dbpedia.org/resource/カラシナ
+150801000000040000,ケール,http://cavoc.org/cvo/ns/3/C82,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4070
+150801000000040000,ケール,http://cavoc.org/cvo/ns/3/C82,DBpedia Japanese,http://ja.dbpedia.org/resource/ケール
+150801000000040000,ケール,http://cavoc.org/cvo/ns/3/C82,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3713
+150801000000050000,こまつな,http://cavoc.org/cvo/ns/3/C158,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9399
+150801000000050000,こまつな,http://cavoc.org/cvo/ns/3/C158,DBpedia Japanese,http://ja.dbpedia.org/resource/コマツナ
+150801000000050000,こまつな,http://cavoc.org/cvo/ns/3/C158,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=344680
+150801000000060000,さがみグリーン,http://cavoc.org/cvo/ns/3/C46,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1064
+150801000000060000,さがみグリーン,http://cavoc.org/cvo/ns/3/C46,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3707
+150801000000070000,さぬきな,http://cavoc.org/cvo/ns/3/C108,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711
+150801000000080000,タアサイ,http://cavoc.org/cvo/ns/3/C123,DBpedia Japanese,http://ja.dbpedia.org/resource/タアサイ
+150801000000080000,タアサイ,http://cavoc.org/cvo/ns/3/C123,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=267281
+150801000000090000,たかな,http://cavoc.org/cvo/ns/3/C65,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1064
+150801000000090000,たかな,http://cavoc.org/cvo/ns/3/C65,DBpedia Japanese,http://ja.dbpedia.org/resource/タカナ
+150801000000090000,たかな,http://cavoc.org/cvo/ns/3/C65,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1940530
+150801000000100000,チンゲンサイ,http://cavoc.org/cvo/ns/3/C132,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9398
+150801000000100000,チンゲンサイ,http://cavoc.org/cvo/ns/3/C132,DBpedia Japanese,http://ja.dbpedia.org/resource/チンゲンサイ
+150801000000100000,チンゲンサイ,http://cavoc.org/cvo/ns/3/C132,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=93385
+150801000000110000,なずな,http://cavoc.org/cvo/ns/3/C206,AGROVOC,http://aims.fao.org/aos/agrovoc/c_32089
+150801000000110000,なずな,http://cavoc.org/cvo/ns/3/C206,DBpedia Japanese,http://ja.dbpedia.org/resource/ナズナ
+150801000000110000,なずな,http://cavoc.org/cvo/ns/3/C206,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3719
+150801000000130000,畑わさび,http://cavoc.org/cvo/ns/3/C222,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5aa520c2
+150801000000130000,畑わさび,http://cavoc.org/cvo/ns/3/C222,DBpedia Japanese,http://ja.dbpedia.org/resource/ワサビ
+150801000000130000,畑わさび,http://cavoc.org/cvo/ns/3/C222,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=75806
+150801000000140000,畑わさび(根茎),http://cavoc.org/cvo/ns/3/C223,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5aa520c2
+150801000000140000,畑わさび(根茎),http://cavoc.org/cvo/ns/3/C223,DBpedia Japanese,http://ja.dbpedia.org/resource/ワサビ
+150801000000140000,畑わさび(根茎),http://cavoc.org/cvo/ns/3/C223,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=75806
+150801000000150000,非結球メキャベツ,http://cavoc.org/cvo/ns/3/C86,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9405
+150801000000150000,非結球メキャベツ,http://cavoc.org/cvo/ns/3/C86,DBpedia Japanese,http://ja.dbpedia.org/resource/メキャベツ
+150801000000150000,非結球メキャベツ,http://cavoc.org/cvo/ns/3/C86,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=178616
+150801000000160000,みずな,http://cavoc.org/cvo/ns/3/C149,DBpedia Japanese,http://ja.dbpedia.org/resource/ミズナ
+150801000000170000,ルッコラ,http://cavoc.org/cvo/ns/3/C208,DBpedia Japanese,http://ja.dbpedia.org/resource/ルッコラ
+150801000000170000,ルッコラ,http://cavoc.org/cvo/ns/3/C208,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=180536
+150801010000030000,オータムポエム,http://cavoc.org/cvo/ns/3/C97,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711
+150801010000050000,なばな,http://cavoc.org/cvo/ns/3/C186,DBpedia Japanese,http://ja.dbpedia.org/resource/ナバナ
+150801010000050000,なばな,http://cavoc.org/cvo/ns/3/C186,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3708
+150801010000050000,なばな,http://cavoc.org/cvo/ns/3/C186,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711
+150801010000060000,はなっこりー,http://cavoc.org/cvo/ns/3/C184,DBpedia Japanese,http://ja.dbpedia.org/resource/はなっこりー
+150801020000010000,小倉はくさい菜,http://cavoc.org/cvo/ns/3/C154,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51351
+150801020000030000,しろな,http://cavoc.org/cvo/ns/3/C115,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3711
+150801020000040000,たいさい,http://cavoc.org/cvo/ns/3/C127,DBpedia Japanese,http://ja.dbpedia.org/resource/タイサイ
+150801020000040000,たいさい,http://cavoc.org/cvo/ns/3/C127,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=93385
+150802000000010000,キャベツ,http://cavoc.org/cvo/ns/3/C85,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1173
+150802000000010000,キャベツ,http://cavoc.org/cvo/ns/3/C85,DBpedia Japanese,http://ja.dbpedia.org/resource/キャベツ
+150802000000010000,キャベツ,http://cavoc.org/cvo/ns/3/C85,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3716
+150802000000020000,はくさい,http://cavoc.org/cvo/ns/3/C155,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1063
+150802000000020000,はくさい,http://cavoc.org/cvo/ns/3/C155,DBpedia Japanese,http://ja.dbpedia.org/resource/ハクサイ
+150802000000020000,はくさい,http://cavoc.org/cvo/ns/3/C155,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51351
+150802000000030000,メキャベツ,http://cavoc.org/cvo/ns/3/C88,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9405
+150802000000030000,メキャベツ,http://cavoc.org/cvo/ns/3/C88,DBpedia Japanese,http://ja.dbpedia.org/resource/メキャベツ
+150802000000030000,メキャベツ,http://cavoc.org/cvo/ns/3/C88,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=178616
+150803000000010000,あしたば,http://cavoc.org/cvo/ns/3/C617,DBpedia Japanese,http://ja.dbpedia.org/resource/アシタバ
+150803000000010000,あしたば,http://cavoc.org/cvo/ns/3/C617,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=357850
+150803000000020000,コリアンダー(葉),http://cavoc.org/cvo/ns/3/C639,AGROVOC,http://aims.fao.org/aos/agrovoc/c_10097
+150803000000020000,コリアンダー(葉),http://cavoc.org/cvo/ns/3/C639,DBpedia Japanese,http://ja.dbpedia.org/resource/コリアンダー
+150803000000020000,コリアンダー(葉),http://cavoc.org/cvo/ns/3/C639,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4047
+150803000000030000,せり,http://cavoc.org/cvo/ns/3/C662,DBpedia Japanese,http://ja.dbpedia.org/resource/セリ
+150803000000030000,せり,http://cavoc.org/cvo/ns/3/C662,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49556
+150803000000060000,チャービル,http://cavoc.org/cvo/ns/3/C618,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9772
+150803000000060000,チャービル,http://cavoc.org/cvo/ns/3/C618,DBpedia Japanese,http://ja.dbpedia.org/resource/チャービル
+150803000000060000,チャービル,http://cavoc.org/cvo/ns/3/C618,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=40888
+150803000000070000,ディル(葉),http://cavoc.org/cvo/ns/3/C612,AGROVOC,http://aims.fao.org/aos/agrovoc/c_10377
+150803000000070000,ディル(葉),http://cavoc.org/cvo/ns/3/C612,DBpedia Japanese,http://ja.dbpedia.org/resource/ディル
+150803000000070000,ディル(葉),http://cavoc.org/cvo/ns/3/C612,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=40922
+150803000000090000,パセリ,http://cavoc.org/cvo/ns/3/C668,AGROVOC,http://aims.fao.org/aos/agrovoc/c_13120
+150803000000090000,パセリ,http://cavoc.org/cvo/ns/3/C668,DBpedia Japanese,http://ja.dbpedia.org/resource/パセリ
+150803000000090000,パセリ,http://cavoc.org/cvo/ns/3/C668,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4043
+150803000000110000,みつば,http://cavoc.org/cvo/ns/3/C644,DBpedia Japanese,http://ja.dbpedia.org/resource/ミツバ
+150803000000110000,みつば,http://cavoc.org/cvo/ns/3/C644,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=54828
+150804000000010000,エンダイブ,http://cavoc.org/cvo/ns/3/C411,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1614
+150804000000010000,エンダイブ,http://cavoc.org/cvo/ns/3/C411,DBpedia Japanese,http://ja.dbpedia.org/resource/エンダイブ
+150804000000010000,エンダイブ,http://cavoc.org/cvo/ns/3/C411,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=114280
+150804000000020000,トレビス,http://cavoc.org/cvo/ns/3/C412,DBpedia Japanese,http://ja.dbpedia.org/resource/トレビス
+150804000000020000,トレビス,http://cavoc.org/cvo/ns/3/C412,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13427
+150804000000040000,レタス,http://cavoc.org/cvo/ns/3/C436,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4149
+150804000000040000,レタス,http://cavoc.org/cvo/ns/3/C436,DBpedia Japanese,http://ja.dbpedia.org/resource/レタス
+150804000000040000,レタス,http://cavoc.org/cvo/ns/3/C436,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1049369
+150804010000010000,サラダ菜,http://cavoc.org/cvo/ns/3/C435,DBpedia Japanese,http://ja.dbpedia.org/resource/サラダ菜
+150804010000010000,サラダ菜,http://cavoc.org/cvo/ns/3/C435,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1049369
+150804010000030000,リーフレタス,http://cavoc.org/cvo/ns/3/C441,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=466611
+150805000000020000,こおにたびらこ,http://cavoc.org/cvo/ns/3/C444,DBpedia Japanese,http://ja.dbpedia.org/resource/コオニタビラコ
+150805000000020000,こおにたびらこ,http://cavoc.org/cvo/ns/3/C444,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1495213
+150805000000030000,しゅんぎく,http://cavoc.org/cvo/ns/3/C404,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1601
+150805000000030000,しゅんぎく,http://cavoc.org/cvo/ns/3/C404,DBpedia Japanese,http://ja.dbpedia.org/resource/シュンギク
+150805000000030000,しゅんぎく,http://cavoc.org/cvo/ns/3/C404,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=99038
+150805000000040000,食用西洋たんぽぽ,http://cavoc.org/cvo/ns/3/C460,AGROVOC,http://aims.fao.org/aos/agrovoc/c_36116
+150805000000040000,食用西洋たんぽぽ,http://cavoc.org/cvo/ns/3/C460,DBpedia Japanese,http://ja.dbpedia.org/resource/タンポポ
+150805000000040000,食用西洋たんぽぽ,http://cavoc.org/cvo/ns/3/C460,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=50225
+150805000000050000,すいぜんじな,http://cavoc.org/cvo/ns/3/C425,DBpedia Japanese,http://ja.dbpedia.org/resource/スイゼンジナ
+150805000000050000,すいぜんじな,http://cavoc.org/cvo/ns/3/C425,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=714476
+150805000000060000,タラゴン,http://cavoc.org/cvo/ns/3/C381,AGROVOC,http://aims.fao.org/aos/agrovoc/c_633
+150805000000060000,タラゴン,http://cavoc.org/cvo/ns/3/C381,DBpedia Japanese,http://ja.dbpedia.org/resource/タラゴン
+150805000000060000,タラゴン,http://cavoc.org/cvo/ns/3/C381,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=72341
+150805000000070000,葉ごぼう,http://cavoc.org/cvo/ns/3/C379,DBpedia Japanese,http://ja.dbpedia.org/resource/ゴボウ
+150805000000070000,葉ごぼう,http://cavoc.org/cvo/ns/3/C379,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4217
+150805000000080000,ははこぐさ,http://cavoc.org/cvo/ns/3/C424,DBpedia Japanese,http://ja.dbpedia.org/resource/ハハコグサ
+150805000000080000,ははこぐさ,http://cavoc.org/cvo/ns/3/C424,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=59425
+150805000000090000,よもぎ,http://cavoc.org/cvo/ns/3/C383,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37288
+150805000000090000,よもぎ,http://cavoc.org/cvo/ns/3/C383,DBpedia Japanese,http://ja.dbpedia.org/resource/ヨモギ
+150805000000090000,よもぎ,http://cavoc.org/cvo/ns/3/C383,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=318067
+150806000000020000,オレガノ,http://cavoc.org/cvo/ns/3/C553,AGROVOC,http://aims.fao.org/aos/agrovoc/c_34066
+150806000000020000,オレガノ,http://cavoc.org/cvo/ns/3/C553,DBpedia Japanese,http://ja.dbpedia.org/resource/オレガノ
+150806000000020000,オレガノ,http://cavoc.org/cvo/ns/3/C553,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39352
+150806000000030000,しそ,http://cavoc.org/cvo/ns/3/C573,AGROVOC,http://aims.fao.org/aos/agrovoc/c_16274
+150806000000030000,しそ,http://cavoc.org/cvo/ns/3/C573,DBpedia Japanese,http://ja.dbpedia.org/resource/シソ
+150806000000030000,しそ,http://cavoc.org/cvo/ns/3/C573,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=48386
+150806000000040000,セージ,http://cavoc.org/cvo/ns/3/C559,AGROVOC,http://aims.fao.org/aos/agrovoc/c_14025
+150806000000040000,セージ,http://cavoc.org/cvo/ns/3/C559,DBpedia Japanese,http://ja.dbpedia.org/resource/セージ
+150806000000040000,セージ,http://cavoc.org/cvo/ns/3/C559,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=38868
+150806000000050000,タイム,http://cavoc.org/cvo/ns/3/C568,AGROVOC,http://aims.fao.org/aos/agrovoc/c_14877
+150806000000050000,タイム,http://cavoc.org/cvo/ns/3/C568,DBpedia Japanese,http://ja.dbpedia.org/resource/タイム_(植物)
+150806000000050000,タイム,http://cavoc.org/cvo/ns/3/C568,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49992
+150806000000060000,バジル,http://cavoc.org/cvo/ns/3/C550,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5305
+150806000000060000,バジル,http://cavoc.org/cvo/ns/3/C550,DBpedia Japanese,http://ja.dbpedia.org/resource/バジル
+150806000000060000,バジル,http://cavoc.org/cvo/ns/3/C550,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39350
+150806000000070000,はっか,http://cavoc.org/cvo/ns/3/C539,AGROVOC,http://aims.fao.org/aos/agrovoc/c_12606
+150806000000070000,はっか,http://cavoc.org/cvo/ns/3/C539,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=294733
+150806000000080000,マジョラム,http://cavoc.org/cvo/ns/3/C551,AGROVOC,http://aims.fao.org/aos/agrovoc/c_34636
+150806000000080000,マジョラム,http://cavoc.org/cvo/ns/3/C551,DBpedia Japanese,http://ja.dbpedia.org/resource/マジョラム
+150806000000080000,マジョラム,http://cavoc.org/cvo/ns/3/C551,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=268884
+150806000000090000,レモンバーム,http://cavoc.org/cvo/ns/3/C538,AGROVOC,http://aims.fao.org/aos/agrovoc/c_25464
+150806000000090000,レモンバーム,http://cavoc.org/cvo/ns/3/C538,DBpedia Japanese,http://ja.dbpedia.org/resource/レモンバーム
+150806000000090000,レモンバーム,http://cavoc.org/cvo/ns/3/C538,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39338
+150807000000010000,アマランサス(茎葉),http://cavoc.org/cvo/ns/3/C854,AGROVOC,http://aims.fao.org/aos/agrovoc/c_324
+150807000000010000,アマランサス(茎葉),http://cavoc.org/cvo/ns/3/C854,DBpedia Japanese,http://ja.dbpedia.org/resource/アマランサス
+150807000000020000,おかひじき,http://cavoc.org/cvo/ns/3/C22,DBpedia Japanese,http://ja.dbpedia.org/resource/オカヒジキ
+150807000000020000,おかひじき,http://cavoc.org/cvo/ns/3/C22,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=175695
+150807000000030000,ふだんそう,http://cavoc.org/cvo/ns/3/C14,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7303
+150807000000030000,ふだんそう,http://cavoc.org/cvo/ns/3/C14,DBpedia Japanese,http://ja.dbpedia.org/resource/フダンソウ
+150807000000030000,ふだんそう,http://cavoc.org/cvo/ns/3/C14,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1527200
+150807000000040000,ほうれんそう,http://cavoc.org/cvo/ns/3/C23,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7304
+150807000000040000,ほうれんそう,http://cavoc.org/cvo/ns/3/C23,DBpedia Japanese,http://ja.dbpedia.org/resource/ホウレンソウ
+150807000000040000,ほうれんそう,http://cavoc.org/cvo/ns/3/C23,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3562
+150900000000010000,アスパラガス,http://cavoc.org/cvo/ns/3/C1255,AGROVOC,http://aims.fao.org/aos/agrovoc/c_26366
+150900000000010000,アスパラガス,http://cavoc.org/cvo/ns/3/C1255,DBpedia Japanese,http://ja.dbpedia.org/resource/アスパラガス
+150900000000010000,アスパラガス,http://cavoc.org/cvo/ns/3/C1255,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4686
+150900000000020000,うど,http://cavoc.org/cvo/ns/3/C304,DBpedia Japanese,http://ja.dbpedia.org/resource/ウド
+150900000000020000,うど,http://cavoc.org/cvo/ns/3/C304,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=29746
+150900000000030000,くきちしゃ,http://cavoc.org/cvo/ns/3/C434,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1049370
+150900000000040000,わらび,http://cavoc.org/cvo/ns/3/C497,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37462
+150900000000040000,わらび,http://cavoc.org/cvo/ns/3/C497,DBpedia Japanese,http://ja.dbpedia.org/resource/ワラビ
+150900000000040000,わらび,http://cavoc.org/cvo/ns/3/C497,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32101
+150901000000010000,さといも(葉柄),http://cavoc.org/cvo/ns/3/C517,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1765
+150901000000010000,さといも(葉柄),http://cavoc.org/cvo/ns/3/C517,DBpedia Japanese,http://ja.dbpedia.org/resource/サトイモ
+150901000000010000,さといも(葉柄),http://cavoc.org/cvo/ns/3/C517,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4460
+150901000000020000,はすいも(葉柄),http://cavoc.org/cvo/ns/3/C526,DBpedia Japanese,http://ja.dbpedia.org/resource/ハスイモ
+150901000000020000,はすいも(葉柄),http://cavoc.org/cvo/ns/3/C526,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=227243
+150902000000010000,つわぶき,http://cavoc.org/cvo/ns/3/C423,DBpedia Japanese,http://ja.dbpedia.org/resource/ツワブキ
+150902000000010000,つわぶき,http://cavoc.org/cvo/ns/3/C423,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=186951
+150902000000020000,ふき,http://cavoc.org/cvo/ns/3/C453,DBpedia Japanese,http://ja.dbpedia.org/resource/フキ
+150902000000020000,ふき,http://cavoc.org/cvo/ns/3/C453,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=186965
+151000000000010000,食用エキザカム,http://cavoc.org/cvo/ns/3/C1276,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13525
+151000000000020000,食用カーネーション,http://cavoc.org/cvo/ns/3/C766,AGROVOC,http://aims.fao.org/aos/agrovoc/c_32110
+151000000000020000,食用カーネーション,http://cavoc.org/cvo/ns/3/C766,DBpedia Japanese,http://ja.dbpedia.org/resource/カーネーション
+151000000000020000,食用カーネーション,http://cavoc.org/cvo/ns/3/C766,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3570
+151000000000030000,食用ぎく,http://cavoc.org/cvo/ns/3/C410,AGROVOC,http://aims.fao.org/aos/agrovoc/c_33343
+151000000000030000,食用ぎく,http://cavoc.org/cvo/ns/3/C410,DBpedia Japanese,http://ja.dbpedia.org/resource/キク
+151000000000030000,食用ぎく,http://cavoc.org/cvo/ns/3/C410,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41568
+151000000000050000,食用せんにちこう,http://cavoc.org/cvo/ns/3/C863,DBpedia Japanese,http://ja.dbpedia.org/resource/センニチコウ
+151000000000050000,食用せんにちこう,http://cavoc.org/cvo/ns/3/C863,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=221775
+151000000000060000,食用トレニア,http://cavoc.org/cvo/ns/3/C506,DBpedia Japanese,http://ja.dbpedia.org/resource/トレニア
+151000000000060000,食用トレニア,http://cavoc.org/cvo/ns/3/C506,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=68875
+151000000000070000,食用なでしこ,http://cavoc.org/cvo/ns/3/C761,DBpedia Japanese,http://ja.dbpedia.org/resource/ナデシコ
+151000000000070000,食用なでしこ,http://cavoc.org/cvo/ns/3/C761,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3569
+151000000000080000,食用パンジー,http://cavoc.org/cvo/ns/3/C607,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8254
+151000000000080000,食用パンジー,http://cavoc.org/cvo/ns/3/C607,DBpedia Japanese,http://ja.dbpedia.org/resource/パンジー
+151000000000080000,食用パンジー,http://cavoc.org/cvo/ns/3/C607,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1917366
+151000000000090000,食用プリムラ,http://cavoc.org/cvo/ns/3/C510,AGROVOC,http://aims.fao.org/aos/agrovoc/c_13576
+151000000000090000,食用プリムラ,http://cavoc.org/cvo/ns/3/C510,DBpedia Japanese,http://ja.dbpedia.org/resource/プリムラ
+151000000000090000,食用プリムラ,http://cavoc.org/cvo/ns/3/C510,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49647
+151000000000100000,食用べにばな(花),http://cavoc.org/cvo/ns/3/C397,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1341
+151000000000100000,食用べにばな(花),http://cavoc.org/cvo/ns/3/C397,DBpedia Japanese,http://ja.dbpedia.org/resource/ベニバナ
+151000000000100000,食用べにばな(花),http://cavoc.org/cvo/ns/3/C397,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4222
+151000000000110000,食用ミニバラ,http://cavoc.org/cvo/ns/3/C806,AGROVOC,http://aims.fao.org/aos/agrovoc/c_13964
+151000000000110000,食用ミニバラ,http://cavoc.org/cvo/ns/3/C806,DBpedia Japanese,http://ja.dbpedia.org/resource/バラ
+151000000000110000,食用ミニバラ,http://cavoc.org/cvo/ns/3/C806,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3764
+151000000000120000,食用ラベンダー,http://cavoc.org/cvo/ns/3/C534,DBpedia Japanese,http://ja.dbpedia.org/resource/ラベンダー
+151000000000120000,食用ラベンダー,http://cavoc.org/cvo/ns/3/C534,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39329
+151000000000130000,食用コスモス,http://cavoc.org/cvo/ns/3/C419,AGROVOC,http://aims.fao.org/aos/agrovoc/c_23912
+151000000000130000,食用コスモス,http://cavoc.org/cvo/ns/3/C419,DBpedia Japanese,http://ja.dbpedia.org/resource/コスモス
+151000000000130000,食用コスモス,http://cavoc.org/cvo/ns/3/C419,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51277
+151000000000150000,しそ(花穂),http://cavoc.org/cvo/ns/3/C570,AGROVOC,http://aims.fao.org/aos/agrovoc/c_16274
+151000000000150000,しそ(花穂),http://cavoc.org/cvo/ns/3/C570,DBpedia Japanese,http://ja.dbpedia.org/resource/シソ
+151000000000150000,しそ(花穂),http://cavoc.org/cvo/ns/3/C570,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=48386
+159000000000010000,あけび(茎葉),http://cavoc.org/cvo/ns/3/C28,AGROVOC,http://aims.fao.org/aos/agrovoc/c_33276
+159000000000010000,あけび(茎葉),http://cavoc.org/cvo/ns/3/C28,DBpedia Japanese,http://ja.dbpedia.org/resource/アケビ
+159000000000010000,あけび(茎葉),http://cavoc.org/cvo/ns/3/C28,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13331
+159000000000010000,あけび(茎葉),http://cavoc.org/cvo/ns/3/C28,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=155132
+159000000000020000,いちご,http://cavoc.org/cvo/ns/3/C7,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7443
+159000000000020000,いちご,http://cavoc.org/cvo/ns/3/C7,DBpedia Japanese,http://ja.dbpedia.org/resource/イチゴ
+159000000000020000,いちご,http://cavoc.org/cvo/ns/3/C7,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3747
+159000000000030000,オクラ,http://cavoc.org/cvo/ns/3/C11,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8557
+159000000000030000,オクラ,http://cavoc.org/cvo/ns/3/C11,DBpedia Japanese,http://ja.dbpedia.org/resource/オクラ
+159000000000030000,オクラ,http://cavoc.org/cvo/ns/3/C11,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=455045
+159000000000040000,オリーブ(葉),http://cavoc.org/cvo/ns/3/C1192,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5339
+159000000000040000,オリーブ(葉),http://cavoc.org/cvo/ns/3/C1192,DBpedia Japanese,http://ja.dbpedia.org/resource/オリーブ
+159000000000040000,オリーブ(葉),http://cavoc.org/cvo/ns/3/C1192,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4146
+159000000000050000,かき(葉),http://cavoc.org/cvo/ns/3/C375,AGROVOC,http://aims.fao.org/aos/agrovoc/c_11934
+159000000000050000,かき(葉),http://cavoc.org/cvo/ns/3/C375,DBpedia Japanese,http://ja.dbpedia.org/resource/カキノキ
+159000000000050000,かき(葉),http://cavoc.org/cvo/ns/3/C375,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35925
+159000000000060000,カモミール,http://cavoc.org/cvo/ns/3/C446,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9733
+159000000000060000,カモミール,http://cavoc.org/cvo/ns/3/C446,DBpedia Japanese,http://ja.dbpedia.org/resource/カモミール
+159000000000060000,カモミール,http://cavoc.org/cvo/ns/3/C446,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=127986
+159000000000060000,カモミール,http://cavoc.org/cvo/ns/3/C446,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=99037
+159000000000080000,グアバ(葉),http://cavoc.org/cvo/ns/3/C1027,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6315
+159000000000080000,グアバ(葉),http://cavoc.org/cvo/ns/3/C1027,DBpedia Japanese,http://ja.dbpedia.org/resource/グアバ
+159000000000080000,グアバ(葉),http://cavoc.org/cvo/ns/3/C1027,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=120290
+159000000000090000,クレソン,http://cavoc.org/cvo/ns/3/C213,AGROVOC,http://aims.fao.org/aos/agrovoc/c_15275
+159000000000090000,クレソン,http://cavoc.org/cvo/ns/3/C213,DBpedia Japanese,http://ja.dbpedia.org/resource/クレソン
+159000000000090000,クレソン,http://cavoc.org/cvo/ns/3/C213,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=65948
+159000000000100000,くわい,http://cavoc.org/cvo/ns/3/C371,DBpedia Japanese,http://ja.dbpedia.org/resource/クワイ
+159000000000100000,くわい,http://cavoc.org/cvo/ns/3/C371,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=63789
+159000000000110000,さんしょう(葉),http://cavoc.org/cvo/ns/3/C1180,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8503
+159000000000110000,さんしょう(葉),http://cavoc.org/cvo/ns/3/C1180,DBpedia Japanese,http://ja.dbpedia.org/resource/サンショウ
+159000000000110000,さんしょう(葉),http://cavoc.org/cvo/ns/3/C1180,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=354529
+159000000000130000,じゅんさい,http://cavoc.org/cvo/ns/3/C599,DBpedia Japanese,http://ja.dbpedia.org/resource/ジュンサイ
+159000000000130000,じゅんさい,http://cavoc.org/cvo/ns/3/C599,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4424
+159000000000140000,食用アジアンタム,http://cavoc.org/cvo/ns/3/C1280,DBpedia Japanese,http://ja.dbpedia.org/resource/アジアンタム
+159000000000160000,食用桑(葉),http://cavoc.org/cvo/ns/3/C495,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4948
+159000000000160000,食用桑(葉),http://cavoc.org/cvo/ns/3/C495,DBpedia Japanese,http://ja.dbpedia.org/resource/クワ
+159000000000170000,食用さくら(葉),http://cavoc.org/cvo/ns/3/C800,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6276
+159000000000170000,食用さくら(葉),http://cavoc.org/cvo/ns/3/C800,DBpedia Japanese,http://ja.dbpedia.org/resource/サクラ
+159000000000170000,食用さくら(葉),http://cavoc.org/cvo/ns/3/C800,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3754
+159000000000180000,食用さくら(花),http://cavoc.org/cvo/ns/3/C801,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6276
+159000000000180000,食用さくら(花),http://cavoc.org/cvo/ns/3/C801,DBpedia Japanese,http://ja.dbpedia.org/resource/サクラ
+159000000000180000,食用さくら(花),http://cavoc.org/cvo/ns/3/C801,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3754
+159000000000190000,食用ほおのき(葉),http://cavoc.org/cvo/ns/3/C1193,DBpedia Japanese,http://ja.dbpedia.org/resource/ホオノキ
+159000000000190000,食用ほおのき(葉),http://cavoc.org/cvo/ns/3/C1193,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=349509
+159000000000200000,たけのこ,http://cavoc.org/cvo/ns/3/C276,DBpedia Japanese,http://ja.dbpedia.org/resource/タケノコ
+159000000000200000,たけのこ,http://cavoc.org/cvo/ns/3/C276,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=281083
+159000000000200000,たけのこ,http://cavoc.org/cvo/ns/3/C276,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35706
+159000000000200000,たけのこ,http://cavoc.org/cvo/ns/3/C276,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=38705
+159000000000210000,たらのき,http://cavoc.org/cvo/ns/3/C305,DBpedia Japanese,http://ja.dbpedia.org/resource/タラノキ
+159000000000210000,たらのき,http://cavoc.org/cvo/ns/3/C305,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=82095
+159000000000220000,チコリ,http://cavoc.org/cvo/ns/3/C416,AGROVOC,http://aims.fao.org/aos/agrovoc/c_9786
+159000000000220000,チコリ,http://cavoc.org/cvo/ns/3/C416,DBpedia Japanese,http://ja.dbpedia.org/resource/チコリ
+159000000000220000,チコリ,http://cavoc.org/cvo/ns/3/C416,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13427
+159000000000240000,びわ(葉),http://cavoc.org/cvo/ns/3/C820,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2646
+159000000000240000,びわ(葉),http://cavoc.org/cvo/ns/3/C820,DBpedia Japanese,http://ja.dbpedia.org/resource/ビワ
+159000000000240000,びわ(葉),http://cavoc.org/cvo/ns/3/C820,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=32224
+159000000000260000,ほうきぎ,http://cavoc.org/cvo/ns/3/C20,DBpedia Japanese,http://ja.dbpedia.org/resource/ホウキギ
+159000000000260000,ほうきぎ,http://cavoc.org/cvo/ns/3/C20,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=83154
+159000000000270000,まこもたけ,http://cavoc.org/cvo/ns/3/C300,DBpedia Japanese,http://ja.dbpedia.org/resource/マコモタケ
+159000000000270000,まこもたけ,http://cavoc.org/cvo/ns/3/C300,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=58934
+159000000000290000,ヤングコーン,http://cavoc.org/cvo/ns/3/C296,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8504
+159000000000290000,ヤングコーン,http://cavoc.org/cvo/ns/3/C296,DBpedia Japanese,http://ja.dbpedia.org/resource/ヤングコーン
+159000000000290000,ヤングコーン,http://cavoc.org/cvo/ns/3/C296,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577
+159000000000300000,わさび,http://cavoc.org/cvo/ns/3/C234,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5aa520c2
+159000000000300000,わさび,http://cavoc.org/cvo/ns/3/C234,DBpedia Japanese,http://ja.dbpedia.org/resource/ワサビ
+159000000000300000,わさび,http://cavoc.org/cvo/ns/3/C234,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=75806
+159000000000320000,れんこん,http://cavoc.org/cvo/ns/3/C784,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5106
+159000000000320000,れんこん,http://cavoc.org/cvo/ns/3/C784,DBpedia Japanese,http://ja.dbpedia.org/resource/レンコン
+159000000000320000,れんこん,http://cavoc.org/cvo/ns/3/C784,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4432
+159000000000330000,どくだみ,http://cavoc.org/cvo/ns/3/C715,DBpedia Japanese,http://ja.dbpedia.org/resource/ドクダミ
+159000000000330000,どくだみ,http://cavoc.org/cvo/ns/3/C715,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=16752
+159000000001010000,みょうが(花穂),http://cavoc.org/cvo/ns/3/C587,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37309
+159000000001010000,みょうが(花穂),http://cavoc.org/cvo/ns/3/C587,DBpedia Japanese,http://ja.dbpedia.org/resource/ミョウガ
+159000000001010000,みょうが(花穂),http://cavoc.org/cvo/ns/3/C587,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=136225
+159000000001020000,みょうが(茎葉),http://cavoc.org/cvo/ns/3/C1496,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37309
+159000000001020000,みょうが(茎葉),http://cavoc.org/cvo/ns/3/C1496,DBpedia Japanese,http://ja.dbpedia.org/resource/ミョウガ
+159000000001020000,みょうが(茎葉),http://cavoc.org/cvo/ns/3/C1496,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=136225
+159900000000030000,おけら,http://cavoc.org/cvo/ns/3/C385,DBpedia Japanese,http://ja.dbpedia.org/resource/オケラ(植物)
+159900000000030000,おけら,http://cavoc.org/cvo/ns/3/C385,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41486
+159900000000050000,セネガ,http://cavoc.org/cvo/ns/3/C847,DBpedia Japanese,http://ja.dbpedia.org/resource/セネガ
+159900000000050000,セネガ,http://cavoc.org/cvo/ns/3/C847,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=174549
+159900000000060000,せんきゅう,http://cavoc.org/cvo/ns/3/C634,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=54711
+159900000000070000,せんぶり,http://cavoc.org/cvo/ns/3/C1278,DBpedia Japanese,http://ja.dbpedia.org/resource/センブリ
+159900000000070000,せんぶり,http://cavoc.org/cvo/ns/3/C1278,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=137129
+159900000000080000,だいおう,http://cavoc.org/cvo/ns/3/C686,DBpedia Japanese,http://ja.dbpedia.org/resource/ダイオウ
+159900000000080000,だいおう,http://cavoc.org/cvo/ns/3/C686,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=240185
+159900000000090000,とうき,http://cavoc.org/cvo/ns/3/C615,DBpedia Japanese,http://ja.dbpedia.org/resource/トウキ
+159900000000090000,とうき,http://cavoc.org/cvo/ns/3/C615,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=55605
+159900000000110000,みしまさいこ,http://cavoc.org/cvo/ns/3/C627,DBpedia Japanese,http://ja.dbpedia.org/resource/ミシマサイコ
+159900000000110000,みしまさいこ,http://cavoc.org/cvo/ns/3/C627,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=2593986
+159900000000160000,薬用ごぼう,http://cavoc.org/cvo/ns/3/C1521,DBpedia Japanese,http://ja.dbpedia.org/resource/ゴボウ
+159900000000160000,薬用ごぼう,http://cavoc.org/cvo/ns/3/C1521,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4217
+200000000000010000,えのきたけ,http://cavoc.org/cvo/ns/3/C465,AGROVOC,http://aims.fao.org/aos/agrovoc/c_36285
+200000000000010000,えのきたけ,http://cavoc.org/cvo/ns/3/C465,DBpedia Japanese,http://ja.dbpedia.org/resource/エノキタケ
+200000000000010000,えのきたけ,http://cavoc.org/cvo/ns/3/C465,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=38945
+200000000000020000,しいたけ,http://cavoc.org/cvo/ns/3/C467,AGROVOC,http://aims.fao.org/aos/agrovoc/c_33757
+200000000000020000,しいたけ,http://cavoc.org/cvo/ns/3/C467,DBpedia Japanese,http://ja.dbpedia.org/resource/シイタケ
+200000000000020000,しいたけ,http://cavoc.org/cvo/ns/3/C467,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5353
+200000000000030000,なめこ,http://cavoc.org/cvo/ns/3/C1189,DBpedia Japanese,http://ja.dbpedia.org/resource/ナメコ
+200000000000030000,なめこ,http://cavoc.org/cvo/ns/3/C1189,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=61267
+200000000000040000,ひらたけ,http://cavoc.org/cvo/ns/3/C867,AGROVOC,http://aims.fao.org/aos/agrovoc/c_34562
+200000000000040000,ひらたけ,http://cavoc.org/cvo/ns/3/C867,DBpedia Japanese,http://ja.dbpedia.org/resource/ヒラタケ
+200000000000040000,ひらたけ,http://cavoc.org/cvo/ns/3/C867,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5322
+200000000000050000,まいたけ,http://cavoc.org/cvo/ns/3/C676,DBpedia Japanese,http://ja.dbpedia.org/resource/マイタケ
+200000000000050000,まいたけ,http://cavoc.org/cvo/ns/3/C676,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5627
+200000000000060000,マッシュルーム,http://cavoc.org/cvo/ns/3/C813,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2487
+200000000000060000,マッシュルーム,http://cavoc.org/cvo/ns/3/C813,DBpedia Japanese,http://ja.dbpedia.org/resource/マッシュルーム
+200000000000060000,マッシュルーム,http://cavoc.org/cvo/ns/3/C813,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=5341
+250100010000000000,水稲,http://cavoc.org/cvo/ns/3/C269,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2979
+250100010000000000,水稲,http://cavoc.org/cvo/ns/3/C269,DBpedia Japanese,http://ja.dbpedia.org/resource/水稲
+250100010000000000,水稲,http://cavoc.org/cvo/ns/3/C269,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530
+250100010000010000,移植水稲,http://cavoc.org/cvo/ns/3/C265,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5438
+250100010000010000,移植水稲,http://cavoc.org/cvo/ns/3/C265,DBpedia Japanese,http://ja.dbpedia.org/resource/イネ
+250100010000010000,移植水稲,http://cavoc.org/cvo/ns/3/C265,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530
+250100010000030000,直播水稲,http://cavoc.org/cvo/ns/3/C268,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5438
+250100010000030000,直播水稲,http://cavoc.org/cvo/ns/3/C268,DBpedia Japanese,http://ja.dbpedia.org/resource/イネ
+250100010000030000,直播水稲,http://cavoc.org/cvo/ns/3/C268,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530
+250100020000000000,陸稲,http://cavoc.org/cvo/ns/3/C270,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8076
+250100020000000000,陸稲,http://cavoc.org/cvo/ns/3/C270,DBpedia Japanese,http://ja.dbpedia.org/resource/陸稲
+250100020000000000,陸稲,http://cavoc.org/cvo/ns/3/C270,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530
+250300000000010000,そば,http://cavoc.org/cvo/ns/3/C677,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2777
+250300000000010000,そば,http://cavoc.org/cvo/ns/3/C677,DBpedia Japanese,http://ja.dbpedia.org/resource/ソバ
+250300000000010000,そば,http://cavoc.org/cvo/ns/3/C677,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3617
+250301000000010000,キノア,http://cavoc.org/cvo/ns/3/C21,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1531
+250301000000010000,キノア,http://cavoc.org/cvo/ns/3/C21,DBpedia Japanese,http://ja.dbpedia.org/resource/キノア
+250301000000010000,キノア,http://cavoc.org/cvo/ns/3/C21,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=63459
+250302000000010000,食用ソルガム,http://cavoc.org/cvo/ns/3/C287,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7247
+250302000000010000,食用ソルガム,http://cavoc.org/cvo/ns/3/C287,DBpedia Japanese,http://ja.dbpedia.org/resource/ソルガム
+250302000000010000,食用ソルガム,http://cavoc.org/cvo/ns/3/C287,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4558
+250302000000020000,はとむぎ,http://cavoc.org/cvo/ns/3/C252,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1736
+250302000000020000,はとむぎ,http://cavoc.org/cvo/ns/3/C252,DBpedia Japanese,http://ja.dbpedia.org/resource/ハトムギ
+250302000000020000,はとむぎ,http://cavoc.org/cvo/ns/3/C252,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4505
+250302010000010000,あわ,http://cavoc.org/cvo/ns/3/C285,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7002
+250302010000010000,あわ,http://cavoc.org/cvo/ns/3/C285,DBpedia Japanese,http://ja.dbpedia.org/resource/アワ
+250302010000010000,あわ,http://cavoc.org/cvo/ns/3/C285,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4555
+250302010000030000,ひえ,http://cavoc.org/cvo/ns/3/C255,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2454
+250302010000030000,ひえ,http://cavoc.org/cvo/ns/3/C255,DBpedia Japanese,http://ja.dbpedia.org/resource/ヒエ
+250302010000030000,ひえ,http://cavoc.org/cvo/ns/3/C255,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=121770
+250303000000000000,とうもろこし,http://cavoc.org/cvo/ns/3/C294,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8504
+250303000000000000,とうもろこし,http://cavoc.org/cvo/ns/3/C294,DBpedia Japanese,http://ja.dbpedia.org/resource/トウモロコシ
+250303000000000000,とうもろこし,http://cavoc.org/cvo/ns/3/C294,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577
+250303000000010000,未成熟とうもろこし,http://cavoc.org/cvo/ns/3/C295,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8504
+250303000000010000,未成熟とうもろこし,http://cavoc.org/cvo/ns/3/C295,DBpedia Japanese,http://ja.dbpedia.org/resource/トウモロコシ
+250303000000010000,未成熟とうもろこし,http://cavoc.org/cvo/ns/3/C295,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577
+280000000000010000,えごま(種子),http://cavoc.org/cvo/ns/3/C554,AGROVOC,http://aims.fao.org/aos/agrovoc/c_16274
+280000000000010000,えごま(種子),http://cavoc.org/cvo/ns/3/C554,DBpedia Japanese,http://ja.dbpedia.org/resource/エゴマ
+280000000000010000,えごま(種子),http://cavoc.org/cvo/ns/3/C554,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=48386
+280000000000020000,からしな(種子),http://cavoc.org/cvo/ns/3/C62,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1064
+280000000000020000,からしな(種子),http://cavoc.org/cvo/ns/3/C62,DBpedia Japanese,http://ja.dbpedia.org/resource/カラシナ
+280000000000030000,ごま,http://cavoc.org/cvo/ns/3/C500,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6992
+280000000000030000,ごま,http://cavoc.org/cvo/ns/3/C500,DBpedia Japanese,http://ja.dbpedia.org/resource/ゴマ
+280000000000030000,ごま,http://cavoc.org/cvo/ns/3/C500,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4182
+280000000000040000,さとうきび,http://cavoc.org/cvo/ns/3/C281,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6727
+280000000000040000,さとうきび,http://cavoc.org/cvo/ns/3/C281,DBpedia Japanese,http://ja.dbpedia.org/resource/サトウキビ
+280000000000040000,さとうきび,http://cavoc.org/cvo/ns/3/C281,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4547
+280000000000060000,食用おおばこ(種子),http://cavoc.org/cvo/ns/3/C366,DBpedia Japanese,http://ja.dbpedia.org/resource/オオバコ
+280000000000060000,食用おおばこ(種子),http://cavoc.org/cvo/ns/3/C366,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=197796
+280000000000080000,なたね,http://cavoc.org/cvo/ns/3/C204,AGROVOC,http://aims.fao.org/aos/agrovoc/c_25499
+280000000000080000,なたね,http://cavoc.org/cvo/ns/3/C204,DBpedia Japanese,http://ja.dbpedia.org/resource/ナタネ
+280000000000100000,ぺぽかぼちゃ(種子),http://cavoc.org/cvo/ns/3/C350,AGROVOC,http://aims.fao.org/aos/agrovoc/c_2012
+280000000000100000,ぺぽかぼちゃ(種子),http://cavoc.org/cvo/ns/3/C350,DBpedia Japanese,http://ja.dbpedia.org/resource/ペポカボチャ
+280000000000100000,ぺぽかぼちゃ(種子),http://cavoc.org/cvo/ns/3/C350,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3663
+280000000000110000,ホップ,http://cavoc.org/cvo/ns/3/C32,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3692
+280000000000110000,ホップ,http://cavoc.org/cvo/ns/3/C32,DBpedia Japanese,http://ja.dbpedia.org/resource/ホップ
+280000000000110000,ホップ,http://cavoc.org/cvo/ns/3/C32,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3486
+300000000000030000,ソルガム,http://cavoc.org/cvo/ns/3/C288,AGROVOC,http://aims.fao.org/aos/agrovoc/c_7247
+300000000000030000,ソルガム,http://cavoc.org/cvo/ns/3/C288,DBpedia Japanese,http://ja.dbpedia.org/resource/ソルガム
+300000000000030000,ソルガム,http://cavoc.org/cvo/ns/3/C288,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4558
+300000000000040000,飼料用えんばく,http://cavoc.org/cvo/ns/3/C250,AGROVOC,http://aims.fao.org/aos/agrovoc/c_731
+300000000000040000,飼料用えんばく,http://cavoc.org/cvo/ns/3/C250,DBpedia Japanese,http://ja.dbpedia.org/resource/エンバク
+300000000000040000,飼料用えんばく,http://cavoc.org/cvo/ns/3/C250,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4498
+300000000000050000,飼料用さとうきび,http://cavoc.org/cvo/ns/3/C283,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6727
+300000000000050000,飼料用さとうきび,http://cavoc.org/cvo/ns/3/C283,DBpedia Japanese,http://ja.dbpedia.org/resource/サトウキビ
+300000000000050000,飼料用さとうきび,http://cavoc.org/cvo/ns/3/C283,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4547
+300400000000000000,飼料用とうもろこし,http://cavoc.org/cvo/ns/3/C291,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8504
+300400000000000000,飼料用とうもろこし,http://cavoc.org/cvo/ns/3/C291,DBpedia Japanese,http://ja.dbpedia.org/resource/トウモロコシ
+300400000000000000,飼料用とうもろこし,http://cavoc.org/cvo/ns/3/C291,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4577
+400000000001050000,アジアンタム,http://cavoc.org/cvo/ns/3/C1279,DBpedia Japanese,http://ja.dbpedia.org/resource/アジアンタム
+400000000001060000,アスター,http://cavoc.org/cvo/ns/3/C394,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13379
+400000000001080000,あま,http://cavoc.org/cvo/ns/3/C236,AGROVOC,http://aims.fao.org/aos/agrovoc/c_4355
+400000000001080000,あま,http://cavoc.org/cvo/ns/3/C236,DBpedia Japanese,http://ja.dbpedia.org/resource/アマ
+400000000001080000,あま,http://cavoc.org/cvo/ns/3/C236,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4006
+400000000001120000,インパチェンス,http://cavoc.org/cvo/ns/3/C708,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37129
+400000000001120000,インパチェンス,http://cavoc.org/cvo/ns/3/C708,DBpedia Japanese,http://ja.dbpedia.org/resource/インパチェンス
+400000000001120000,インパチェンス,http://cavoc.org/cvo/ns/3/C708,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=127142
+400000000001140000,カーネーション,http://cavoc.org/cvo/ns/3/C765,AGROVOC,http://aims.fao.org/aos/agrovoc/c_32110
+400000000001140000,カーネーション,http://cavoc.org/cvo/ns/3/C765,DBpedia Japanese,http://ja.dbpedia.org/resource/カーネーション
+400000000001140000,カーネーション,http://cavoc.org/cvo/ns/3/C765,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3570
+400000000001200000,きく,http://cavoc.org/cvo/ns/3/C406,AGROVOC,http://aims.fao.org/aos/agrovoc/c_33343
+400000000001200000,きく,http://cavoc.org/cvo/ns/3/C406,DBpedia Japanese,http://ja.dbpedia.org/resource/キク
+400000000001200000,きく,http://cavoc.org/cvo/ns/3/C406,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41568
+400000000001220000,きんせんか,http://cavoc.org/cvo/ns/3/C390,AGROVOC,http://aims.fao.org/aos/agrovoc/c_331483
+400000000001220000,きんせんか,http://cavoc.org/cvo/ns/3/C390,DBpedia Japanese,http://ja.dbpedia.org/resource/キンセンカ
+400000000001220000,きんせんか,http://cavoc.org/cvo/ns/3/C390,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41496
+400000000001300000,コスモス,http://cavoc.org/cvo/ns/3/C418,AGROVOC,http://aims.fao.org/aos/agrovoc/c_23912
+400000000001300000,コスモス,http://cavoc.org/cvo/ns/3/C418,DBpedia Japanese,http://ja.dbpedia.org/resource/コスモス
+400000000001300000,コスモス,http://cavoc.org/cvo/ns/3/C418,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=51277
+400000000001340000,シネラリア,http://cavoc.org/cvo/ns/3/C449,DBpedia Japanese,http://ja.dbpedia.org/resource/シネラリア
+400000000001350000,しゃくやく,http://cavoc.org/cvo/ns/3/C1032,DBpedia Japanese,http://ja.dbpedia.org/resource/シャクヤク
+400000000001350000,しゃくやく,http://cavoc.org/cvo/ns/3/C1032,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=35924
+400000000001450000,ストック,http://cavoc.org/cvo/ns/3/C211,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3724
+400000000001490000,せんにちこう,http://cavoc.org/cvo/ns/3/C864,DBpedia Japanese,http://ja.dbpedia.org/resource/センニチコウ
+400000000001490000,せんにちこう,http://cavoc.org/cvo/ns/3/C864,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=221775
+400000000001600000,ばら,http://cavoc.org/cvo/ns/3/C808,AGROVOC,http://aims.fao.org/aos/agrovoc/c_13964
+400000000001600000,ばら,http://cavoc.org/cvo/ns/3/C808,DBpedia Japanese,http://ja.dbpedia.org/resource/バラ
+400000000001600000,ばら,http://cavoc.org/cvo/ns/3/C808,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3764
+400000000001610000,パンジー,http://cavoc.org/cvo/ns/3/C608,AGROVOC,http://aims.fao.org/aos/agrovoc/c_8254
+400000000001610000,パンジー,http://cavoc.org/cvo/ns/3/C608,DBpedia Japanese,http://ja.dbpedia.org/resource/パンジー
+400000000001610000,パンジー,http://cavoc.org/cvo/ns/3/C608,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=1917366
+400000000001620000,ひまわり,http://cavoc.org/cvo/ns/3/C428,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3539
+400000000001620000,ひまわり,http://cavoc.org/cvo/ns/3/C428,DBpedia Japanese,http://ja.dbpedia.org/resource/ヒマワリ
+400000000001620000,ひまわり,http://cavoc.org/cvo/ns/3/C428,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4232
+400000000001670000,プリムラ,http://cavoc.org/cvo/ns/3/C511,AGROVOC,http://aims.fao.org/aos/agrovoc/c_13576
+400000000001670000,プリムラ,http://cavoc.org/cvo/ns/3/C511,DBpedia Japanese,http://ja.dbpedia.org/resource/プリムラ
+400000000001670000,プリムラ,http://cavoc.org/cvo/ns/3/C511,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=49647
+400000000001700000,ペチュニア,http://cavoc.org/cvo/ns/3/C748,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5752
+400000000001700000,ペチュニア,http://cavoc.org/cvo/ns/3/C748,DBpedia Japanese,http://ja.dbpedia.org/resource/ペチュニア
+400000000001700000,ペチュニア,http://cavoc.org/cvo/ns/3/C748,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4101
+400000000001710000,べにばな,http://cavoc.org/cvo/ns/3/C398,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1341
+400000000001710000,べにばな,http://cavoc.org/cvo/ns/3/C398,DBpedia Japanese,http://ja.dbpedia.org/resource/ベニバナ
+400000000001710000,べにばな,http://cavoc.org/cvo/ns/3/C398,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4222
+400000000001720000,ほおずき,http://cavoc.org/cvo/ns/3/C753,DBpedia Japanese,http://ja.dbpedia.org/resource/ホオズキ
+400000000001720000,ほおずき,http://cavoc.org/cvo/ns/3/C753,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=33120
+400000000001790000,ゆり,http://cavoc.org/cvo/ns/3/C1266,AGROVOC,http://aims.fao.org/aos/agrovoc/c_12174
+400000000001790000,ゆり,http://cavoc.org/cvo/ns/3/C1266,DBpedia Japanese,http://ja.dbpedia.org/resource/ユリ
+400000000001800000,ラベンダー,http://cavoc.org/cvo/ns/3/C535,DBpedia Japanese,http://ja.dbpedia.org/resource/ラベンダー
+400000000001800000,ラベンダー,http://cavoc.org/cvo/ns/3/C535,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=39329
+400000000001850000,れんげ,http://cavoc.org/cvo/ns/3/C1287,AGROVOC,http://aims.fao.org/aos/agrovoc/c_37107
+400000000001850000,れんげ,http://cavoc.org/cvo/ns/3/C1287,DBpedia Japanese,http://ja.dbpedia.org/resource/ゲンゲ
+400000000001850000,れんげ,http://cavoc.org/cvo/ns/3/C1287,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=47065
+400000000001860000,わた,http://cavoc.org/cvo/ns/3/C876,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1926
+400000000001860000,わた,http://cavoc.org/cvo/ns/3/C876,DBpedia Japanese,http://ja.dbpedia.org/resource/ワタ
+400000000001860000,わた,http://cavoc.org/cvo/ns/3/C876,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3635
+500000000000210000,あおき,http://cavoc.org/cvo/ns/3/C1320,DBpedia Japanese,http://ja.dbpedia.org/resource/アオキ_(植物)
+500000000000210000,あおき,http://cavoc.org/cvo/ns/3/C1320,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=16901
+500000000000410000,さくら,http://cavoc.org/cvo/ns/3/C799,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6276
+500000000000410000,さくら,http://cavoc.org/cvo/ns/3/C799,DBpedia Japanese,http://ja.dbpedia.org/resource/サクラ
+500000000000410000,さくら,http://cavoc.org/cvo/ns/3/C799,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3754
+500000000000480000,すぎ,http://cavoc.org/cvo/ns/3/C1342,AGROVOC,http://aims.fao.org/aos/agrovoc/c_1989
+500000000000480000,すぎ,http://cavoc.org/cvo/ns/3/C1342,DBpedia Japanese,http://ja.dbpedia.org/resource/スギ
+500000000000480000,すぎ,http://cavoc.org/cvo/ns/3/C1342,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3369
+500000000000550000,ひのき,http://cavoc.org/cvo/ns/3/C1329,AGROVOC,http://aims.fao.org/aos/agrovoc/c_34592
+500000000000550000,ひのき,http://cavoc.org/cvo/ns/3/C1329,DBpedia Japanese,http://ja.dbpedia.org/resource/ヒノキ
+500000000000550000,ひのき,http://cavoc.org/cvo/ns/3/C1329,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=13415
+500000000000580000,ぶな,http://cavoc.org/cvo/ns/3/C1351,AGROVOC,http://aims.fao.org/aos/agrovoc/c_24635
+500000000000580000,ぶな,http://cavoc.org/cvo/ns/3/C1351,DBpedia Japanese,http://ja.dbpedia.org/resource/ブナ
+500000000000580000,ぶな,http://cavoc.org/cvo/ns/3/C1351,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=28929
+500000000000800000,なんてん,http://cavoc.org/cvo/ns/3/C1186,DBpedia Japanese,http://ja.dbpedia.org/resource/ナンテン
+500000000000800000,なんてん,http://cavoc.org/cvo/ns/3/C1186,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=41776
+500000000001090000,いちょう,http://cavoc.org/cvo/ns/3/C243,AGROVOC,http://aims.fao.org/aos/agrovoc/c_3265
+500000000001090000,いちょう,http://cavoc.org/cvo/ns/3/C243,DBpedia Japanese,http://ja.dbpedia.org/resource/イチョウ
+500000000001090000,いちょう,http://cavoc.org/cvo/ns/3/C243,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=3311
+500400000000010000,すだじい,http://cavoc.org/cvo/ns/3/C1315,DBpedia Japanese,http://ja.dbpedia.org/resource/スダジイ
+500400000000010000,すだじい,http://cavoc.org/cvo/ns/3/C1315,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=115717
+500500000000030000,こなら,http://cavoc.org/cvo/ns/3/C1338,AGROVOC,http://aims.fao.org/aos/agrovoc/c_33852
+500500000000030000,こなら,http://cavoc.org/cvo/ns/3/C1338,DBpedia Japanese,http://ja.dbpedia.org/resource/コナラ
+500500000000030000,こなら,http://cavoc.org/cvo/ns/3/C1338,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=103482
+550000000000020000,いぐさ,http://cavoc.org/cvo/ns/3/C241,DBpedia Japanese,http://ja.dbpedia.org/resource/イグサ
+550000000000020000,いぐさ,http://cavoc.org/cvo/ns/3/C241,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=388580
+550000000000080000,センチピードグラス,http://cavoc.org/cvo/ns/3/C1286,AGROVOC,http://aims.fao.org/aos/agrovoc/c_24633
+550000000000080000,センチピードグラス,http://cavoc.org/cvo/ns/3/C1286,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=866555
+550000000000120000,たばこ,http://cavoc.org/cvo/ns/3/C746,AGROVOC,http://aims.fao.org/aos/agrovoc/c_5177
+550000000000120000,たばこ,http://cavoc.org/cvo/ns/3/C746,DBpedia Japanese,http://ja.dbpedia.org/resource/タバコ
+550000000000120000,たばこ,http://cavoc.org/cvo/ns/3/C746,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4097
+910100000000030000,米,http://cavoc.org/cvo/ns/3/C267,AGROVOC,http://aims.fao.org/aos/agrovoc/c_6599
+910100000000030000,米,http://cavoc.org/cvo/ns/3/C267,DBpedia Japanese,http://ja.dbpedia.org/resource/米
+910100000000030000,米,http://cavoc.org/cvo/ns/3/C267,NCBI Taxonomy,https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=4530

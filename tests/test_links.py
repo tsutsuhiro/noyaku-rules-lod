@@ -1,17 +1,29 @@
 from pathlib import Path
 
 from rdflib import Graph, URIRef
-from rdflib.namespace import SKOS
+from rdflib.namespace import RDFS, SKOS
 
 from noyaku.crops import CropMaster
-from noyaku.links import CropLink, build_links, match_crop_vocabulary, read_links, write_links
+from noyaku.links import (
+    CropLink,
+    OnwardLink,
+    build_links,
+    match_crop_vocabulary,
+    onward_links,
+    read_links,
+    read_onward,
+    write_links,
+    write_onward,
+)
 from noyaku.rdf import Uris
 
 U = Uris("https://example.org/n/")
 CVO = "http://cavoc.org/cvo/ns/3/"
 VOCABULARY = f"""
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-<{CVO}C1> a skos:Concept ; skos:prefLabel "ナス"@ja, "Eggplant"@en .
+<{CVO}C1> a skos:Concept ; skos:prefLabel "ナス"@ja, "Eggplant"@en ;
+    skos:closeMatch <http://aims.fao.org/aos/agrovoc/c_2729>, <http://ja.dbpedia.org/page/ナス>,
+        <{CVO}C6> .
 <{CVO}C2> a skos:Concept ; skos:prefLabel "未成熟スイカ"@ja ; skos:altLabel "漬物用すいか"@ja .
 <{CVO}C3> a skos:Concept ; skos:prefLabel "キビ"@ja .
 <{CVO}C4> a skos:Concept ; skos:prefLabel "きび"@ja .
@@ -62,7 +74,7 @@ def test_links_survive_a_round_trip_through_the_file(tmp_path: Path) -> None:
     assert read_links(path) == matched()
     assert (
         path.read_text(encoding="utf-8").splitlines()[0]
-        == "作物コード,作物項目の名前,CVO の URI,CVO の名前"
+        == "作物コード,適用表の作物名,CVO の URI,CVO の名前"
     )
 
 
@@ -70,3 +82,34 @@ def test_links_become_close_matches() -> None:
     graph = build_links(U, matched())
     assert (U.crop("200100000000010000"), SKOS.closeMatch, URIRef(f"{CVO}C1")) in graph
     assert len(graph) == 3
+
+
+def test_outside_resources_named_by_the_linked_concept_are_carried_over(tmp_path: Path) -> None:
+    onward = onward_links(matched(), Graph().parse(data=VOCABULARY, format="turtle"))
+    eggplant = [link for link in onward if link.code == "200100000000010000"]
+    # CVO の中の概念どうしの対応は引かない。DBpedia はページではなくリソースの URI にする
+    assert eggplant == [
+        OnwardLink(
+            "200100000000010000",
+            "なす",
+            f"{CVO}C1",
+            "AGROVOC",
+            "http://aims.fao.org/aos/agrovoc/c_2729",
+        ),
+        OnwardLink(
+            "200100000000010000",
+            "なす",
+            f"{CVO}C1",
+            "DBpedia Japanese",
+            "http://ja.dbpedia.org/resource/ナス",
+        ),
+    ]
+    path = tmp_path / "via_cvo.csv"
+    write_onward(onward, path)
+    assert read_onward(path) == onward
+    graph = build_links(U, matched(), onward)
+    assert (
+        U.crop("200100000000010000"),
+        RDFS.seeAlso,
+        URIRef("http://ja.dbpedia.org/resource/ナス"),
+    ) in graph

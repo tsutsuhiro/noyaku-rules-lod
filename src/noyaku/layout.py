@@ -14,6 +14,7 @@ NAVIGATION = (
     ("usage.html", "使い方"),
     ("crop/index.html", "作物名の一覧"),
     ("check.html", "農薬と作物から調べる"),
+    ("query.html", "SPARQL で調べる"),
     ("product/index.html", "農薬の一覧"),
     ("pest/index.html", "病害虫・雑草の一覧"),
     ("about.html", "データの説明"),
