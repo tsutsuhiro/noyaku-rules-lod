@@ -22,10 +22,11 @@ from rdflib.namespace import DCTERMS, PROV, SKOS, VOID
 
 from noyaku import crops as crop_kinds
 from noyaku import rules
+from noyaku.about_page import about_page
 from noyaku.build_rdf import describe, write_dataset
 from noyaku.english_page import FILE_NAME as ENGLISH_FILE
 from noyaku.english_page import english_page
-from noyaku.front_page import count_facts, front_page
+from noyaku.front_page import ABOUT_FILE, count_facts, front_page
 from noyaku.layout import NOTICE, SITE_TITLE, shell
 from noyaku.links import build_links, links_beside
 from noyaku.rdf import (
@@ -129,6 +130,9 @@ def file_stem(path: str) -> str:
     return path + "index" if path == "" or path.endswith("/") else path
 
 
+LISTINGS = {"crop": "作物名", "pest": "病害虫・雑草", "product": "製品"}
+
+
 class Site:
     def __init__(self, uris: Uris, snapshot: str, triples: Iterable[Triple]) -> None:
         self.uris = uris
@@ -136,12 +140,15 @@ class Site:
         self.by_document: dict[str, list[Triple]] = defaultdict(list)
         self.labels: dict[str, str] = dict(_BUILT_IN_LABELS)
         self.incoming: dict[tuple[str, str], list[str]] = defaultdict(list)
+        self.broader: dict[str, str] = {}
         vocab = uris.vocab
         for triple in triples:
             subject, predicate, value = triple
             self.by_document[document_of(str(subject))].append(triple)
             if predicate in _LABEL_PROPERTIES and getattr(value, "language", None) in ("ja", None):
                 self.labels.setdefault(str(subject), str(value))
+            if predicate == SKOS.broader:
+                self.broader[str(subject)] = str(value)
             if predicate in (vocab.registeredAs, vocab.crop, vocab.pest):
                 self.incoming[(str(predicate), str(value))].append(str(subject))
 
@@ -325,6 +332,21 @@ class Site:
         number = document.rsplit("/", 1)[-1]
         return f"{label}({number})" if "/product/" in document else label
 
+    def trail(self, subject: str, kind: str, depth: int) -> str:
+        """トップから、一覧、上位の作物群をたどって、このページに至る道筋。"""
+        root = "../" * depth
+        steps = [f'<a href="{root}index.html">トップ</a>']
+        if kind in LISTINGS:
+            steps.append(f'<a href="{root}{kind}/index.html">{LISTINGS[kind]}の一覧</a>')
+        parents = []
+        parent = self.broader.get(subject)
+        while parent and parent not in parents:
+            parents.append(parent)
+            parent = self.broader.get(parent)
+        steps.extend(self.link(uri, depth) for uri in reversed(parents))
+        steps.append(escape(self.labels.get(subject, subject)))
+        return f'<nav class="trail" aria-label="このページの位置">{" &gt; ".join(steps)}</nav>'
+
     def page(self, subject: str, triples: list[Triple]) -> str:
         path = self.path_of(subject) or ""
         depth = path.count("/")
@@ -358,7 +380,7 @@ class Site:
             f'<link rel="alternate" type="application/ld+json" href="{escape(name)}.jsonld">'
         )
         body = (
-            f"<h1>{escape(title)}</h1>"
+            self.trail(subject, kind, depth) + f"<h1>{escape(title)}</h1>"
             f'<p class="uri">{escape(subject)}</p>'
             f'<p class="formats">同じ内容の RDF: <a href="{escape(name)}.ttl">Turtle</a>、'
             f'<a href="{escape(name)}.jsonld">JSON-LD</a></p>'
@@ -383,7 +405,10 @@ _FILTER_SCRIPT = (
     "document.querySelectorAll('#list li').forEach(function(li){"
     "var hit=li.textContent.normalize('NFKC').toLowerCase().indexOf(q)>=0;"
     "li.hidden=!hit;if(hit)n++;});"
-    "document.getElementById('shown').textContent=n.toLocaleString();});</script>"
+    "document.getElementById('shown').textContent=n.toLocaleString();});"
+    "var q=new URLSearchParams(location.search).get('q');"
+    "if(q){var f=document.getElementById('filter');f.value=q;"
+    "f.dispatchEvent(new Event('input'));}</script>"
 )
 
 
@@ -515,12 +540,15 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         )
         if not path.endswith("/"):
             written[path.split("/", 1)[0]] += 1
-    for kind, label in (("crop", "作物名"), ("pest", "病害虫・雑草"), ("product", "製品")):
+    for kind, label in LISTINGS.items():
         (out / kind / "index.html").write_text(_listing_page(site, kind, label), encoding="utf-8")
     facts = count_facts(uris, (t for triples in site.by_document.values() for t in triples))
     (out / "index.html").write_text(
         front_page(uris, SITE_TITLE, NOTICE, snapshot, facts, counts, site.labels),
         encoding="utf-8",
+    )
+    (out / ABOUT_FILE).write_text(
+        about_page(uris, NOTICE, snapshot, facts, counts, site.labels), encoding="utf-8"
     )
     (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
     _write_lookup_screen(uris, master, rows, out)

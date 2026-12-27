@@ -15,6 +15,7 @@ NAVIGATION = (
     ("crop/index.html", "作物名"),
     ("product/index.html", "製品"),
     ("pest/index.html", "病害虫・雑草"),
+    ("about.html", "データの説明"),
     ("verify.html", "確かめたこと"),
     ("en.html", "English"),
 )

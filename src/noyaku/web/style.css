@@ -119,3 +119,7 @@ td.outside { background: var(--stop-soft); color: var(--stop); font-weight: 700;
   .lookup input { min-width: 0; width: 100%; }
   .lookup label { width: 100%; }
 }
+
+.trail { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+figure { margin: 1rem 0; }
+figcaption { font-size: 0.85rem; color: var(--muted); }

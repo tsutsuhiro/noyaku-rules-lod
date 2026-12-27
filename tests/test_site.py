@@ -124,14 +124,50 @@ def test_crop_page_links_out_to_the_crop_vocabulary(site: Path) -> None:
     assert "skos:closeMatch <http://cavoc.org/cvo/ns/3/C1>" in turtle
 
 
-def test_front_page_states_counts_taken_from_the_data(site: Path) -> None:
+def test_front_page_is_short_and_leads_to_the_ways_in(site: Path) -> None:
     html = (site / "index.html").read_text(encoding="utf-8")
+    assert '<form class="lookup" action="crop/index.html"' in html
+    assert 'name="q"' in html
+    assert 'href="check.html"' in html
+    assert 'href="about.html"' in html
+    assert "農林水産省が作成・保証したものではありません" in html
+    assert "CC BY 4.0" in html
+
+
+def test_front_page_shows_the_judgments_of_one_crop(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("noyaku.front_page.EXAMPLE_CROP", "なす")
+    out = tmp_path / "out"
+    build_site(source_dir(tmp_path), out, BASE)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "<td>野菜類</td><td>作物群への登録</td><td>使える</td>" in html
+    assert f'href="crop/{EGGPLANT}.html"' in html
+    assert f'href="crop/{EGGPLANT}.ttl"' in html
+
+
+def test_about_page_explains_the_data_with_counts_a_figure_and_a_query(site: Path) -> None:
+    html = (site / "about.html").read_text(encoding="utf-8")
     assert "<td>作物名(作物群を含む)</td><td>2</td>" in html
     assert "<td>適用表の行</td><td>2</td>" in html
     assert "<td>作物群への登録</td><td>1</td><td>使える</td>" in html
-    assert "農林水産省が作成・保証したものではありません" in html
-    assert "CC BY 4.0" in html
-    assert 'href="check.html"' in html
+    assert "<svg" in html
+    assert "SELECT ?registeredName" in html
+    assert '<a href="about.html" aria-current="page">データの説明</a>' in html
+
+
+def test_resource_page_has_a_trail_back_to_its_listing_and_group(site: Path) -> None:
+    html = (site / f"crop/{EGGPLANT}.html").read_text(encoding="utf-8")
+    start = html.index('<nav class="trail"')
+    trail = html[start : html.index("</nav>", start)]
+    assert 'href="../index.html"' in trail
+    assert 'href="../crop/index.html"' in trail
+    assert f'href="../crop/{VEGETABLES}.html"' in trail
+
+
+def test_listing_can_be_opened_already_filtered(site: Path) -> None:
+    html = (site / "crop/index.html").read_text(encoding="utf-8")
+    assert "URLSearchParams" in html
 
 
 def test_dataset_page_and_dataset_file_state_the_same_triple_count(site: Path) -> None:
