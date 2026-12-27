@@ -137,17 +137,6 @@ def _problem(n: dict[str, str]) -> str:
     )
 
 
-def _lookup_example(uris: Uris, labels: dict[str, str]) -> str:
-    number, name = EXAMPLE_LOOKUP
-    product = labels.get(uris.base + f"product/{number}")
-    if not product or name not in crop_uris(uris, labels):
-        return ""
-    return (
-        f'<p>例: <a href="check.html?product={number}&amp;crop={escape(name)}">'
-        f"{escape(product)}と{name}</a></p>"
-    )
-
-
 def front_page(
     uris: Uris,
     title: str,
@@ -170,18 +159,6 @@ def front_page(
             (f"{total:,}", "トリプル"),
         )
     )
-    cards = (
-        '<div class="cards">'
-        '<div class="card"><h3><a href="crop/index.html">作物から調べる</a></h3>'
-        "<p>作物を選ぶと、関係する作物名と、その作物名の登録を使えるかを一覧できます。</p></div>"
-        '<div class="card"><h3><a href="check.html">製品と作物から調べる</a></h3>'
-        "<p>製品と作物を選ぶと、その製品の適用表から作物に関係する行を取り出し、"
-        "行ごとに使えるかを示します。</p>" + _lookup_example(uris, labels) + "</div>"
-        f'<div class="card"><h3><a href="{ABOUT_FILE}#files">データを使う</a></h3>'
-        "<p>全件を Turtle と N-Triples でダウンロードできます。"
-        "作物名・製品・病害虫の URI は、HTML、Turtle、JSON-LD で開けます。</p></div>"
-        "</div>"
-    )
     body = (
         f"<h1>{title}</h1>"
         f'<p class="lead">農薬登録情報提供システム(農林水産省)に載っている農薬 {n["products"]} 製品の適用表を、'
@@ -194,12 +171,10 @@ def front_page(
         'autocomplete="off"></label><button>探す</button></form>'
         + _problem(n)
         + _example(uris, facts, labels)
-        + "<h2>使い方</h2>"
-        + cards
         + "<h2>収録しているデータ</h2>"
         f'<div class="tiles">{tiles}</div>'
-        f'<p>データの構成、URI の形、判定の根拠、扱いの範囲は「<a href="{ABOUT_FILE}">データの説明</a>」に、'
-        '検査の方法と結果は「<a href="verify.html">確かめたこと</a>」にまとめています。</p>'
+        '<p>調べ方とデータの取り出し方は「<a href="usage.html">使い方</a>」に、'
+        f'データの構成、URI の形、判定の根拠、扱いの範囲は「<a href="{ABOUT_FILE}">データの説明</a>」にまとめています。</p>'
         "<h2>出典と利用条件</h2>"
         f'<p>出典:「農薬登録情報提供システム」(農林水産省)(<a href="{SOURCE_SYSTEM}">{SOURCE_SYSTEM}</a>)'
         f'({snapshot} に利用)、<a href="{TERMS_URL}">公共データ利用規約(第1.0版)</a>。'

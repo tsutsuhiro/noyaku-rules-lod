@@ -78,12 +78,26 @@ def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) 
     assert result.with_anchor > 0
 
 
-def test_verification_page_reports_what_was_measured_on_this_build(site: Path) -> None:
-    html = (site / "verify.html").read_text(encoding="utf-8")
-    assert "切れていたのは 0 本でした" in html
-    assert "結果が違った組は 0 組でした" in html
-    assert "製品と個別の作物の組を 1 組選び" in html
-    assert 'href="verify.html"' in (site / "index.html").read_text(encoding="utf-8")
+def test_site_has_no_verification_page_but_still_checks_itself(site: Path) -> None:
+    assert not (site / "verify.html").exists()
+    for name in ("index.html", "about.html", "usage.html", "check.html", "en.html"):
+        assert "verify.html" not in (site / name).read_text(encoding="utf-8"), name
+
+
+def test_notice_is_on_the_front_page_only(site: Path) -> None:
+    assert 'class="notice"' in (site / "index.html").read_text(encoding="utf-8")
+    for name in ("about.html", "usage.html", "check.html", f"crop/{EGGPLANT}.html"):
+        assert 'class="notice"' not in (site / name).read_text(encoding="utf-8"), name
+
+
+def test_ways_to_use_are_on_their_own_page(site: Path) -> None:
+    front = (site / "index.html").read_text(encoding="utf-8")
+    assert "<h2>使い方</h2>" not in front
+    assert 'href="usage.html"' in front
+    html = (site / "usage.html").read_text(encoding="utf-8")
+    assert '<a href="usage.html" aria-current="page">使い方</a>' in html
+    for target in ("crop/index.html", "check.html", "about.html#files", "about.html#query"):
+        assert f'href="{target}"' in html, target
 
 
 def test_listing_has_a_filter_and_marks_where_you_are(site: Path) -> None:
@@ -128,7 +142,6 @@ def test_front_page_is_short_and_leads_to_the_ways_in(site: Path) -> None:
     html = (site / "index.html").read_text(encoding="utf-8")
     assert '<form class="lookup" action="crop/index.html"' in html
     assert 'name="q"' in html
-    assert 'href="check.html"' in html
     assert 'href="about.html"' in html
     assert "農林水産省が作成・保証したものではありません" in html
     assert "CC BY 4.0" in html

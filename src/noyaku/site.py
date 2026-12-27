@@ -44,8 +44,8 @@ from noyaku.rdf import (
 )
 from noyaku.site_checks import SiteCheckError, check_links, compare_screen
 from noyaku.source_files import load_crop_master, read_applications
-from noyaku.verify_page import FILE_NAME as VERIFY_FILE
-from noyaku.verify_page import verify_page
+from noyaku.usage_page import FILE_NAME as USAGE_FILE
+from noyaku.usage_page import usage_page
 
 WEB_FILES = ("check.html", "check.js", "judge.js", "style.css")
 _BUILT_IN_LABELS = {
@@ -383,8 +383,7 @@ class Site:
             self.trail(subject, kind, depth) + f"<h1>{escape(title)}</h1>"
             f'<p class="uri">{escape(subject)}</p>'
             f'<p class="formats">同じ内容の RDF: <a href="{escape(name)}.ttl">Turtle</a>、'
-            f'<a href="{escape(name)}.jsonld">JSON-LD</a></p>'
-            f'<p class="notice">{NOTICE}</p>' + "".join(sections)
+            f'<a href="{escape(name)}.jsonld">JSON-LD</a></p>' + "".join(sections)
         )
         return shell(title, body, self.snapshot, root=root, head=head)
 
@@ -469,28 +468,12 @@ def _write_lookup_screen(uris: Uris, master: Any, rows: list[dict[str, str]], ou
             shutil.copyfile(path, out / name)
 
 
-def _write_verified(
-    site: Site, master: Any, rows: list[dict[str, str]], counts: dict[str, int], out: Path
-) -> None:
-    """書き出したページ群を確かめ、その結果を「確かめたこと」のページにする。
-
-    切れたリンクや、画面と規則の食い違いがあれば、失敗にする。
-    """
-    triples = sum(n for name, n in counts.items() if name not in ("dataset.ttl", "shapes.ttl"))
-    page = out / VERIFY_FILE
-
-    def write(links: Any, screen: Any) -> None:
-        text = verify_page(SITE_TITLE, NOTICE, site.snapshot, triples, links, screen)
-        page.write_text(text, encoding="utf-8")
-
-    write(None, None)
-    screen = compare_screen(site.uris, master, rows, out)
-    others = check_links(out, skip=page)
-    write(others, screen)
-    own = check_links(out, only=page)
-    broken = [*others.broken, *own.broken]
-    if broken:
-        raise SiteCheckError("切れたリンク: " + "、".join(broken[:10]))
+def _verify(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
+    """書き出したサイトを確かめる。切れたリンクや、画面と読み方の実装の食い違いがあれば失敗にする。"""
+    screen = compare_screen(uris, master, rows, out)
+    links = check_links(out)
+    if links.broken:
+        raise SiteCheckError("切れたリンク: " + "、".join(links.broken[:10]))
     if screen is not None and screen.different:
         raise SiteCheckError(f"画面と規則で結果が違う組: {screen.different[:10]}")
 
@@ -548,12 +531,13 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         encoding="utf-8",
     )
     (out / ABOUT_FILE).write_text(
-        about_page(uris, NOTICE, snapshot, facts, counts, site.labels), encoding="utf-8"
+        about_page(uris, snapshot, facts, counts, site.labels), encoding="utf-8"
     )
+    (out / USAGE_FILE).write_text(usage_page(uris, snapshot, site.labels), encoding="utf-8")
     (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
     _write_lookup_screen(uris, master, rows, out)
     (out / ".nojekyll").write_text("", encoding="utf-8")
-    _write_verified(site, master, rows, counts, out)
+    _verify(uris, master, rows, out)
     return dict(written)
 
 

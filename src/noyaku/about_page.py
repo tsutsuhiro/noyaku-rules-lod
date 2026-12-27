@@ -102,7 +102,6 @@ def _reading(label: str) -> str:
 
 def about_page(
     uris: Uris,
-    notice: str,
     snapshot: str,
     facts: dict[str, Any],
     dumps: dict[str, int],
@@ -141,7 +140,6 @@ def about_page(
         f"<p>農薬 {n['products']} 製品の適用表 {n['applications']} 行と、"
         f"適用表の作物名を個別の作物に使えるかの判定 {n['reaches']} 組を収めた Linked Open Data です"
         f"({snapshot} 時点)。</p>"
-        f'<p class="notice">{notice}</p>'
         f'<nav aria-label="このページの目次"><ul class="list">{contents}</ul></nav>'
         + heading["background"]
         + "<p>農薬は、ラベルの適用表に書かれた作物に、書かれた使用方法で使います。"
@@ -238,8 +236,7 @@ def about_page(
         + heading["files"]
         + table(("ファイル", "トリプル数"), dump_rows)
         + f'<p>形の定義は <a href="data/rdf/{snapshot}/shapes.ttl">shapes.ttl</a>(SHACL)です。'
-        "全件がこの形に合うことを確かめています"
-        '(<a href="verify.html">確かめたこと</a>)。</p>' + heading["scope"] + "<ul>"
+        "サイトを書き出すたびに検査し、全件がこの形に合っています。</p>" + heading["scope"] + "<ul>"
         f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
         f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
         "<li>読み方を決められない作物名は、どの作物にも使えるとは扱いません"

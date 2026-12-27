@@ -11,12 +11,12 @@ NOTICE = (
 )
 NAVIGATION = (
     ("index.html", "トップ"),
+    ("usage.html", "使い方"),
     ("check.html", "使えるか調べる"),
     ("crop/index.html", "作物名"),
     ("product/index.html", "製品"),
     ("pest/index.html", "病害虫・雑草"),
     ("about.html", "データの説明"),
-    ("verify.html", "確かめたこと"),
     ("en.html", "English"),
 )
 

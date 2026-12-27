@@ -71,8 +71,7 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         f'<p><a href="vocab.html">Vocabulary</a>, <a href="dataset/{snapshot}.html">dataset description</a>, '
         f'<a href="data/rdf/{snapshot}/shapes.ttl">SHACL shapes</a>, '
         f'<a href="{REPOSITORY}/tree/main/queries">example SPARQL queries</a>, '
-        '<a href="check.html">look-up screen (Japanese)</a>, '
-        '<a href="verify.html">what was verified (Japanese)</a>.</p>'
+        '<a href="check.html">look-up screen (Japanese)</a>.</p>'
         "<h2>Links to other vocabularies</h2>"
         f"<p>{n['links']} crop names are linked with <code>skos:closeMatch</code> to concepts of the "
         f'<a href="{CVO_PAGE}">Crop Vocabulary (CVO)</a>, which in turn links to AGROVOC. A link is made only '
