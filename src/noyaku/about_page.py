@@ -96,8 +96,8 @@ def _query(crop: str) -> str:
 
 def _reading(label: str) -> str:
     if label == rules.BASIS_UNINTERPRETED:
-        return "使えるとは扱わない"
-    return "使える" if label in COVERING_BASES else "使えない"
+        return "対象とは扱わない"
+    return "対象" if label in COVERING_BASES else "対象外"
 
 
 def about_page(
@@ -131,14 +131,14 @@ def about_page(
     )
     result = (
         f"<p>{snapshot} 時点のデータでは、結果は {covering:,} 件です。"
-        f'<a href="{path}.html">{EXAMPLE_CROP}のページ</a>で「使える」と表示される行と同じ内容です。</p>'
+        f'<a href="{path}.html">{EXAMPLE_CROP}のページ</a>で「対象」と表示される行と同じ内容です。</p>'
         if path
         else ""
     )
     body = (
         "<h1>データの説明</h1>"
         f"<p>農薬 {n['products']} 製品の適用表 {n['applications']} 行と、"
-        f"適用表の作物名を個別の作物に使えるかの判定 {n['reaches']} 組を収めた Linked Open Data です"
+        f"適用表の作物名ごとにどの作物が対象になるかの判定 {n['reaches']} 組を収めた Linked Open Data です"
         f"({snapshot} 時点)。</p>"
         f'<nav aria-label="このページの目次"><ul class="list">{contents}</ul></nav>'
         + heading["background"]
@@ -189,7 +189,7 @@ def about_page(
                 (
                     "作物名と作物の組の判定",
                     n["reaches"],
-                    "使えるかどうか、根拠の種類、上位の段数、根拠の Q&amp;A の項目。対象の作物のページに載っています",
+                    "対象になるかどうか、根拠の種類、上位の段数、根拠の Q&amp;A の項目。判定する作物のページに載っています",
                     "",
                 ),
             ],
@@ -216,7 +216,7 @@ def about_page(
         + example
         + heading["basis"]
         + f"<p>判定 {n['reaches']} 組を、根拠の種類で分けた数です。</p>"
-        + table(("根拠の種類", "組の数", "判定"), basis_rows)
+        + table(("根拠の種類", "組の数", "作物は対象か"), basis_rows)
         + "<p>判定には「上位の段数」も付けています。0 は作物そのもの、1 はすぐ上の作物群で、"
         "数が大きいほど広い作物群です。作物そのものと作物群の両方に登録があるときは、"
         "段数の小さい登録の内容に従います。</p>"
@@ -228,7 +228,7 @@ def about_page(
         "CVO の概念からは、AGROVOC などの語彙へのリンクをたどれます。"
         f'対応表は <a href="{REPOSITORY}/blob/main/data/links/cvo.csv">cvo.csv</a> です。</p>'
         + heading["query"]
-        + f"<p>問い: {EXAMPLE_CROP}に登録を使える作物名は、どれか。</p>"
+        + f"<p>問い: 適用表にどの作物名が書かれていれば、{EXAMPLE_CROP}は対象になるか。</p>"
         + f"<pre><code>{escape(_query(EXAMPLE_CROP))}</code></pre>"
         + result
         + "<p>crops.ttl、vocab.ttl、reach.nt.gz を RDF ストアに読み込むと実行できます。"
@@ -239,7 +239,7 @@ def about_page(
         "サイトを書き出すたびに検査し、全件がこの形に合っています。</p>" + heading["scope"] + "<ul>"
         f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
         f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
-        "<li>読み方を決められない作物名は、どの作物にも使えるとは扱いません"
+        "<li>読み方を決められない作物名は、どの作物も対象とは扱いません"
         f"(判定 {facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} 組)。</li>"
         f"<li>作物名の一覧にない作物名を使う適用表の行が {n['without_crop_item']} 行あり、"
         "これらの行は判定していません。</li>"

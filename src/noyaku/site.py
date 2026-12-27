@@ -207,7 +207,7 @@ class Site:
         return "<br>".join(sorted(self.value(value, depth) for value in values))
 
     def reach_table(self, subject: str, triples: list[Triple], depth: int) -> str:
-        """この作物に関係する登録の作物名を、使えるもの、段の小さいものから並べる。"""
+        """この作物に関係する作物名を、この作物が対象になるもの、段の小さいものから並べる。"""
         vocab = self.uris.vocab
         rows = []
         for uri, cells in self._items(subject, triples).items():
@@ -221,11 +221,11 @@ class Site:
             name = self.labels.get(str(cells[str(vocab.registeredAs)][0]), "")
             row_class = "reaches" if covers else "undecided" if undecided else "no-reach"
             reach_badge = (
-                '<span class="badge yes">使える</span>'
+                '<span class="badge yes">対象</span>'
                 if covers
-                else '<span class="badge check">決められない</span>'
+                else '<span class="badge check">判断できない</span>'
                 if undecided
-                else '<span class="badge no">使えない</span>'
+                else '<span class="badge no">対象外</span>'
             )
             review_badge = '<span class="badge check">要確認</span>' if review else ""
             html = (
@@ -240,11 +240,12 @@ class Site:
             rows.append(((not covers, level, name), html))
         if not rows:
             return ""
+        crop = escape(self.labels.get(subject, "この作物"))
         head = "".join(
             f"<th>{title}</th>"
             for title in (
-                "作物名",
-                "この作物に使えるか",
+                "適用表の作物名",
+                f"{crop}は対象か",
                 "根拠",
                 "上位の段数",
                 "ラベルでの確認",
@@ -253,12 +254,15 @@ class Site:
         )
         body = "".join(html for _, html in sorted(rows))
         return (
-            "<p>「この作物に使えるか」は、その作物名への登録の内容で、"
-            "この作物に農薬を使えるかを示します。"
-            "上位の段数は、0 が作物そのもの、1 がすぐ上の作物群で、"
-            "数が大きいほど広い作物群です。登録が重なるときは、段数の小さい登録の内容に従います。"
-            "除外や条件の付いた作物名、廃止された作物群などを通した判定には「要確認」を付けています。"
-            "製品のラベルの記載で確かめてください。</p>"
+            f"<p>農薬の適用表に下の作物名が書かれているとき、{crop}がその対象に含まれるかを示します。</p>"
+            "<ul>"
+            f"<li>対象: 適用表にこの作物名が書かれた農薬は、{crop}にも使えます。</li>"
+            f"<li>対象外: {crop}は、この作物名から除かれています。</li>"
+            "<li>判断できない: 作物名の書き方からは決められません。</li>"
+            "<li>要確認: 除外や条件の付いた作物名です。製品のラベルで確かめてください。</li>"
+            "</ul>"
+            f"<p>上位の段数は、作物名の広さです。0 は{crop}そのもの、数が大きいほど広い作物群です。"
+            "同じ農薬に複数の作物名で登録があるときは、数の小さいほうの内容に従います。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
@@ -357,7 +361,7 @@ class Site:
         sections = [f"<h2>この URI が表すもの</h2>{self.property_table(subject, triples, depth)}"]
         if kind == "crop":
             table = self.reach_table(subject, triples, depth)
-            heading = "この作物に関係する登録の作物名"
+            heading = f"{escape(title)}が対象になる作物名、ならない作物名"
         elif kind == "product":
             table = self.application_table(subject, triples, depth)
             heading = "適用表"
@@ -367,7 +371,7 @@ class Site:
         if table:
             sections.append(f"<h2>{heading}</h2>{table}")
         for predicate, heading, by_document in (
-            (vocab.registeredAs, "この作物名の登録を使えるか判定した作物", False),
+            (vocab.registeredAs, "この作物名の対象になるかを判定した作物", False),
             (vocab.crop, "この作物名で登録している製品", True),
             (vocab.pest, "この病害虫・雑草の登録がある製品", True),
         ):

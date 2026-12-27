@@ -169,7 +169,7 @@ def test_about_page_explains_the_data_with_counts_a_figure_and_a_query(site: Pat
     html = (site / "about.html").read_text(encoding="utf-8")
     assert "<td>作物名(作物群を含む)</td><td>2</td>" in html
     assert "<td>適用表の行</td><td>2</td>" in html
-    assert "<td>作物群への登録</td><td>1</td><td>使える</td>" in html
+    assert "<td>作物群への登録</td><td>1</td><td>対象</td>" in html
     assert "<svg" in html
     assert "SELECT ?registeredName" in html
     assert '<a href="about.html" aria-current="page">データの説明</a>' in html
@@ -201,3 +201,10 @@ def test_dumps_are_served_from_the_place_the_description_names(site: Path) -> No
     for name in ("crops.ttl", "applications.nt.gz", "reach.nt.gz"):
         assert f"{BASE}data/rdf/2026-12-26/{name}" in description
         assert (site / "data/rdf/2026-12-26" / name).exists()
+
+
+def test_crop_page_says_in_the_reader_s_words_whether_the_crop_is_covered(site: Path) -> None:
+    html = (site / f"crop/{EGGPLANT}.html").read_text(encoding="utf-8")
+    assert "<th>なすは対象か</th>" in html
+    assert '<span class="badge yes">対象</span>' in html
+    assert "適用表に下の作物名が書かれているとき" in html

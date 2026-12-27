@@ -104,12 +104,12 @@ def _example(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
     path = crop[len(uris.base) :]
     others = len(records) - len(covering)
     return (
-        f"<h2>例: {EXAMPLE_CROP}に使える登録</h2>"
-        f"<p>{EXAMPLE_CROP}に登録を使える作物名は、{len(covering):,} 件あります。次の表はその一部です。"
-        f"「{EXAMPLE_CROP}」と書かれていない作物名の登録も、{EXAMPLE_CROP}に使えます。</p>"
+        f"<h2>例: {EXAMPLE_CROP}が対象になる作物名</h2>"
+        f"<p>適用表に次のような作物名が書かれた農薬は、{EXAMPLE_CROP}も対象です。"
+        f"{EXAMPLE_CROP}が対象になる作物名は {len(covering):,} 件あり、表はその一部です。</p>"
         + table(("適用表の作物名",), rows)
         + f"<p>このほか、{EXAMPLE_CROP}を含む作物群の名前でも、{EXAMPLE_CROP}が除かれているなどの理由で"
-        f"使えない作物名や、読み方を決められない作物名が {others:,} 件あります。</p>"
+        f"対象外になる作物名や、読み方を決められない作物名が {others:,} 件あります。</p>"
         f'<p><a href="{path}.html">{EXAMPLE_CROP}の判定をすべて見る</a>'
         f'(同じ内容の RDF: <a href="{path}.ttl">Turtle</a>、<a href="{path}.jsonld">JSON-LD</a>)</p>'
     )
@@ -129,11 +129,11 @@ def _problem(n: dict[str, str]) -> str:
         "プログラムで調べる場合も、適用表の作物名は文字で書かれているため、"
         "どの作物名がどの作物を含むかの読み方を、利用者がそれぞれ実装することになります。</p>"
         "<h2>このデータが解決すること</h2>"
-        f"<p>このデータでは、作物名 {n['crop_items']} 件のそれぞれについて、その登録をどの作物に使えるかを、"
+        f"<p>このデータでは、作物名 {n['crop_items']} 件のそれぞれについて、どの作物が対象になるかを、"
         "農林水産省の通知と Q&amp;A の読み方に沿って、あらかじめ判定してあります。"
-        "作物を1つ指定すれば、登録を使える作物名が、作物群の名前や除外付きの名前も含めて得られます。"
+        "作物を1つ指定すれば、その作物が対象になる作物名が、作物群の名前や除外付きの名前も含めて得られます。"
         "判定ごとに、根拠の種類と根拠にした Q&amp;A の項目を付けているので、"
-        "使える理由と使えない理由を確かめられます。</p>"
+        "対象になる理由と対象外になる理由を確かめられます。</p>"
     )
 
 
@@ -162,7 +162,7 @@ def front_page(
     body = (
         f"<h1>{title}</h1>"
         f'<p class="lead">農薬登録情報提供システム(農林水産省)に載っている農薬 {n["products"]} 製品の適用表を、'
-        "Linked Open Data にしました。適用表の作物名ごとに、その登録をどの作物に使えるかを、"
+        "Linked Open Data にしました。適用表の作物名ごとに、どの作物が対象になるかを、"
         "農林水産省の通知と Q&amp;A に沿って判定し、根拠とともに収めています。</p>"
         f'<p class="count">{snapshot} 時点のデータ</p>'
         f'<p class="notice">{notice}</p>'

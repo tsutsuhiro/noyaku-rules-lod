@@ -136,9 +136,9 @@ _CLASSES = [
     ),
     (
         "Reach",
-        "作物名の登録を作物に使えるかの判定",
-        "Whether a registered crop name applies to a crop",
-        "ある作物名で登録された農薬を、登録の内容に従ってある個別の作物に使えるかと、その根拠。",
+        "作物名が作物を対象に含むかの判定",
+        "Whether a registered crop name covers a crop",
+        "適用表にある作物名が書かれているとき、ある個別の作物がその対象に含まれるかと、その根拠。",
     ),
     (
         "QaItem",
@@ -174,7 +174,7 @@ _PROPERTIES = [
     ("registeredAs", "登録の作物名", "registered crop name", "判定する登録の作物名。"),
     ("targetCrop", "対象の作物", "target crop", "登録を使えるかを判定する個別の作物。"),
     ("basis", "根拠", "basis", "使える、または使えないと判定した根拠の種類。"),
-    ("covers", "使える", "applies", "登録の内容に従って対象の作物に使えると判定したとき true。"),
+    ("covers", "対象に含む", "covers", "判定する作物が、その作物名の対象に含まれるとき true。"),
     (
         "level",
         "上位の段数",

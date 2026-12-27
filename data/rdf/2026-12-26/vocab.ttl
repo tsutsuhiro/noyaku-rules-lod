@@ -30,9 +30,9 @@ nrl:Product a owl:Class ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
 
 nrl:Reach a owl:Class ;
-    rdfs:label "Whether a registered crop name applies to a crop"@en,
-        "作物名の登録を作物に使えるかの判定"@ja ;
-    rdfs:comment "ある作物名で登録された農薬を、登録の内容に従ってある個別の作物に使えるかと、その根拠。"@ja ;
+    rdfs:label "Whether a registered crop name covers a crop"@en,
+        "作物名が作物を対象に含むかの判定"@ja ;
+    rdfs:comment "適用表にある作物名が書かれているとき、ある個別の作物がその対象に含まれるかと、その根拠。"@ja ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
 
 nrl:baseItem a rdf:Property ;
@@ -96,9 +96,9 @@ nrl:condition a rdf:Property ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
 
 nrl:covers a rdf:Property ;
-    rdfs:label "applies"@en,
-        "使える"@ja ;
-    rdfs:comment "登録の内容に従って対象の作物に使えると判定したとき true。"@ja ;
+    rdfs:label "covers"@en,
+        "対象に含む"@ja ;
+    rdfs:comment "判定する作物が、その作物名の対象に含まれるとき true。"@ja ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> .
 
 nrl:crop a rdf:Property ;
