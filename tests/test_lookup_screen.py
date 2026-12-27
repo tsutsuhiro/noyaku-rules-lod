@@ -2,21 +2,16 @@
 
 import csv
 import json
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
 
-from noyaku.rdf import Uris, application_id
-from noyaku.rules import MODE_PER_PEST, MODE_STRICT, judge_product
+from noyaku.rdf import Uris
 from noyaku.site import build_site
+from noyaku.site_checks import expected_rows, run_screen
 from noyaku.source_files import load_crop_master, read_applications
 
 BASE = "https://example.org/n/"
-ROOT = Path(__file__).parent.parent
-JUDGE = ROOT / "src" / "noyaku" / "web" / "judge.js"
-RUNNER = Path(__file__).parent / "judge_cases.mjs"
 COLUMNS = [
     "登録番号",
     "農薬の種類",
@@ -92,37 +87,17 @@ def built(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
     return source, out
 
 
-def expected(source: Path) -> list[dict]:
+def expected(source: Path) -> list[list[list[str]]]:
     uris = Uris(BASE)
     master = load_crop_master(source / "crops.json")
     rows = read_applications(source / "applications.csv")
-    results = []
-    for number, code in CASES:
-        own = [row for row in rows if row["登録番号"] == number]
-        strict = judge_product(master, own, master.by_code[code], MODE_STRICT)
-        per_pest = judge_product(master, own, master.by_code[code], MODE_PER_PEST)
-        results.append(
-            sorted(
-                [str(uris.application(application_id(row))), s.status, p.status]
-                for row, s, p in zip(own, strict, per_pest, strict=True)
-                if s.status is not None
-            )
-        )
-    return results
+    return [expected_rows(uris, master, rows, pair) for pair in CASES]
 
 
 def from_screen(site: Path, tmp_path: Path) -> list[dict]:
-    cases = tmp_path / "cases.json"
-    cases.write_text(json.dumps(CASES), encoding="utf-8")
-    node = shutil.which("node")
-    assert node, "node が要る"
-    done = subprocess.run(
-        [node, str(RUNNER), str(JUDGE), str(site), str(cases)],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return json.loads(done.stdout)
+    results = run_screen(site, CASES)
+    assert results is not None, "node が要る"
+    return results
 
 
 def test_screen_reads_every_row_as_the_rules_do(built: tuple[Path, Path], tmp_path: Path) -> None:

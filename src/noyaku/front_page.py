@@ -101,6 +101,7 @@ def front_page(
         '<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{title}</title><link rel="stylesheet" href="style.css"></head><body>'
+        '<nav><a href="en.html">English</a></nav>'
         f"<h1>{title}</h1>"
         f"<p>{snapshot} 時点のデータです。</p>"
         f'<p class="notice">{notice}</p>'
@@ -163,7 +164,7 @@ def front_page(
         + f'<p><a href="vocab.html">語彙</a>、<a href="dataset/{snapshot}.html">データの説明</a>、'
         f'<a href="data/rdf/{snapshot}/shapes.ttl">データの形(SHACL)</a>、'
         f'<a href="{REPOSITORY}/tree/main/queries">問い合わせの例(SPARQL)</a>。</p>'
-        "<h2>確かめたこと</h2><ul>"
+        '<h2>確かめたこと</h2><p><a href="verify.html">何を、どう確かめたか(数と手順)</a></p><ul>'
         f"<li>読み方の規則が、通知の Q&amp;A の Q1〜Q13 の事例どおりに働くこと"
         f'(<a href="{REPOSITORY}/blob/main/tests/test_rules_qa.py">テスト</a>)</li>'
         "<li>書き出した RDF の全件が、データの形(SHACL)に合うこと</li>"

@@ -6,6 +6,7 @@ from rdflib import RDF, Graph
 
 from noyaku.rdf import Uris, application_id
 from noyaku.site import build_site
+from noyaku.site_checks import check_links
 from tests.test_build_rdf import BASE, COLUMNS, ROWS, source_dir
 
 U = Uris(BASE)
@@ -62,7 +63,7 @@ def test_registered_name_page_lists_the_crops_and_products_it_concerns(site: Pat
 
 
 def test_every_page_carries_the_notice_and_the_source(site: Path) -> None:
-    pages = [p for p in site.rglob("*.html") if p.name != "index.html"]
+    pages = [p for p in site.rglob("*.html") if p.name not in ("index.html", "en.html")]
     assert pages
     for page in pages:
         text = page.read_text(encoding="utf-8")
@@ -84,6 +85,30 @@ def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) 
                 assert f'id="{fragment}"' in file.read_text(encoding="utf-8"), f"{page}: {href}"
             checked += 1
     assert checked > 20
+
+
+def test_verification_page_reports_what_was_measured_on_this_build(site: Path) -> None:
+    html = (site / "verify.html").read_text(encoding="utf-8")
+    assert "切れているものは 0 本でした" in html
+    assert "結果が違う組は 0 組でした" in html
+    assert "製品と個別の作物の組を 1 組選び" in html
+    assert 'href="verify.html"' in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_build_fails_when_a_page_has_a_broken_link(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    build_site(source_dir(tmp_path), out, BASE)
+    (out / "pest" / "00010001.html").unlink()
+    assert check_links(out).broken
+
+
+def test_english_page_states_the_same_counts_and_the_notice(site: Path) -> None:
+    html = (site / "en.html").read_text(encoding="utf-8")
+    assert '<html lang="en">' in html
+    assert "<td>Products</td><td>1</td>" in html
+    assert "It is not made or endorsed by MAFF" in html
+    assert "Always check the product label before use" in html
+    assert 'href="en.html"' in (site / "index.html").read_text(encoding="utf-8")
 
 
 def test_crop_page_links_out_to_the_crop_vocabulary(site: Path) -> None:
