@@ -123,3 +123,4 @@ td.outside { background: var(--stop-soft); color: var(--stop); font-weight: 700;
 .trail { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
 figure { margin: 1rem 0; }
 figcaption { font-size: 0.85rem; color: var(--muted); }
+.video video { display: block; width: 100%; max-width: 960px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }

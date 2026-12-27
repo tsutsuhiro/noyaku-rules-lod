@@ -163,6 +163,11 @@ def front_page(
         "Linked Open Data(プログラムからも使える公開データ)として公開しています。</p>"
         f'<p class="count">{snapshot} 時点のデータ</p>'
         f'<p class="notice">{notice}</p>'
+        '<figure class="video"><video controls preload="metadata" poster="intro.jpg" '
+        'width="1920" height="1080" aria-describedby="video-note">'
+        '<source src="intro.mp4" type="video/mp4"></video>'
+        '<figcaption id="video-note">紹介動画(50秒、音声なし)。解決したい課題と、このデータが解決することを、'
+        "数字で説明します。同じ内容を、この下に文章で書いています。</figcaption></figure>"
         '<form class="lookup" action="crop/index.html" method="get">'
         '<label>作物名で調べる<input name="q" type="search" placeholder="例: ブロッコリー" '
         'autocomplete="off"></label><button>調べる</button></form>'

@@ -1,0 +1,417 @@
+{
+ "snapshot": "2026-12-26",
+ "crop": "ブロッコリー",
+ "names": [
+  {
+   "name": "ブロッコリー",
+   "result": "covering",
+   "level": 0,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "ブロッコリー(移植栽培)",
+   "result": "covering",
+   "level": 0,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "はなやさい類",
+   "result": "covering",
+   "level": 1,
+   "plain_group": true,
+   "has_crop_name": false
+  },
+  {
+   "name": "あぶらな科野菜(花蕾及び茎)",
+   "result": "covering",
+   "level": 2,
+   "plain_group": true,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類",
+   "result": "covering",
+   "level": 3,
+   "plain_group": true,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(施設栽培)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(水耕栽培)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(露地栽培)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(なすを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(いちごを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(いも類を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(トマトを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(はくさいを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(キャベツを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(ほうれんそうを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(豆類(種実)を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(はつかだいこんを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(豆類(未成熟)を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(キャベツ、たまねぎを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(キャベツ、はくさいを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(トマト、ミニトマトを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(かぼちゃ、ズッキーニを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(パセリ、えごま(葉)を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(はくさい、えごま(葉)を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(施設栽培、ただし、いちごを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(いちご、トマト、ミニトマトを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(豆類(種実)、豆類(未成熟)を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(きゅうり、かぼちゃ、ズッキーニを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(きゅうり、いちご、トマト、ミニトマトを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(なす、トマト、ミニトマト、しゅんぎくを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(施設栽培、ただし、トマト、ミニトマトを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(いちご、トマト、ミニトマト、きゅうり、なすを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(きゅうり、なす、すいか、メロン、いちご、ばれいしょを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(いちご、はくさい、キャベツ、レタス、非結球レタス、れんこんを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(だいこん、えだまめ、ねぎ、たまねぎ、トマト、きゅうり、なすを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(すいか、かぼちゃ、トマト、ミニトマト、ねぎ、わけぎ、あさつき、いちごを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(えだまめ、たらのき、ねぎ、たまねぎ、レタス、ほうれんそう、アスパラガスを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(トマト、ミニトマト、ピーマン、ほうれんそう、食用ゆり、食用ぎく、きく(葉)、セルリー、なす、にら、パセリ、しそを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(いちご、はくさい、アスパラガス、セルリー、非結球あぶらな科葉菜類、キャベツ、レタス、非結球レタス、ふき、れんこんを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(きゅうり、トマト、なす、アスパラガス、ほうれんそう、たらのき、レタス、オリーブ(葉)、びわ(葉)、ピーマン及びとうがらし類、にんじん、薬用にんじん、だいこん、ねぎ、たまねぎ、豆類(種実)、えだまめ、かんしょを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(えだまめ、キャベツ、はつかだいこん、だいこん、とうがらし類、にんじん、ピーマン、ねぎ、たまねぎ、アスパラガス、オリーブ(葉)、きゅうり、しゃくやく(薬用)、たらのき、トマト、なす、びわ(葉)、ほうれんそう、レタス、薬用にんじんを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(だいこん、えだまめ、豆類(種実、ただし、らっかせいを除く)、いも類、ねぎ、たまねぎ、トマト、きゅうり、なす、アスパラガス、オリーブ(葉)、たらのき、びわ(葉)、ほうれんそう、レタス、とうがらし類、にんじん、ピーマン、薬用にんじんを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(えだまめ、はくさい、キャベツ、アスパラガス、レタス、ねぎ、たまねぎ、にんにく、ほうれんそう、にんじん、だいこん、トマト、ピーマン、とうがらし類、きゅうり、なす、びわ(葉)、オリーブ(葉)、たらのき、薬用にんじん、いも類、豆類(種実)を除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(えだまめ、キャベツ、はつかだいこん、だいこん、とうがらし類、にんじん、ピーマン、ねぎ、たまねぎ、アスパラガス、オリーブ(葉)、きゅうり、たらのき、トマト、なす、びわ(葉)、ほうれんそう、レタス、薬用にんじん、豆類(種実、ただし、らっかせいを除く)、かんしょを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(えだまめ、たらのき、はくさい、キャベツ、レタス、ねぎ、たまねぎ、ほうれんそう、にんじん、だいこん、はつかだいこん、アスパラガス、トマト、きゅうり、なす、オリーブ(葉)、ピーマン及びとうがらし類、びわ(葉)、薬用にんじん、てんさい、豆類(種実、ただし、らっかせいを除く)、かんしょ、ばれいしょを除く)",
+   "result": "covering",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "はなやさい類(ブロッコリーを除く)",
+   "result": "excluded",
+   "level": 1,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "はなやさい類(カリフラワー、ブロッコリーを除く)",
+   "result": "excluded",
+   "level": 1,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "あぶらな科野菜",
+   "result": "undecided",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "あぶらな科野菜(キャベツを除く)",
+   "result": "undecided",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "あぶらな科野菜(キャベツ、こまつなを除く)",
+   "result": "undecided",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(はくさい、ブロッコリー、キャベツを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "野菜類(キャベツ、カリフラワー、ブロッコリーを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "野菜類(ピーマン、きゅうり、キャベツ、カリフラワー、ブロッコリーを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "野菜類(結球あぶらな科葉菜類、非結球あぶらな科葉菜類、あぶらな科野菜(花蕾及び茎)、だいこん、ねぎ、トマト、ミニトマトを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(だいこん、はくさい、ブロッコリー、キャベツ、レタス、非結球レタス、かぼちゃ、ズッキーニ、しょうが、トマト、ミニトマトを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": true
+  },
+  {
+   "name": "野菜類(結球あぶらな科葉菜類、非結球あぶらな科葉菜類、あぶらな科野菜(花蕾及び茎)、だいこん、ねぎ、トマト、ミニトマト、なすを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": false
+  },
+  {
+   "name": "野菜類(レタス、キャベツ、はくさい、カリフラワー、ブロッコリー、ねぎ、だいこん、にんじん、ごぼう、たまねぎ、トマト、きゅうり、すいか、メロン、なす、ほうれんそう、ピーマン、かぼちゃ、アスパラガス、パセリ、ふき、みょうが(花穂)、みょうが(茎葉)、うど、やまのいも(むかご)、しょうが、にんにく、たけのこ、いちごを除く)",
+   "result": "excluded",
+   "level": 3,
+   "plain_group": false,
+   "has_crop_name": true
+  }
+ ],
+ "names_covering": 45,
+ "names_with_crop_name": 2,
+ "names_excluded": 9,
+ "names_undecided": 3,
+ "crop_pesticides": 567,
+ "crop_pesticides_by_own_name": 313,
+ "pairs": 180690,
+ "pairs_by_own_name": 25967,
+ "pesticides": 3736,
+ "rows": 100272,
+ "crop_names": 1560,
+ "judgments": 34311
+}

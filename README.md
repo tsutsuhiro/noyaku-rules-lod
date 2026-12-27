@@ -154,6 +154,10 @@ uv run python -m noyaku.changes data/source/2026-12-26 data/source/<新しい時
 
 `data/links/cvo.csv` には、農作物語彙体系(CVO)ver.3.12 の概念の URI と日本語の名前を収めています。CVO は CC BY 4.0 で公開されています(https://cavoc.org/cvo.html)。
 
+## 紹介動画
+
+サイトの最初のページの動画(`src/noyaku/web/intro.mp4`、50 秒、音声なし)は、`video/` のプログラムで描いています(Go、Ebitengine)。作り方、場面、数字の出どころは `video/README.md` にあります。
+
 ## 動かし方
 
 ```

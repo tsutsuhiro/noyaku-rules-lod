@@ -207,3 +207,12 @@ def test_crop_page_says_in_the_reader_s_words_whether_the_crop_is_covered(site: 
     assert "<th>なすは対象か</th>" in html
     assert '<span class="badge yes">対象</span>' in html
     assert "適用表に下の作物名が書かれているとき" in html
+
+
+def test_front_page_plays_the_introduction_video(site: Path) -> None:
+    html = (site / "index.html").read_text(encoding="utf-8")
+    assert '<video controls preload="metadata" poster="intro.jpg"' in html
+    assert '<source src="intro.mp4" type="video/mp4">' in html
+    assert (site / "intro.mp4").stat().st_size > 100_000
+    assert (site / "intro.jpg").exists()
+    assert html.index("<video") < html.index("解決したい課題")

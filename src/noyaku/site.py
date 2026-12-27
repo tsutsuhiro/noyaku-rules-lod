@@ -47,7 +47,7 @@ from noyaku.source_files import load_crop_master, read_applications
 from noyaku.usage_page import FILE_NAME as USAGE_FILE
 from noyaku.usage_page import usage_page
 
-WEB_FILES = ("check.html", "check.js", "judge.js", "style.css")
+WEB_FILES = ("check.html", "check.js", "judge.js", "style.css", "intro.mp4", "intro.jpg")
 _BUILT_IN_LABELS = {
     str(RDF.type): "種類",
     str(SKOS.prefLabel): "名前",
