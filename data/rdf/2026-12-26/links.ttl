@@ -1,0 +1,642 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1134> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1171> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1141> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1147> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1126> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1136> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1144> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C9> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1173> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1152> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1158> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1176> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1129> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000180000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1161> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000190000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1150> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000200000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1166> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1156> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100100000000220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1132> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C10> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C817> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C816> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100200000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C819> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100201000000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C833> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100300000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C825> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100301000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C829> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100301000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C828> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C824> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C827> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100302000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C831> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100400000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C950> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C692> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C597> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C604> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C603> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C494> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C811> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C815> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/100401000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1217> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C780> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C363> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C27> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1191> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C841> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C840> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C717> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1178> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1036> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000180000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C471> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C781> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1025> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000230000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C802> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000240000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C705> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000260000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1182> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000270000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C487> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000280000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C496> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000290000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C373> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000300000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1037> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000310000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1029> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000320000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C486> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/109900000000330000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C480> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C513> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C515> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1196> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150100000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C521> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C369> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C168> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C378> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C591> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C595> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C214> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C414> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C13> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C648> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C650> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C218> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C417> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C33> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150200000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C583> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1223> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1224> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1237> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1238> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150301000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1226> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1239> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1244> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1243> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1242> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C8> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150302000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1245> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1108> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1076> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1083> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1105> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C3> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1062> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1070> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150401000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1042> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1052> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1075> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1085> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1090> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1118> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150402000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1063> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C341> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C344> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C332> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C351> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C308> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C360> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C361> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150501000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C357> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C354> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C309> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C336> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150502000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C312> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C750> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C6> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C757> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150600000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C758> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C737> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C721> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C730> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C732> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150601010000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C741> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C81> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C90> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150701000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C92> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150702000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C43> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C302> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C873> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C343> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C711> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C713> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C734> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C767> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C290> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C681> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1219> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150800000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C253> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C39> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C64> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C82> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C158> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C46> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C108> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C123> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C65> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C132> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C206> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C222> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C223> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C86> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C149> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C208> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C185> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C97> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C186> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801010000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C184> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C154> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C115> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150801020000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C127> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C85> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C155> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150802000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C88> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C617> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C639> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C662> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C618> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C612> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C668> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150803000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C644> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C411> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C412> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C436> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C435> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150804010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C441> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C444> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C404> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C460> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C425> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C381> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C379> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C424> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150805000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C383> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C553> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C573> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C559> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C568> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C550> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C539> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C551> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150806000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C538> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C854> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C22> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C14> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150807000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C23> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1255> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C304> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C434> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150900000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C497> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150901000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C517> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150901000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C526> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150902000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C423> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/150902000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C453> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1276> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C766> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C410> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C863> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C506> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C761> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C607> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C510> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C397> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C806> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C534> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C419> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/151000000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C570> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C28> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C7> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C11> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1192> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C375> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C446> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1027> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C213> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C371> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1180> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000130000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C599> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1280> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000150000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C372> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C495> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000170000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C800> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000180000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C801> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000190000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1193> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000200000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C276> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C305> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C416> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000240000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C820> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000260000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C20> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000270000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C300> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000290000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C296> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000300000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C234> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000320000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C784> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000000330000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C715> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000001010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C587> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159000000001020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1496> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C385> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C847> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C634> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000070000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1278> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C686> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C615> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C627> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/159900000000160000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1521> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C465> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C467> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1189> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C867> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C676> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/200000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C813> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C269> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C265> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C268> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250100020000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C270> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250300000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C677> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250301000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C21> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C287> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C252> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302010000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C285> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250302010000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C255> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250303000000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C294> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/250303000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C295> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C554> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C62> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C500> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C281> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C366> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C204> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000100000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C350> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/280000000000110000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C32> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C288> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000040000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C250> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300000000000050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C283> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/300400000000000000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C291> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001050000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1279> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001060000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C394> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C236> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C708> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001140000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C765> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001200000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C406> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001220000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C390> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001300000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C418> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001340000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C449> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001350000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1032> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001450000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C211> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001490000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C864> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001600000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C808> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001610000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C608> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001620000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C428> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001670000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C511> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001700000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C748> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001710000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C398> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001720000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C753> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001790000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1266> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001800000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C535> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001850000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1287> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/400000000001860000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C876> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000210000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1320> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000410000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C799> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000480000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1342> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000550000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1329> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000580000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1351> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000000800000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1186> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500000000001090000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C243> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500400000000010000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1315> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/500500000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1338> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000020000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C241> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000080000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C1286> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/550000000000120000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C746> .
+
+<https://tsutsuhiro.github.io/noyaku-rules-lod/crop/910100000000030000> skos:closeMatch <http://cavoc.org/cvo/ns/3/C267> .
+

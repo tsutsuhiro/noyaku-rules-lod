@@ -23,6 +23,7 @@ from rdflib.namespace import DCTERMS, SKOS
 from noyaku import crops as crop_kinds
 from noyaku.build_rdf import describe, write_dataset
 from noyaku.front_page import count_facts, front_page
+from noyaku.links import build_links, links_beside
 from noyaku.rdf import (
     BASIS_SLUGS,
     DEFAULT_BASE,
@@ -65,6 +66,8 @@ _BUILT_IN_LABELS = {
     str(SKOS.altLabel): "別の書き方",
     str(SKOS.notation): "番号",
     str(SKOS.broader): "上位の作物群",
+    str(SKOS.closeMatch): "近い意味の、外の語彙の概念",
+    str(SKOS.Concept): "概念",
     str(SKOS.inScheme): "属する体系",
     str(SKOS.topConceptOf): "最上位",
     str(SKOS.definition): "説明",
@@ -291,6 +294,7 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
     pests = json.loads((source / "pests.json").read_text(encoding="utf-8"))
     rows = read_applications(source / "applications.csv")
     counts = write_dataset(source, out / "data" / "rdf" / snapshot, base)
+    links = links_beside(source)
 
     def all_triples() -> Iterable[Triple]:
         for graph in (
@@ -299,12 +303,15 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
             build_pests(uris, pests),
             build_products(uris, rows),
             build_reach(uris, master),
+            build_links(uris, links),
             describe(uris, snapshot, counts),
         ):
             yield from graph
         yield from build_applications(uris, master, pests, rows)
 
     site = Site(uris, snapshot, set(all_triples()))
+    for link in links:
+        site.labels[link.target] = f"農作物語彙体系(CVO)の「{link.target_name}」"
     written: dict[str, int] = defaultdict(int)
     for subject, triples in site.by_document.items():
         path = site.path_of(subject)

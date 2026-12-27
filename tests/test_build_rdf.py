@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 
 from rdflib import RDF, Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, VOID
+from rdflib.namespace import DCTERMS, SKOS, VOID
 
 from noyaku.build_rdf import APPLICATIONS_FILE, REACH_FILE, write_dataset
+from noyaku.links import CropLink, write_links
 
 BASE = "https://example.org/n/"
 V = Namespace(BASE + "vocab#")
@@ -48,6 +49,10 @@ def source_dir(tmp_path: Path) -> Path:
     )
     with (source / "applications.csv").open("w", encoding="utf-8", newline="") as handle:
         csv.writer(handle).writerows([COLUMNS, *ROWS])
+    write_links(
+        [CropLink("200100000000010000", "なす", "http://cavoc.org/cvo/ns/3/C1", "ナス")],
+        tmp_path / "links" / "cvo.csv",
+    )
     return source
 
 
@@ -78,6 +83,8 @@ def test_written_files_parse_and_the_description_counts_every_triple(tmp_path: P
     assert (dataset, VOID.triples, Literal(data_triples)) in graph
     assert len(set(graph.subjects(RDF.type, V.Application))) == 2
     assert len(set(graph.subjects(RDF.type, V.Reach))) == 2
+    eggplant = URIRef(BASE + "crop/200100000000010000")
+    assert (eggplant, SKOS.closeMatch, URIRef("http://cavoc.org/cvo/ns/3/C1")) in graph
 
 
 def test_writing_twice_gives_identical_bytes(tmp_path: Path) -> None:

@@ -86,6 +86,14 @@ def test_every_internal_link_points_to_a_file_and_anchor_that_exist(site: Path) 
     assert checked > 20
 
 
+def test_crop_page_links_out_to_the_crop_vocabulary(site: Path) -> None:
+    html = (site / f"crop/{EGGPLANT}.html").read_text(encoding="utf-8")
+    assert 'href="http://cavoc.org/cvo/ns/3/C1"' in html
+    assert "農作物語彙体系(CVO)の「ナス」" in html
+    turtle = (site / f"crop/{EGGPLANT}.ttl").read_text(encoding="utf-8")
+    assert "skos:closeMatch <http://cavoc.org/cvo/ns/3/C1>" in turtle
+
+
 def test_front_page_states_counts_taken_from_the_data(site: Path) -> None:
     html = (site / "index.html").read_text(encoding="utf-8")
     assert "<td>作物項目(登録に使われる作物名)</td><td>2</td>" in html

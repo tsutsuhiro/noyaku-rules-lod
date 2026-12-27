@@ -12,11 +12,12 @@
     dcterms:title "農薬登録の内容と読み方の規則(2026-12-26 時点)"@ja ;
     void:dataDump <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/applications.nt.gz>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/crops.ttl>,
+        <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/links.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/pests.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/products.ttl>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/reach.nt.gz>,
         <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/vocab.ttl> ;
-    void:triples 1985673 ;
+    void:triples 1985993 ;
     void:uriSpace "https://tsutsuhiro.github.io/noyaku-rules-lod/" ;
     void:vocabulary <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
     prov:wasDerivedFrom <https://pesticide.maff.go.jp/> .

@@ -14,6 +14,7 @@ from pathlib import Path
 from rdflib import RDF, Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, PROV, VOID, XSD
 
+from noyaku.links import build_links, links_beside
 from noyaku.rdf import (
     DEFAULT_BASE,
     SOURCE_SYSTEM,
@@ -29,6 +30,7 @@ from noyaku.rdf import (
 )
 from noyaku.source_files import load_crop_master, read_applications
 
+LINKS_DUMP = "links.ttl"
 REACH_FILE = "reach.nt.gz"
 APPLICATIONS_FILE = "applications.nt.gz"
 DESCRIPTION_FILE = "dataset.ttl"
@@ -95,6 +97,7 @@ def write_dataset(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str
         "crops.ttl": _write_turtle(build_crops(uris, master), out / "crops.ttl"),
         "pests.ttl": _write_turtle(build_pests(uris, pests), out / "pests.ttl"),
         "products.ttl": _write_turtle(build_products(uris, rows), out / "products.ttl"),
+        LINKS_DUMP: _write_turtle(build_links(uris, links_beside(source)), out / LINKS_DUMP),
         REACH_FILE: _write_sorted_ntriples(build_reach(uris, master), out / REACH_FILE),
         APPLICATIONS_FILE: _write_sorted_ntriples(
             build_applications(uris, master, pests, rows), out / APPLICATIONS_FILE

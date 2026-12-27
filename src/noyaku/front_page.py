@@ -8,6 +8,7 @@ from html import escape
 from typing import Any
 
 from rdflib import RDF
+from rdflib.namespace import SKOS
 
 from noyaku.rdf import BASIS_SLUGS, QA_DOCUMENT, SOURCE_SYSTEM, Uris
 from noyaku.rules import COVERING_BASES
@@ -15,6 +16,7 @@ from noyaku.rules import COVERING_BASES
 REPOSITORY = "https://github.com/tsutsuhiro/noyaku-rules-lod"
 LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 TERMS_URL = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
+CVO_PAGE = "https://cavoc.org/cvo.html"
 EXAMPLE_CROP = "ブロッコリー"
 EXAMPLE_LOOKUP = ("20624", "畑わさび")
 
@@ -29,7 +31,7 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
             types[str(value)] += 1
         elif predicate == vocab.basis:
             basis[str(value)] += 1
-        elif predicate in (vocab.preHarvestDays, vocab.crop, vocab.usageTime):
+        elif predicate in (vocab.preHarvestDays, vocab.crop, vocab.usageTime, SKOS.closeMatch):
             predicates[str(predicate)] += 1
     applications = types[str(vocab.Application)]
     return {
@@ -41,6 +43,7 @@ def count_facts(uris: Uris, triples: Any) -> dict[str, Any]:
         "with_days": predicates[str(vocab.preHarvestDays)],
         "with_usage_time": predicates[str(vocab.usageTime)],
         "without_crop_item": applications - predicates[str(vocab.crop)],
+        "links": predicates[str(SKOS.closeMatch)],
         "basis": {label: basis[str(uris.basis(label))] for label in BASIS_SLUGS},
     }
 
@@ -146,6 +149,12 @@ def front_page(
         "<p>作物項目・病害虫雑草・製品の URI を開くと、人が読むページが返ります。"
         "同じ場所に .ttl を付けると Turtle、.jsonld を付けると JSON-LD が返ります。"
         "適用情報は製品のページの中、登録の及び方は対象の作物のページの中の項目です。</p>"
+        "<h2>外の語彙へのリンク</h2>"
+        f"<p>作物項目のうち {n['links']} 件を、"
+        f'<a href="{CVO_PAGE}">農作物語彙体系(CVO)</a>の概念に skos:closeMatch でつないでいます。'
+        "つなぐのは、名前が相手の概念1つの日本語の優先ラベルと同じで、ほかの概念の名前と重ならないときだけです。"
+        "相手の概念からは、AGROVOC などへのリンクをたどれます。"
+        f'対応の表は <a href="{REPOSITORY}/blob/main/data/links/cvo.csv">cvo.csv</a> にあります。</p>'
         "<h2>登録の及び方の内訳</h2>"
         "<p>登録名と個別の作物の組を、読み方の根拠で分けた数です。</p>"
         + _table(("根拠の種類", "組の数", "読み"), basis_rows)
@@ -177,6 +186,9 @@ def front_page(
         f'({snapshot} に利用)、<a href="{TERMS_URL}">公共データ利用規約(第1.0版)</a>。'
         "同システムの情報を tsutsuhiro が編集・加工して作成しました。"
         "農林水産省が作成・保証したものではありません。</p>"
+        f'<p>リンク先の <a href="{CVO_PAGE}">農作物語彙体系(CVO)</a> ver.3.12 は、'
+        f'<a href="{LICENSE_URL}">CC BY 4.0</a> で公開されています。'
+        "対応の表には、相手の概念の URI と日本語の名前を入れています。</p>"
         f'<p>このデータの利用条件は <a href="{LICENSE_URL}">CC BY 4.0</a> です。'
         f'書き出す処理とテストは <a href="{REPOSITORY}">{REPOSITORY}</a> にあります(MIT License)。'
         "新しい時点の元データを置けば、同じ処理でこのページ群の全部を書き出せます。</p>"
