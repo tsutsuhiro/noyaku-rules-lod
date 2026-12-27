@@ -1,11 +1,11 @@
-"""登録された作物名が、ある作物に及ぶかどうかの読み方と、登録が重なったときの優先。
+"""登録された作物名の登録を、ある作物に使えるかの読み方と、登録が重なったときにどちらに従うか。
 
 根拠は、農林水産省の通知「農薬の適用病害虫の範囲及び使用方法に係る適用農作物等の名称について」
 (平成31年3月29日付け 30消安第6281号)と、その Q&A(令和元年7月末時点)。
 https://www.maff.go.jp/j/nouyaku/attach/pdf/index-2.pdf
 
-ここが返すのは登録上の根拠で、使用の可否ではない。読み方を決められないものは
-「解釈未確定」とし、及ぶとは扱わない。
+ここが返すのは登録の内容から読み取れることで、実際に使えるかはラベルで確かめる。
+読み方を決められないものは「解釈未確定」とし、使えるとは扱わない。
 """
 
 from dataclasses import dataclass
@@ -50,10 +50,10 @@ COVERING_BASES = frozenset(
 
 # 行ごとの結果
 STATUS_APPLIES = "この登録内容に従う"
-STATUS_OVERRIDDEN = "より個別の登録が優先"
-STATUS_EXCLUDED = "除外に該当"
-STATUS_NOT_EXTENDED = "及ばない"
-STATUS_UNINTERPRETED = "解釈未確定"
+STATUS_OVERRIDDEN = "より狭い作物名の登録に従う"
+STATUS_EXCLUDED = "除外されている"
+STATUS_NOT_EXTENDED = "この作物には使えない"
+STATUS_UNINTERPRETED = "読み方を決められない"
 
 # 優先の単位(通知の文面からは決まらないので、2つの読みを持つ)
 MODE_STRICT = "製品単位"
@@ -61,7 +61,7 @@ MODE_PER_PEST = "病害虫単位"
 
 REF_PRINCIPLE = "Q&A 基本的な考え方"
 
-# Q6: みずなとみぶなの登録は、相互に及ぶ
+# Q6: みずなとみぶなは同じ作物として扱い、一方の登録を他方にも使える
 MUTUAL_ALIASES: tuple[tuple[str, str], ...] = (("みずな", "みぶな"),)
 
 # Q5: 廃止された作物群の、旧い構成の作物
@@ -80,7 +80,7 @@ OLD_GROUP_MEMBERS: dict[str, tuple[str, ...]] = {
     ),
 }
 
-# Q4: 分類が移った作物について、移る前の作物群の登録も及ぶ
+# Q4: 分類が移った作物には、移る前の作物群の登録も使える
 FORMER_CLASS_GROUPS: dict[str, tuple[str, ...]] = {"にんじん(葉)": ("せり科葉菜類",)}
 
 _EXCLUDED = "除外"
@@ -182,7 +182,7 @@ def _relate_via_group(
 
 
 def relate(master: CropMaster, registered: Crop, target: Crop) -> Coverage | None:
-    """registered(登録された作物名の項目)が、target(使う作物の項目)に及ぶか。
+    """registered(登録された作物名の項目)の登録を、target(使う作物の項目)に使えるか。
 
     関係がなければ None。関係はあるが読み方を決められなければ「解釈未確定」。
     """
@@ -229,7 +229,7 @@ def judge_product(
 ) -> list[RowVerdict]:
     """1つの製品の登録行を、target について読む。行と同じ順で結果を返す。
 
-    及ぶ行が複数の段にあるとき、いちばん個別の段の登録内容に従う(Q3、Q7)。
+    使える行が複数の段にあるとき、いちばん個別の段の登録内容に従う(Q3、Q7)。
     MODE_STRICT は製品の全行で、MODE_PER_PEST は同じ病害虫雑草の行どうしで段を比べる。
     """
     coverages: list[Coverage | None] = []

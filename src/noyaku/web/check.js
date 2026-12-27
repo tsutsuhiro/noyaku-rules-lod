@@ -78,7 +78,7 @@ async function show(productKey, cropName, useDate, harvestDate) {
       ? ""
       : `この製品の適用表には、作物名の一覧にない作物名の行が ${unreadable.length} 行あります(` +
         [...new Set(unreadable.map((row) => row.registeredCropName))].join("、") +
-        ")。これらの行がどの作物に及ぶかは判定できません。製品のラベルで確かめてください。";
+        ")。これらの行をどの作物に使えるかは判定できません。製品のラベルで確かめてください。";
   element("subject").textContent =
     `${text(productNode["skos:prefLabel"])}(登録番号 ${number})の適用表のうち、` +
     `${text(cropNode["skos:prefLabel"])}に関係する行は ${rows.length} 行です。`;
@@ -94,7 +94,7 @@ async function show(productKey, cropName, useDate, harvestDate) {
   table.replaceChildren();
   table.hidden = rows.length === 0;
   const head = table.insertRow();
-  for (const title of ["作物名", "病害虫・雑草", "根拠", "上位の段数", "製品全体で比べた結果", "病害虫ごとに比べた結果", "使用時期", ...(days === null ? [] : ["入力日との比較"]), "本剤の使用回数", "希釈倍数・使用量", "使用方法"]) {
+  for (const title of ["作物名", "病害虫・雑草", "根拠", "上位の段数", "従うか(適用表全体で比べた場合)", "従うか(病害虫・雑草ごとに比べた場合)", "使用時期", ...(days === null ? [] : ["入力日との比較"]), "本剤の使用回数", "希釈倍数・使用量", "使用方法"]) {
     const th = document.createElement("th");
     th.textContent = title;
     head.append(th);
@@ -125,7 +125,7 @@ async function show(productKey, cropName, useDate, harvestDate) {
     cell(tr, text(row.application["nrl:method"]));
   }
   if (outside > 0) {
-    element("conclusion").textContent += `。ただし、収穫前日数を満たさない行が ${outside} 行あります。`;
+    element("conclusion").textContent += `入力した日付では、収穫前日数を満たさない行が ${outside} 行あります。`;
   }
   element("message").textContent = "";
   element("result").hidden = false;

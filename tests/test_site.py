@@ -128,7 +128,7 @@ def test_front_page_states_counts_taken_from_the_data(site: Path) -> None:
     html = (site / "index.html").read_text(encoding="utf-8")
     assert "<td>作物名(作物群を含む)</td><td>2</td>" in html
     assert "<td>適用表の行</td><td>2</td>" in html
-    assert "<td>作物群への登録</td><td>1</td><td>及ぶ</td>" in html
+    assert "<td>作物群への登録</td><td>1</td><td>使える</td>" in html
     assert "農林水産省が作成・保証したものではありません" in html
     assert "CC BY 4.0" in html
     assert 'href="check.html"' in html

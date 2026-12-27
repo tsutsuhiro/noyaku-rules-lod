@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>登録の根拠を引く - 農薬登録の内容と読み方の規則</title>
+<title>使えるか調べる - 農薬登録の内容と読み方の規則</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
 <a class="site-name" href="index.html">農薬登録の内容と読み方の規則</a>
 <nav class="site-nav" aria-label="このサイトの中">
 <a href="index.html">トップ</a>
-<a href="check.html" aria-current="page">根拠を引く</a>
+<a href="check.html" aria-current="page">使えるか調べる</a>
 <a href="crop/index.html">作物名</a>
 <a href="product/index.html">製品</a>
 <a href="pest/index.html">病害虫・雑草</a>
@@ -19,15 +19,15 @@
 <a href="en.html">English</a>
 </nav></div></header>
 <main>
-<h1>登録の根拠を引く</h1>
-<p class="lead">製品と作物を入れると、その製品の適用表のうち、その作物に関係する行を、登録が及ぶかどうかの根拠とともに並べます。</p>
-<p class="notice">表示するのは登録上の根拠です。読み方を決められない行がある場合、重なりの比べ方で結果が分かれる場合、除外・条件・廃止された作物群を経由する行に従う場合は「要確認」と表示します。農薬を使う前に、必ず製品のラベルで使用方法を確かめてください。</p>
+<h1>使えるか調べる</h1>
+<p class="lead">製品と作物を選ぶと、その製品の適用表のうち作物に関係する行を取り出し、行ごとに、その作物に使えるかを根拠とともに示します。</p>
+<p class="notice">読み方を決められない行がある場合、比べ方によって従う登録が変わる場合、除外や条件の付いた作物名や廃止された作物群を通した行に従う場合は、「ラベルでの確認が必要です」と表示します。農薬を使う前に、必ず製品のラベルで使用方法を確かめてください。</p>
 <form id="form" class="lookup">
 <label>製品(登録番号または名称)<input id="product" list="products" required autocomplete="off"></label>
 <label>作物<input id="crop" list="crops" required autocomplete="off"></label>
 <label>使用日(任意)<input id="useDate" type="date"></label>
 <label>収穫日(任意)<input id="harvestDate" type="date"></label>
-<button>引く</button>
+<button>調べる</button>
 </form>
 <p class="count">例: <a href="check.html?product=20624&amp;crop=畑わさび&amp;use=2027-06-03&amp;harvest=2027-06-08">ランマンフロアブル(登録番号 20624)と畑わさび、収穫5日前の使用</a></p>
 <datalist id="products"></datalist>
@@ -39,7 +39,7 @@
 <p id="unreadable"></p>
 <p id="days"></p>
 <div class="scroll"><table id="rows"></table></div>
-<p>上位の段数は、0 が作物そのものへの登録で、数が大きいほど広い作物群への登録です。作物そのものへの登録と作物群への登録が重なるときは、段数の小さい登録の内容に従います。重なりを製品の全体で比べた結果と、同じ病害虫・雑草の行どうしで比べた結果の両方を示します。</p>
+<p>上位の段数は、0 が作物そのものへの登録で、数が大きいほど広い作物群への登録です。作物そのものへの登録と作物群への登録が重なるときは、段数の小さい登録の内容に従います。重なりを適用表全体で比べるか、同じ病害虫・雑草の行どうしで比べるかは Q&amp;A から決まらないため、両方の結果を示します。</p>
 </div>
 </main>
 <footer class="site-footer">出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。農林水産省が作成・保証したものではありません。</footer>

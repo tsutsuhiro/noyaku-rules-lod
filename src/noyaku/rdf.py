@@ -92,7 +92,7 @@ class Uris:
         return URIRef(f"{self.base}product/{number}#a-{digest}")
 
     def reach(self, registered: str, target: str) -> URIRef:
-        """作物名が及ぶかの判定は、対象の作物の文書の中の1項目。"""
+        """作物名の登録を作物に使えるかの判定は、対象の作物の文書の中の1項目。"""
         return URIRef(f"{self.base}crop/{target}#reach-{registered}")
 
     def kind(self, label: str) -> URIRef:
@@ -136,9 +136,9 @@ _CLASSES = [
     ),
     (
         "Reach",
-        "作物名が及ぶかの判定",
-        "Whether a registered crop name reaches a crop",
-        "ある作物名への登録が、ある個別の作物に及ぶかどうかと、その根拠。",
+        "作物名の登録を作物に使えるかの判定",
+        "Whether a registered crop name applies to a crop",
+        "ある作物名で登録された農薬を、登録の内容に従ってある個別の作物に使えるかと、その根拠。",
     ),
     (
         "QaItem",
@@ -172,21 +172,23 @@ _PROPERTIES = [
         "「〜を除く」に書かれた語のうち、作物名の一覧に見つからないもの。",
     ),
     ("registeredAs", "登録の作物名", "registered crop name", "判定する登録の作物名。"),
-    ("targetCrop", "対象の作物", "target crop", "登録が及ぶかを判定する個別の作物。"),
-    ("basis", "根拠", "basis", "及ぶ、または及ばないと判定した根拠の種類。"),
-    ("covers", "及ぶ", "covers", "登録が対象の作物に及ぶと判定したとき true。"),
+    ("targetCrop", "対象の作物", "target crop", "登録を使えるかを判定する個別の作物。"),
+    ("basis", "根拠", "basis", "使える、または使えないと判定した根拠の種類。"),
+    ("covers", "使える", "applies", "登録の内容に従って対象の作物に使えると判定したとき true。"),
     (
         "level",
         "上位の段数",
         "levels up",
-        "0 は作物そのもの、1 はすぐ上の作物群。数が大きいほど広い作物群を経由する。"
+        "0 は作物そのもの、1 はすぐ上の作物群で、数が大きいほど広い作物群。"
         "登録が重なるときは、段数の小さい登録の内容に従う。",
     ),
     (
         "needsReview",
         "ラベルでの確認が必要",
         "needs checking on the label",
-        "除外・条件・廃止された作物群を経由する判定のとき true。製品のラベルで確かめる必要がある。",
+        "除外や条件の付いた作物名、廃止された作物群などを通した判定と、"
+        "読み方を決められない判定のとき true。"
+        "製品のラベルで確かめる必要がある。",
     ),
     ("basedOn", "根拠の Q&A", "based on", "判定の根拠になる Q&A の項目。"),
     ("product", "製品", "product", "この行が属する製品。"),
@@ -260,7 +262,7 @@ _PROPERTIES = [
     *[
         (
             f"totalUseCount{n}",
-            f"総使用回数{n}",
+            f"総使用回数({n}番目の有効成分)",
             f"total number of uses, ingredient {n}",
             f"{n}番目の有効成分を含む農薬の総使用回数。元データに書かれたとおりの文。",
         )
@@ -285,20 +287,20 @@ _KIND_NOTES = {
     crop_kinds.KIND_CONDITION: "栽培条件などが付いた作物名。",
     crop_kinds.KIND_EXCLUSION_WITH_CONDITION: "条件と「〜を除く」の両方が付いた作物名。",
     crop_kinds.KIND_ALIAS: "別名、廃止された作物群、品種名など。",
-    crop_kinds.KIND_UNINTERPRETED: "読み方を決められない作物名。どの作物にも及ぶとは扱わない。",
+    crop_kinds.KIND_UNINTERPRETED: "読み方を決められない作物名。どの作物にも使えるとは扱わない。",
 }
 BASIS_LABELS = {
     rules.BASIS_DIRECT: "作物そのものへの登録",
     rules.BASIS_OWN_CONDITION: "作物そのものへの条件付きの登録",
-    rules.BASIS_MUTUAL_ALIAS: "互いに及ぶ別名への登録(みずなとみぶな)",
-    rules.BASIS_BASE_OF_ALIAS: "もとの作物名への登録(別名に及ぶ)",
+    rules.BASIS_MUTUAL_ALIAS: "同じ作物として扱う別名への登録(みずなとみぶな)",
+    rules.BASIS_BASE_OF_ALIAS: "もとの作物名への登録(別名の作物にも使える)",
     rules.BASIS_GROUP: "作物群への登録",
-    rules.BASIS_GROUP_EXCLUSION: "除外付きの作物群への登録(除外に当たらない)",
+    rules.BASIS_GROUP_EXCLUSION: "除外付きの作物群への登録(除外されない作物)",
     rules.BASIS_GROUP_CONDITION: "条件付きの作物群への登録",
     rules.BASIS_OLD_GROUP: "廃止された作物群への登録",
     rules.BASIS_FORMER_CLASS: "分類が移る前の作物群への登録",
-    rules.BASIS_EXCLUDED: "除外付きの作物群への登録(除外に当たる)",
-    rules.BASIS_NOT_EXTENDED: "別名・品種名への登録(及ばない)",
+    rules.BASIS_EXCLUDED: "除外付きの作物群への登録(除外される作物)",
+    rules.BASIS_NOT_EXTENDED: "品種名・別名への登録(その名前の作物にだけ使える)",
     rules.BASIS_UNINTERPRETED: "読み方を決められない作物名への登録",
 }
 
@@ -387,7 +389,7 @@ def build_crops(uris: Uris, master: CropMaster) -> Graph:
 
 
 def build_reach(uris: Uris, master: CropMaster) -> Graph:
-    """登録された作物名ごとに、どの個別の作物に及ぶかを書き出す。"""
+    """登録された作物名ごとに、どの個別の作物に使えるかを書き出す。"""
     graph = _graph(uris)
     vocab = uris.vocab
     targets = [c for c in master.crops if master.kind(c.code) == crop_kinds.KIND_BASE_CROP]

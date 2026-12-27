@@ -54,7 +54,7 @@ _BUILT_IN_LABELS = {
     str(SKOS.notation): "番号",
     str(SKOS.broader): "上位の作物群",
     str(SKOS.closeMatch): "近い意味の概念(他の語彙)",
-    str(SKOS.Concept): "概念",
+    str(SKOS.Concept): "SKOS の概念",
     str(SKOS.inScheme): "属する体系",
     str(SKOS.topConceptOf): "最上位として属する体系",
     str(SKOS.definition): "定義",
@@ -200,7 +200,7 @@ class Site:
         return "<br>".join(sorted(self.value(value, depth) for value in values))
 
     def reach_table(self, subject: str, triples: list[Triple], depth: int) -> str:
-        """この作物に関係する登録名を、及ぶもの、段の小さいものから並べる。"""
+        """この作物に関係する登録の作物名を、使えるもの、段の小さいものから並べる。"""
         vocab = self.uris.vocab
         rows = []
         for uri, cells in self._items(subject, triples).items():
@@ -214,11 +214,11 @@ class Site:
             name = self.labels.get(str(cells[str(vocab.registeredAs)][0]), "")
             row_class = "reaches" if covers else "undecided" if undecided else "no-reach"
             reach_badge = (
-                '<span class="badge yes">及ぶ</span>'
+                '<span class="badge yes">使える</span>'
                 if covers
-                else '<span class="badge check">解釈未確定</span>'
+                else '<span class="badge check">決められない</span>'
                 if undecided
-                else '<span class="badge no">及ばない</span>'
+                else '<span class="badge no">使えない</span>'
             )
             review_badge = '<span class="badge check">要確認</span>' if review else ""
             html = (
@@ -237,7 +237,7 @@ class Site:
             f"<th>{title}</th>"
             for title in (
                 "作物名",
-                "及ぶか",
+                "この作物に使えるか",
                 "根拠",
                 "上位の段数",
                 "ラベルでの確認",
@@ -246,15 +246,17 @@ class Site:
         )
         body = "".join(html for _, html in sorted(rows))
         return (
-            "<p>上位の段数は、0 が作物そのものへの登録、1 がすぐ上の作物群への登録で、"
-            "数が大きいほど広い作物群への登録です。"
-            "除外・条件・廃止された作物群を経由する判定には「要確認」を付けています。"
-            "製品のラベルで確かめてください。</p>"
+            "<p>「この作物に使えるか」は、その作物名への登録の内容で、"
+            "この作物に農薬を使えるかを示します。"
+            "上位の段数は、0 が作物そのもの、1 がすぐ上の作物群で、"
+            "数が大きいほど広い作物群です。登録が重なるときは、段数の小さい登録の内容に従います。"
+            "除外や条件の付いた作物名、廃止された作物群などを通した判定には「要確認」を付けています。"
+            "製品のラベルの記載で確かめてください。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
     def application_table(self, subject: str, triples: list[Triple], depth: int) -> str:
-        """製品の適用情報を、作物名、病害虫・雑草の順に並べる。"""
+        """製品の適用表の行を、作物名、病害虫・雑草の順に並べる。"""
         vocab = self.uris.vocab
         columns = [name for name in APPLICATION_COLUMNS]
         items = self._items(subject, triples)
@@ -285,8 +287,8 @@ class Site:
         )
         body = "".join(html for _, html in sorted(rows))
         return (
-            f'<p class="count">{len(rows):,} 行。希釈倍数と散布液量の数値と単位コードは、'
-            "RDF(Turtle、JSON-LD)に含まれます。</p>"
+            f'<p class="count">{len(rows):,} 行。希釈倍数と散布液量を数値と単位に分けた値は、'
+            "RDF(Turtle、JSON-LD)にだけ収めています。</p>"
             f'<div class="scroll"><table><tr>{head}</tr>{body}</table></div>'
         )
 
@@ -333,7 +335,7 @@ class Site:
         sections = [f"<h2>この URI が表すもの</h2>{self.property_table(subject, triples, depth)}"]
         if kind == "crop":
             table = self.reach_table(subject, triples, depth)
-            heading = "この作物に及ぶ作物名と、及ばない作物名"
+            heading = "この作物に関係する登録の作物名"
         elif kind == "product":
             table = self.application_table(subject, triples, depth)
             heading = "適用表"
@@ -343,7 +345,7 @@ class Site:
         if table:
             sections.append(f"<h2>{heading}</h2>{table}")
         for predicate, heading, by_document in (
-            (vocab.registeredAs, "この作物名への登録が及ぶかを判定した作物", False),
+            (vocab.registeredAs, "この作物名の登録を使えるか判定した作物", False),
             (vocab.crop, "この作物名で登録している製品", True),
             (vocab.pest, "この病害虫・雑草の登録がある製品", True),
         ):
@@ -424,7 +426,7 @@ def _write_json(path: Path, value: Any) -> None:
 
 
 def _write_lookup_screen(uris: Uris, master: Any, rows: list[dict[str, str]], out: Path) -> None:
-    """製品と作物を1組入れて登録の根拠を引く画面と、その入力の候補。"""
+    """製品と作物を1組入れて使えるか調べる画面と、その入力の候補。"""
     products = sorted(
         {(row["登録番号"], row["農薬の名称"]) for row in rows}, key=lambda p: int(p[0])
     )

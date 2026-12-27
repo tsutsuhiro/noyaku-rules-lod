@@ -39,9 +39,11 @@ LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 TERMS_OF_SOURCE = "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0"
 TITLE = "農薬登録の内容と読み方の規則"
 DESCRIPTION = (
-    "「農薬登録情報提供システム」(農林水産省)の情報を tsutsuhiro が編集・加工して作成したもの。"
+    "農薬の適用表の行と、登録された作物名ごとにどの作物に使えるかの判定を、"
+    "農林水産省の通知の Q&A の読み方に従って収めたデータ。"
+    "「農薬登録情報提供システム」(農林水産省)の情報を tsutsuhiro が編集・加工して作成した。"
     "農林水産省が作成・保証したものではない。"
-    "示すのは登録上の根拠であり、農薬を使う前には製品のラベルで使用方法を確かめること。"
+    "農薬を使う前には、製品のラベルで使用方法を確かめること。"
 )
 
 

@@ -29,7 +29,7 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
                 "product/&lt;registration number&gt;#a-…",
             ),
             (
-                "Judgments: does a crop name reach a crop?",
+                "Judgments: does a registration for a crop name apply to a crop?",
                 n["reaches"],
                 "crop/&lt;target crop&gt;#reach-&lt;registered name&gt;",
             ),
@@ -44,19 +44,19 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         f"<p>Snapshot of {snapshot}.</p>"
         '<p class="notice">This dataset was made by editing information from the Pesticide Registration '
         "Information System of the Ministry of Agriculture, Forestry and Fisheries of Japan (MAFF). "
-        "It is not made or endorsed by MAFF. It shows the basis found in the registration, not whether a "
-        "pesticide may be used. Always check the product label before use.</p>"
+        "It is not made or endorsed by MAFF. It shows what can be read from the registrations. "
+        "Always check the product label before use.</p>"
         "<h2>What this is</h2>"
         "<p>In Japan a pesticide may be used only on the crops it is registered for. A registration names "
         "either a single crop or a crop group, and there are rules for reading those names: a registration "
-        "for a crop group reaches the crops in the group; it does not reach crops named in an "
+        "for a crop group applies to the crops in the group; it does not apply to crops named in an "
         "“except …” clause; and where a product is registered both for a crop and for its "
         "group, the registration for the individual crop takes precedence. These rules are written as "
         f'prose in a Q&amp;A attached to a MAFF notice (<a href="{QA_DOCUMENT}">PDF, Japanese</a>).</p>'
         "<p>Finding the registrations that apply to a crop therefore means collecting the registrations for "
         "every group that contains it and applying the exclusions and the precedence rule. This dataset "
         "publishes the result. For every pair of a registered crop name and an individual crop, it states "
-        "whether the registration reaches the crop, on what basis, and which Q&amp;A item the judgment rests on. "
+        "whether the registration applies to the crop, on what basis, and which Q&amp;A item the judgment rests on. "
         "Each judgment has its own URI.</p>"
         "<h2>Contents</h2>"
         f'<div class="scroll"><table><tr><th>Resource</th><th>Count</th><th>URI pattern</th></tr>{rows}</table></div>'
@@ -83,7 +83,7 @@ def english_page(uris: Uris, snapshot: str, facts: dict[str, Any], dumps: dict[s
         "time-of-use text is exactly “up to N days before harvest” or “up to the day before "
         f"harvest”. The original text is kept for all {n['with_usage_time']} rows that have one.</li>"
         "<li>Crop names whose reading could not be decided are marked as undecided and are never treated as "
-        f"reaching a crop ({facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} judgments).</li>"
+        f"applying to a crop ({facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} judgments).</li>"
         f"<li>{n['without_crop_item']} rows use a crop name that is not in the list of crop names. "
         "They keep the name as text, and no judgment is made for them.</li>"
         "<li>Where a crop registration and a group registration overlap, the Q&amp;A does not say whether "
