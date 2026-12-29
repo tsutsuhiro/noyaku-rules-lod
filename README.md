@@ -172,6 +172,8 @@ uv run python -m noyaku.changes data/source/2026-12-26 data/source/<新しい時
 
 `data/rdf/` のファイルの利用条件は CC BY 4.0(https://creativecommons.org/licenses/by/4.0/)です。使うときは、上の出典と、このリポジトリを加工元として示してください。コードの利用条件は MIT License です(`LICENSE`)。
 
+ページの文を文節の切れ目で折り返すために、[BudouX](https://github.com/google/budoux)(Apache License 2.0)を使っています。
+
 `data/links/cvo.csv` には、農作物語彙体系(CVO)ver.3.12 の概念の URI と日本語の名前を収めています。CVO は CC BY 4.0 で公開されています(https://cavoc.org/cvo.html)。
 
 ## 紹介動画

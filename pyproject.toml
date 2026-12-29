@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "農薬登録を「読む規則」ごと開く: 作物体系・規則・適用情報の Linked Open Data"
 requires-python = ">=3.12"
 dependencies = [
+    "budoux>=0.11.0",
     "rdflib>=7.6.0",
 ]
 

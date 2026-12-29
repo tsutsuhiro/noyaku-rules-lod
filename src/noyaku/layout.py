@@ -2,6 +2,7 @@
 
 from html import escape
 
+from noyaku.phrases import phrase_html
 from noyaku.rdf import SOURCE_SYSTEM
 
 SITE_TITLE = "農薬適用作物LOD"
@@ -49,6 +50,11 @@ def footer(snapshot: str) -> str:
     )
 
 
+def _wrapped(html: str, lang: str) -> str:
+    """日本語のページは、文節の切れ目でだけ折り返すようにする。"""
+    return phrase_html(html) if lang == "ja" else html
+
+
 def shell(
     title: str,
     body: str,
@@ -65,8 +71,6 @@ def shell(
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{escape(full_title)}</title>"
         f'<link rel="stylesheet" href="{root}style.css">{head}</head><body>'
-        + header(root, current)
-        + f"<main>{body}</main>"
-        + footer(snapshot)
+        + _wrapped(header(root, current) + f"<main>{body}</main>" + footer(snapshot), lang)
         + "</body></html>"
     )

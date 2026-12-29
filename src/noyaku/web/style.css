@@ -22,8 +22,7 @@ body {
   line-height: 1.7;
   overflow-wrap: break-word;
   line-break: strict;
-  word-break: auto-phrase;
-  text-wrap: pretty;
+  word-break: keep-all;
 }
 h1, h2, h3, .summary { text-wrap: balance; }
 pre, code, textarea, .uri { word-break: normal; }

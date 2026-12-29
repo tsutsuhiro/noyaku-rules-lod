@@ -30,6 +30,7 @@ from noyaku.findings import source_findings
 from noyaku.front_page import ABOUT_FILE, count_facts, front_page
 from noyaku.layout import NOTICE, SITE_TITLE, shell
 from noyaku.links import build_links, links_beside, onward_beside
+from noyaku.phrases import keep_whole, phrase_html
 from noyaku.rdf import (
     BASIS_LABELS,
     BASIS_SLUGS,
@@ -235,6 +236,7 @@ class Site:
                 self.broader[str(subject)] = str(value)
             if predicate in (vocab.registeredAs, vocab.crop, vocab.pest):
                 self.incoming[(str(predicate), str(value))].append(str(subject))
+        keep_whole(self.labels.values())
 
     def path_of(self, uri: str) -> str | None:
         """この場所に置く文書なら、先頭からの相対の場所。外の URI なら None。"""
@@ -592,7 +594,11 @@ def _write_indexes_and_screens(
     for name in WEB_FILES:
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         with resources.as_file(resources.files("noyaku").joinpath("web", *name.split("/"))) as path:
-            shutil.copyfile(path, out / name)
+            if name.endswith(".html"):
+                page = phrase_html(path.read_text(encoding="utf-8"))
+                (out / name).write_text(page, encoding="utf-8")
+            else:
+                shutil.copyfile(path, out / name)
     _write_json(out / "queries.json", example_queries(uris.base))
 
 
