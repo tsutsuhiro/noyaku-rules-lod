@@ -10,12 +10,13 @@ import (
 
 // 場面の始まりと終わり(秒)。文言と時刻はここにまとめる。
 const (
-	titleStart, titleEnd     = 0.0, 4.0
-	labelStart, labelEnd     = 4.0, 15.0
-	missStart, missEnd       = 15.0, 27.0
-	solveStart, solveEnd     = 27.0, 39.0
-	scaleStart, scaleEnd     = 39.0, 46.0
-	closingStart, closingEnd = 46.0, 50.0
+	titleStart, titleEnd     = 0.0, 3.0
+	labelStart, labelEnd     = 3.0, 12.0
+	missStart, missEnd       = 12.0, 22.5
+	wideStart, wideEnd       = 22.5, 29.5
+	solveStart, solveEnd     = 29.5, 40.5
+	scaleStart, scaleEnd     = 40.5, 47.0
+	closingStart, closingEnd = 47.0, 50.0
 
 	siteTitle = "農薬適用作物LOD"
 	siteURL   = "tsutsuhiro.github.io/noyaku-rules-lod"
@@ -34,6 +35,7 @@ func drawFrame(dst *ebiten.Image, f facts, frame float64) {
 		{titleStart, titleEnd, drawTitle},
 		{labelStart, labelEnd, drawLabel},
 		{missStart, missEnd, drawMiss},
+		{wideStart, wideEnd, drawWide},
 		{solveStart, solveEnd, drawSolve},
 		{scaleStart, scaleEnd, drawScale},
 		{closingStart, closingEnd, drawClosing},
@@ -187,16 +189,66 @@ func drawMiss(dst *ebiten.Image, f facts, t, a float64) {
 		rx+46, 688, 64, true, alpha(orange, a*o), left)
 
 	// 下: すべての作物での割合(棒の長さが割合)
-	all := ramp(t, sec(7.6), 20)
+	all := ramp(t, sec(6.6), 20)
 	share := float64(f.PairsByName) / float64(f.Pairs)
 	const by, bw, bh = 868.0, outW - 2*margin, 46.0
-	grow := easeOut(ramp(t, sec(8.0), 30))
+	grow := easeOut(ramp(t, sec(7.0), 30))
 	label(dst, "すべての作物では(対象になる作物と農薬の組 "+comma(f.Pairs)+")", margin, by-54, 34, false, alpha(ink, a*all), left)
 	rect(dst, margin, by, bw*grow, bh, alpha(orange, a*all))
 	rect(dst, margin, by, bw*share*grow, bh, alpha(green, a*all))
 	label(dst, fmt.Sprintf("作物の名前の行がある %d%%", int(math.Round(100*share))), margin, by+bh+10, 32, true, alpha(green, a*all*grow), left)
 	label(dst, fmt.Sprintf("作物群の名前だけ %d%%(%s 組)", int(math.Round(100*(1-share))), comma(f.Pairs-f.PairsByName)),
 		margin+bw, by+bh+10, 32, true, alpha(orange, a*all*grow), right)
+}
+
+// familiar は、作物の名前の行が1つもない作物から、例に出す名前を選ぶ。
+func familiar(f facts) string {
+	out := ""
+	for _, want := range []string{"ゆず", "レモン"} {
+		for _, name := range f.CropsWithoutOwnNameRow {
+			if name == want {
+				if out != "" {
+					out += "、"
+				}
+				out += name
+			}
+		}
+	}
+	if out == "" {
+		return ""
+	}
+	return "(" + out + "など)"
+}
+
+// drawWide は、見落としと読む手間の大きさを、すべての作物で数えた結果。
+func drawWide(dst *ebiten.Image, f facts, t, a float64) {
+	headline(dst, "課題", orange, "この見落としは、ほとんどの作物で起きる", a)
+	items := []struct {
+		number, unit, name, note string
+		c                        color.NRGBA
+	}{
+		{fmt.Sprintf("%s / %s", comma(f.CropsMostlyUnderGroupNames), comma(f.CropsWithPesticides)), "作物",
+			"対象になる農薬の9割以上が、", "作物群の名前だけで書かれている", orange},
+		{comma(len(f.CropsWithoutOwnNameRow)), "作物",
+			"作物の名前の行が1つもない", familiar(f), orange},
+		{comma(f.NamesCoveringMedian), "件",
+			"1つの作物を対象に含む作物名(中央値)", fmt.Sprintf("多い作物では %s 件", comma(f.NamesCoveringMax)), ink},
+		{comma(f.CropNames * f.Crops), "通り",
+			fmt.Sprintf("作物名 %s 件 × 作物 %s 件", comma(f.CropNames), comma(f.Crops)), "対象かどうかを決める組み合わせ", ink},
+	}
+	const w, h, gapX, gapY, top = 800.0, 330.0, 40.0, 36.0, 220.0
+	for i, item := range items {
+		in := easeOut(ramp(t, 12+float64(i)*20, 20))
+		x := margin + (w+gapX)*float64(i%2)
+		y := top + (h+gapY)*float64(i/2) + 20*(1-in)
+		roundRect(dst, x, y, w, h, 16, alpha(line, a*in))
+		roundRect(dst, x+2, y+2, w-4, h-4, 14, alpha(panel, a*in))
+		rect(dst, x+2, y+24, 8, h-48, alpha(item.c, a*in))
+		label(dst, item.number, x+48, y+28, 104, true, alpha(item.c, a*in), left)
+		label(dst, item.unit, x+48+textWidth(item.number, 104, true)+18, y+84, 44, true, alpha(item.c, a*in), left)
+		label(dst, item.name, x+48, y+190, 36, false, alpha(ink, a*in), left)
+		label(dst, item.note, x+48, y+244, 36, false, alpha(ink, a*in), left)
+	}
 }
 
 func drawSolve(dst *ebiten.Image, f facts, t, a float64) {
@@ -279,8 +331,11 @@ func drawScale(dst *ebiten.Image, f facts, t, a float64) {
 		label(dst, item.name, x+w/2, y+222, 36, false, alpha(ink, a*in), center)
 	}
 	note := ramp(t, sec(2.6), 18)
-	label(dst, "すべての判定に、根拠と URI を付けて公開", outW/2, 680, 44, true, alpha(ink, a*note), center)
-	label(dst, "HTML・Turtle・JSON-LD で開ける Linked Open Data(CC BY 4.0)", outW/2, 752, 36, false, alpha(muted, a*note), center)
+	label(dst, "すべての判定に、根拠と URI を付けて公開", outW/2, 660, 44, true, alpha(ink, a*note), center)
+	label(dst, "HTML・Turtle・JSON-LD で開ける Linked Open Data(CC BY 4.0)", outW/2, 732, 36, false, alpha(muted, a*note), center)
+	found := easeOut(ramp(t, sec(3.4), 24))
+	label(dst, fmt.Sprintf("見つかる作物と農薬の組: %s 組 → %s 組(%.1f 倍)", comma(f.PairsByName), comma(f.Pairs),
+		float64(f.Pairs)/float64(f.PairsByName)), outW/2, 846, 52, true, alpha(green, a*found), center)
 }
 
 func drawClosing(dst *ebiten.Image, f facts, t, a float64) {

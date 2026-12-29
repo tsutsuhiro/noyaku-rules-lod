@@ -41,6 +41,14 @@ type facts struct {
 	Rows                 int        `json:"rows"`
 	CropNames            int        `json:"crop_names"`
 	Judgments            int        `json:"judgments"`
+	Crops                int        `json:"crops"`
+	CropsWithPesticides  int        `json:"crops_with_pesticides"`
+	NamesCoveringMedian  int        `json:"names_covering_median"`
+	NamesCoveringMax     int        `json:"names_covering_max"`
+	// 対象になる農薬の9割以上が、作物群の名前だけで書かれている作物の数
+	CropsMostlyUnderGroupNames int `json:"crops_mostly_under_group_names"`
+	// 作物の名前の行が1つもない作物の名前
+	CropsWithoutOwnNameRow []string `json:"crops_without_own_name_row"`
 }
 
 func loadFacts(path string) (facts, error) {

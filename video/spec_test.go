@@ -24,6 +24,12 @@ func TestFactsFileHasTheNumbersTheScenesUse(t *testing.T) {
 	if f.NamesWithCropName > f.NamesCovering || f.CropPesticidesByName > f.CropPesticides || f.PairsByName > f.Pairs {
 		t.Fatalf("内訳が全体より大きい: %+v", f)
 	}
+	if f.CropsMostlyUnderGroupNames > f.CropsWithPesticides || len(f.CropsWithoutOwnNameRow) > f.CropsWithPesticides {
+		t.Fatalf("作物の内訳が全体より大きい: %+v", f)
+	}
+	if f.Crops == 0 || f.NamesCoveringMedian == 0 || f.NamesCoveringMedian > f.NamesCoveringMax {
+		t.Fatalf("作物名の数が入っていない: %+v", f)
+	}
 	if len(shownNames(f)) == 0 {
 		t.Fatal("表に出す作物名がない")
 	}
