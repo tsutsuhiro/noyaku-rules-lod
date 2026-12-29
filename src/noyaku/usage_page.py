@@ -1,6 +1,5 @@
 """「使い方」のページ。画面で調べる方法と、データを取り出す方法を順に示す。"""
 
-
 from noyaku.front_page import ABOUT_FILE, EXAMPLE_CROP, crop_uris
 from noyaku.layout import APP_TITLE, APP_URL, shell
 from noyaku.rdf import REPOSITORY, Uris
@@ -45,7 +44,7 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         f'ファイルの一覧は「<a href="{ABOUT_FILE}#files">データの説明</a>」にあります。</p>'
         "<h2>5. SPARQL で問い合わせる</h2>"
         '<p>「<a href="query.html">SPARQL で調べる</a>」の画面では、SPARQL(RDF 用の問い合わせ言語)の例を選んで、'
-        "ページの上でそのまま実行できます。ファイルを手元に用意する必要はありません。"
+        "ページの上でそのまま実行できます。"
         "適用表の全行を読むクエリは、ファイルをダウンロードして、手元の RDF ストアで実行してください"
         f'(例は <a href="{REPOSITORY}/tree/main/queries">queries</a>、説明は「<a href="{ABOUT_FILE}#query">データの説明</a>」)。</p>'
     )

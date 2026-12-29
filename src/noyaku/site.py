@@ -343,7 +343,8 @@ class Site:
             "<ul>"
             f"<li>対象: 適用表にこの作物名が書かれた農薬は、{crop}にも使えます。</li>"
             f"<li>対象外: {crop}は、この作物名から除かれています。</li>"
-            "<li>判断できない: 作物名の書き方からは、対象かどうかを判断できません。</li>"
+            "<li>判断できない: 作物名の書き方から対象かどうかが決まらないものです。"
+            "農薬のラベルで確認してください。</li>"
             "<li>ラベルで確認: 条件の付いた作物名や、一部の作物を除いた作物名です。"
             "農薬のラベルで確認してください。</li>"
             "</ul>"
@@ -447,7 +448,7 @@ class Site:
         sections = [f"<h2>基本の情報</h2>{self.property_table(subject, triples, depth)}"]
         if kind == "crop":
             table = self.reach_table(subject, triples, depth)
-            heading = f"{escape(title)}が対象になる作物名、ならない作物名"
+            heading = f"{escape(title)}が対象になる作物名と、対象外の作物名"
         elif kind == "product":
             table = self.application_table(subject, triples, depth)
             heading = "適用表"
@@ -726,7 +727,9 @@ def build_site(source: Path, out: Path, base: str = DEFAULT_BASE) -> dict[str, i
         encoding="utf-8",
     )
     (out / USAGE_FILE).write_text(usage_page(uris, snapshot, site.labels), encoding="utf-8")
-    (out / ENGLISH_FILE).write_text(english_page(uris, snapshot, facts, counts), encoding="utf-8")
+    (out / ENGLISH_FILE).write_text(
+        english_page(uris, snapshot, facts, counts, summarize_tables(tables)), encoding="utf-8"
+    )
     write_rows_by_crop(site, out / "data" / "rdf" / snapshot / BY_CROP)
     _write_indexes_and_screens(uris, master, rows, out, f"data/rdf/{snapshot}/")
     (out / ".nojekyll").write_text("", encoding="utf-8")

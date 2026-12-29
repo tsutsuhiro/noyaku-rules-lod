@@ -41,7 +41,7 @@ class Column:
     datatype: str = "string"
     ref: str | None = None  # 値が指すものの種類。URI から番号やコードを取り出す
     many: bool = False
-    derive: Derive | None = None  # RDF の値ではなく、行から作る値
+    derive: Derive | None = None  # 行から作る値
     required: bool = False
 
 
@@ -361,7 +361,7 @@ def table_definitions(uris: Uris, labels: dict[str, str]) -> list[Table]:
             Column(
                 "crop_code",
                 "適用表の作物名",
-                "行の作物名に対応する作物コード。作物名の一覧にない名前には付かない。",
+                "行の作物名に対応する作物コード。作物名の一覧にある名前に付く。",
                 vocab.crop,
                 ref="crop",
             ),
@@ -369,7 +369,7 @@ def table_definitions(uris: Uris, labels: dict[str, str]) -> list[Table]:
             Column(
                 "pest_code",
                 "病害虫・雑草",
-                "行の病害虫・雑草名に対応する番号。同じ名前に番号が2つあるときは付かない。",
+                "行の病害虫・雑草名に対応する番号。番号が1つに決まる名前に付く。",
                 vocab.pest,
                 ref="pest",
             ),
@@ -441,8 +441,8 @@ PAIRS_TABLE = Table(
     "crop_pesticides.csv",
     "作物と農薬の組",
     "適用表に、その作物に関係する行が1つ以上ある、作物と農薬の組。"
-    "作物の名前の行で見つかるか、作物群の名前の行でしか見つからないかを示す。"
-    "適用表の行と判定から数えた表で、RDF には同じ形のデータはない。",
+    "作物の名前の行で見つかるか、作物群の名前の行だけで見つかるかを示す。"
+    "適用表の行と判定から数えた、この表だけにある内容。",
     (
         Column("crop_code", "作物", "作物の作物コード。", ref="crop", required=True),
         Column("crop_name", "作物(名前)", "作物の名前。"),
@@ -588,6 +588,7 @@ def metadata(uris: Uris, tables: list[Table], snapshot: str) -> dict[str, Any]:
             }
             for column in table.columns
             if column.ref in _REFERENCES
+            and column.required
             and not column.many
             and (table.name, column.name) != _REFERENCES[column.ref]
         ]
@@ -671,6 +672,9 @@ def summarize_tables(out: Path) -> list[TableSummary]:
     return found
 
 
+Target = tuple[str, str]
+
+
 def check_tables(out: Path) -> list[str]:
     """表が、メタデータに書いた見出し、鍵、ほかの表への参照に合うかを調べる。合わない点を返す。"""
     described = json.loads((out / METADATA_FILE).read_text(encoding="utf-8"))
@@ -695,13 +699,46 @@ def check_tables(out: Path) -> list[str]:
             problems.extend(
                 f"{table['url']}: {name} が空 {key}" for name in required if row[name] == ""
             )
+        separators = {c["name"]: c.get("separator") for c in schema["columns"] if "name" in c}
         for name in names:
-            values[(table["url"], name)] = {row[name] for row in loaded[table["url"]]}
+            values[(table["url"], name)] = {
+                value
+                for row in loaded[table["url"]]
+                for value in (
+                    row[name].split(separators[name]) if separators[name] else [row[name]]
+                )
+            }
     for table in described["tables"]:
-        for foreign in table["tableSchema"].get("foreignKeys", []):
-            column = foreign["columnReference"]
-            target = (foreign["reference"]["resource"], foreign["reference"]["columnReference"])
+        for column, target in _references(table, described["tables"]):
             missing = values[(table["url"], column)] - values[target] - {""}
             if missing:
                 problems.append(f"{table['url']}: {column} の参照先がない {sorted(missing)[:3]}")
     return problems
+
+
+def _references(table: dict[str, Any], tables: list[dict[str, Any]]) -> list[tuple[str, Target]]:
+    """ほかの行を指す列と、その先(表と列)。外部キーの列と、valueUrl がほかの表の行の URI になる列。
+
+    外部キーとして宣言するのは必ず値が入る列だけなので、空欄のある列は valueUrl から先を知る。
+    """
+    found = {
+        (foreign["columnReference"], _target(foreign["reference"]))
+        for foreign in table["tableSchema"].get("foreignKeys", [])
+    }
+    for other in tables:
+        schema = other["tableSchema"]
+        if "aboutUrl" not in schema or len(schema["primaryKey"]) != 1:
+            continue
+        (key,) = schema["primaryKey"]
+        for column in table["tableSchema"]["columns"]:
+            name = column["name"]
+            if column.get("valueUrl") == schema["aboutUrl"].replace(
+                "{" + key + "}", "{" + name + "}"
+            ):
+                if (table["url"], name) != (other["url"], key):
+                    found.add((name, (other["url"], key)))
+    return sorted(found)
+
+
+def _target(reference: dict[str, str]) -> Target:
+    return (reference["resource"], reference["columnReference"])

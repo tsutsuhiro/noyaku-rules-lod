@@ -23,7 +23,7 @@ async function ensureLoaded(names) {
     if (loaded.has(name)) continue;
     say(`${name} を読み込んでいます。`);
     const response = await fetch(placeOf(name, info.rdf));
-    if (!response.ok) throw new Error(`${name} を読めません(${response.status})`);
+    if (!response.ok) throw new Error(`${name} の読み込みに失敗しました(${response.status})`);
     await loadInto(store, name, new Uint8Array(await response.arrayBuffer()), info.base);
     loaded.add(name);
   }
@@ -57,7 +57,7 @@ function render(table) {
 async function run() {
   const text = element("query").value;
   if (filesOf(text).includes(HEAVY)) {
-    say(`このクエリは ${HEAVY}(約 200 万トリプル)を読むため、この画面では実行しません。ファイルをダウンロードして、手元の RDF ストアで実行してください。`);
+    say(`このクエリは ${HEAVY}(約 200 万トリプル)を読みます。ファイルをダウンロードして、手元の RDF ストアで実行してください。`);
     element("result").hidden = true;
     return;
   }
@@ -77,7 +77,7 @@ async function run() {
     );
     element("result").hidden = false;
   } catch (error) {
-    say(`実行できませんでした(${error.message ?? error})。`);
+    say(`実行に失敗しました(${error.message ?? error})。`);
   } finally {
     element("run").disabled = false;
   }
@@ -98,7 +98,7 @@ examples.forEach((example, index) => {
 list.addEventListener("change", () => choose(Number(list.value)));
 element("query").addEventListener("input", () => {
   const names = filesOf(element("query").value);
-  element("files").textContent = names.length ? `読むファイル: ${names.join("、")}` : "読むファイルの行(# 読むファイル: …)がありません。";
+  element("files").textContent = names.length ? `読むファイル: ${names.join("、")}` : "クエリに「# 読むファイル: …」の行を足してください。";
 });
 element("form").addEventListener("submit", (event) => {
   event.preventDefault();

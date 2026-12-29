@@ -23,7 +23,7 @@
 <main>
 <h1>SPARQL で調べる</h1>
 <p class="lead">公開している RDF のファイルを、このページの中の RDF ストアに読み込み、SPARQL(RDF 用の問い合わせ言語)で調べます。</p>
-<p>例を選んで「実行する」を押すと、クエリの「読むファイル」の行に書かれたファイルを読み込んで実行します。クエリは書き換えられます。データはブラウザの中だけで扱い、外へは送りません。</p>
+<p>例を選んで「実行する」を押すと、クエリの「読むファイル」の行に書かれたファイルを読み込んで実行します。クエリは書き換えられます。データはブラウザの中だけで扱います。</p>
 <form id="form">
 <p><label>例<br><select id="examples" class="filter"></select></label></p>
 <p><label>クエリ<br><textarea id="query" rows="18" spellcheck="false"></textarea></label></p>
@@ -34,7 +34,7 @@
 <div id="result" hidden>
 <div class="scroll"><table id="rows"></table></div>
 </div>
-<p class="count">適用表の全行(applications.nt.gz、約 200 万トリプル)を読むクエリは、この画面では実行しません。RDF ストアには <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a>(MIT または Apache-2.0)を使っています。</p>
+<p class="count">適用表の全行(applications.nt.gz、約 200 万トリプル)を読むクエリは、ファイルをダウンロードして手元の RDF ストアで実行します。RDF ストアには <a href="https://github.com/oxigraph/oxigraph">Oxigraph</a>(MIT または Apache-2.0)を使っています。</p>
 </main>
 <footer class="site-footer">出典:「農薬登録情報提供システム」(農林水産省)(<a href="https://pesticide.maff.go.jp/">https://pesticide.maff.go.jp/</a>)を加工して作成。農林水産省が作成・保証したものではありません。</footer>
 <script type="module" src="query.js"></script>

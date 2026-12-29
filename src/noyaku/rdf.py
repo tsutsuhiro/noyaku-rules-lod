@@ -201,7 +201,7 @@ _PROPERTIES = [
         "crop",
         "作物名",
         "crop name",
-        "行の作物名に対応する作物名。作物名の一覧にない名前には付かない。",
+        "行の作物名に対応する作物名。作物名の一覧にある名前に付く。",
     ),
     (
         "registeredCropName",
@@ -213,7 +213,7 @@ _PROPERTIES = [
         "pest",
         "病害虫・雑草",
         "pest or weed",
-        "行の病害虫・雑草名に対応する病害虫・雑草。同じ名前に番号が2つあるときは付かない。",
+        "行の病害虫・雑草名に対応する病害虫・雑草。番号が1つに決まる名前に付く。",
     ),
     (
         "registeredPestName",
@@ -342,7 +342,7 @@ _KIND_NOTES = {
     crop_kinds.KIND_CONDITION: "栽培条件などが付いた作物名。",
     crop_kinds.KIND_EXCLUSION_WITH_CONDITION: "条件と「〜を除く」の両方が付いた作物名。",
     crop_kinds.KIND_ALIAS: "別名、廃止された作物群、品種名など。",
-    crop_kinds.KIND_UNINTERPRETED: "書き方から対象を判断できない作物名。対象とは扱わない。",
+    crop_kinds.KIND_UNINTERPRETED: "書き方から対象が決まらない作物名。判定は「判断できない」。",
 }
 BASIS_LABELS = {
     rules.BASIS_DIRECT: "この作物そのものの名前",

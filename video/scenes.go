@@ -90,7 +90,7 @@ func shownNames(f facts) []cropName {
 }
 
 func drawLabel(dst *ebiten.Image, f facts, t, a float64) {
-	headline(dst, "課題", orange, "適用表には、作物の名前が書かれているとは限らない", a)
+	headline(dst, "課題", orange, "適用表には、作物群の名前で書かれた農薬がある", a)
 	names := shownNames(f)
 	const x, y, w, rowH = margin, 250.0, 900.0, 74.0
 	h := 92 + rowH*float64(len(names)+1)
@@ -111,7 +111,7 @@ func drawLabel(dst *ebiten.Image, f facts, t, a float64) {
 		} else {
 			textColor = mix(ink, gray, found)
 			if found > 0 {
-				label(dst, "見つからない", x+w-36, ry+18, 30, true, alpha(orange, a*found), right)
+				label(dst, "見落とす", x+w-36, ry+18, 30, true, alpha(orange, a*found), right)
 			}
 		}
 		label(dst, clip(c.Name, 36, false, w-300), x+36, ry+14, 36, false, alpha(textColor, a*in), left)
@@ -152,7 +152,7 @@ func dots(dst *ebiten.Image, n, cols int, x, y, step, r float64, paint func(i in
 }
 
 func drawMiss(dst *ebiten.Image, f facts, t, a float64) {
-	headline(dst, "課題", orange, "作物の名前で調べると、作物群の名前で書かれた農薬が見つからない", a)
+	headline(dst, "課題", orange, "作物の名前で調べると、作物群の名前で書かれた農薬を見落とす", a)
 	n, own := f.CropPesticides, f.CropPesticidesByName
 	missed := n - own
 	const cols, step, r = 27, 25.0, 8.5
@@ -182,7 +182,7 @@ func drawMiss(dst *ebiten.Image, f facts, t, a float64) {
 
 	o := easeOut(toOrange)
 	circle(dst, rx+16, 664, 14, alpha(orange, a*o))
-	label(dst, "作物群の名前でしか書かれていない", rx+46, 640, 36, false, alpha(ink, a*o), left)
+	label(dst, "作物群の名前だけで書かれている", rx+46, 640, 36, false, alpha(ink, a*o), left)
 	label(dst, fmt.Sprintf("%s 件(%d%%)", comma(missed), int(math.Round(100*float64(missed)/float64(n)))),
 		rx+46, 688, 64, true, alpha(orange, a*o), left)
 

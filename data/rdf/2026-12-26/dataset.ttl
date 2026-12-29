@@ -99,7 +99,7 @@
     dcterms:title "語彙"@ja ;
     void:triples 488 ;
     spdx:checksum <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-vocab.ttl> ;
-    dcat:byteSize "24755"^^xsd:nonNegativeInteger ;
+    dcat:byteSize "24737"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://tsutsuhiro.github.io/noyaku-rules-lod/data/rdf/2026-12-26/vocab.ttl> ;
     dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> .
 
@@ -161,7 +161,7 @@
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-file-vocab.ttl> a spdx:Checksum ;
     spdx:algorithm spdx:checksumAlgorithm_sha256 ;
-    spdx:checksumValue "1d909b40bdf6b8deb7a583c0ad21f35a13475270013cdc4aa91649ccc6d21635"^^xsd:hexBinary .
+    spdx:checksumValue "d7673f36228dc7c5e22d08180904638636f9087af18b199101036cab5949d676"^^xsd:hexBinary .
 
 <https://tsutsuhiro.github.io/noyaku-rules-lod/dataset/2026-12-26#sha256-table-applications.csv> a spdx:Checksum ;
     spdx:algorithm spdx:checksumAlgorithm_sha256 ;

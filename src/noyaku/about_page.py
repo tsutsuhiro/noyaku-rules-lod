@@ -100,7 +100,7 @@ def _query(crop: str) -> str:
 def _findings(found: Findings | None) -> str:
     """元データを読む人が知っておくとよいこと。数は元データから数える。"""
     if found is None:
-        return "<p>このサイトを書き出した環境では、数えていません。</p>"
+        return "<p>元データをすべて置いた環境で書き出すと、ここに数を表示します。</p>"
     items = []
     if found.duplicate_rows:
         items.append(
@@ -112,17 +112,17 @@ def _findings(found: Findings | None) -> str:
         items.append(
             f"<li>適用表にあって、作物名の一覧にない作物名が {len(found.unlisted_crop_names):,} 件あります"
             f"({names})。この作物名の行は {found.rows_with_unlisted_crop_name:,} 行で、"
-            "作物コードがないため判定していません。</li>"
+            "作物名の文だけを持ちます。</li>"
         )
     if found.pest_names_with_two_numbers:
         names = "、".join(f"「{escape(name)}」" for name in found.pest_names_with_two_numbers)
         items.append(
             f"<li>病害虫・雑草の一覧で、同じ名前に番号が2つあるものが "
             f"{len(found.pest_names_with_two_numbers):,} 件あります({names})。"
-            "名前からは番号を1つに決められないため、この名前の行は病害虫・雑草の URI につないでいません。</li>"
+            "病害虫・雑草の URI につなぐのは番号が1つに決まる名前の行で、この名前の行は名前の文だけを持ちます。</li>"
         )
     if not items:
-        return "<p>この時点の元データでは、該当するものはありませんでした。</p>"
+        return "<p>この時点の元データでは、該当するものは 0 件です。</p>"
     return (
         "<p>元データを RDF にする過程で分かったことです。元データをそのまま使う人にも関係します。</p>"
         f"<ul>{''.join(items)}</ul>"
@@ -139,7 +139,7 @@ def _updates(snapshot: str) -> str:
         "<li>新しい時点の元データを置くと、同じ処理で RDF とサイトを書き出せます。"
         "前の時点との違い(加わった農薬、なくなった農薬、行の出入り)を出す処理もあります。</li>"
         "<li>公開の前に、毎回、読み方のテスト、RDF の形の検査、サイト内のリンクの検査、"
-        "表(CSV)とその定義の照合を行います。1つでも通らなければ、公開されません。</li>"
+        "表(CSV)とその定義の照合を行い、すべて通ったときだけ公開されます。</li>"
         "<li>通知や Q&amp;A が改められたときは、読み方の実装と、Q&amp;A の事例から作ったテストを直します。</li>"
         f'<li>誤りの報告や要望は、<a href="{REPOSITORY}/issues">GitHub の Issues</a> で受け付けます。</li>'
         "</ul>"
@@ -182,7 +182,7 @@ def _tables(snapshot: str, uris: Uris, tables: list[TableSummary]) -> str:
 
 def _reading(label: str) -> str:
     if label == rules.BASIS_UNINTERPRETED:
-        return "対象とは扱わない"
+        return "判断できない"
     return "対象" if label in COVERING_BASES else "対象外"
 
 
@@ -236,7 +236,7 @@ def about_page(
         "「〜を除く」で一部の作物を除いた名前、栽培条件の付いた名前があります。</p>"
         "<p>適用表に作物群の名前が書かれていれば、その作物群に含まれる作物はすべて対象です。"
         "このため、ある作物に使える農薬を調べるには、その作物を含む作物群をすべて知り、"
-        "その作物が除かれていないかを1つずつ確認する必要があります。"
+        "「〜を除く」にその作物が入っているかを1つずつ確認する必要があります。"
         "適用表の作物名は文字で書かれているため、プログラムでこの作業を行うには、作物名の読み方を作り込む必要があります。</p>"
         "<p>作物名の読み方は、農林水産省の通知と、その "
         f'Q&amp;A(<a href="{QA_DOCUMENT}">PDF</a>)に書かれています。主なものは次のとおりです。</p><ul>'
@@ -246,7 +246,7 @@ def about_page(
         "作物そのものの名前の行に従う</li>"
         "<li>品種名や別名が書かれていれば、その名前の作物だけが対象になる</li></ul>"
         "<p>このデータは、この読み方を作物名と作物のすべての組に当てはめた結果です。"
-        "プログラムからは、ある作物が対象になる作物名を、作物名の文字を読まずに取り出せます。</p>"
+        "プログラムからは、ある作物が対象になる作物名を、判定の結果からそのまま取り出せます。</p>"
         + heading["model"]
         + _figure()
         + table(
@@ -311,8 +311,8 @@ def about_page(
         "数が大きいほど広い作物群です。同じ農薬の適用表に複数の作物名の行があるときは、"
         "広さの小さい行に従います。</p>" + heading["links"] + f"<p>作物名のうち {n['links']} 件を、"
         f'<a href="{CVO_PAGE}">農作物語彙体系(CVO)</a>の概念に skos:closeMatch でつないでいます。'
-        "つなぐのは、作物名が CVO の概念1つの日本語の優先ラベルと一致し、"
-        "ほかの概念のラベルとは一致しない場合だけです。"
+        "つなぐのは、作物名が CVO の概念の日本語の優先ラベルと一致し、"
+        "その名前をラベルに持つ概念がその1つだけの場合です。"
         f'対応表は <a href="{REPOSITORY}/blob/main/data/links/cvo.csv">cvo.csv</a> です。</p>'
         "<p>つないだ CVO の概念が示す、CVO の外のデータへも、作物名から rdfs:seeAlso でたどれます。"
         + "、".join(f"{name} へ {count:,} 件" for name, count in facts["outside"].items())
@@ -332,7 +332,7 @@ def about_page(
         + table(("ファイル", "トリプル数"), dump_rows)
         + f'<p>形の定義は <a href="data/rdf/{snapshot}/shapes.ttl">shapes.ttl</a>(SHACL)です。'
         "データの全件が、この形に合っています。</p>"
-        f'<p>ファイルごとの場所、種類、大きさ、ハッシュ値(SHA-256)と、クラスごとの項目の数、データの出どころ、'
+        f"<p>ファイルごとの場所、種類、大きさ、ハッシュ値(SHA-256)と、クラスごとの項目の数、データの出どころ、"
         f'ほかのデータへのリンクの数は、<a href="dataset/{snapshot}.html">データセットのページ</a>に、'
         "DCAT、VoID、PROV の語彙で書いています。</p>"
         + "<p>適用表の行は、作物名ごとに分けたファイルでも取り出せます。"
@@ -343,14 +343,14 @@ def about_page(
         + "<ul>"
         f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
         f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
-        "<li>判断できない作物名は、どの作物も対象とは扱いません"
+        "<li>判断できない作物名の判定は、「判断できない」として、対象の判定と分けています"
         f"(判定 {facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} 組)。</li>"
         f"<li>作物名の一覧にない作物名を使う適用表の行が {n['without_crop_item']} 行あり、"
-        "これらの行は判定していません。</li>"
-        "<li>同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるとき、"
-        "適用表全体で比べるか、同じ病害虫・雑草の行どうしで比べるかは、Q&amp;A の文面から決まりません。"
+        "これらの行は作物名の文だけを持ちます。</li>"
+        "<li>同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるときの比べ方は、"
+        "適用表全体で比べる読み方と、同じ病害虫・雑草の行どうしで比べる読み方の2通りが考えられます。"
         f'「<a href="{APP_URL}">{APP_TITLE}</a>」の画面(別のサイト)では、両方の結果を表示します。</li>'
-        "<li>有効成分、剤型、登録者の情報は含みません。</li></ul>"
+        "<li>農薬について収録しているのは、登録番号、名前、種類、用途、登録日と適用表です。有効成分、剤型、登録者は範囲の外です。</li></ul>"
         + heading["findings"]
         + _findings(findings)
         + heading["updates"]

@@ -227,7 +227,7 @@ def test_about_page_tells_findings_update_policy_and_outside_links(site: Path) -
     html = (site / "about.html").read_text(encoding="utf-8")
     for anchor in ("findings", "updates", "links"):
         assert f'<h2 id="{anchor}">' in html, anchor
-    assert "この時点の元データでは、該当するものはありませんでした" in html
+    assert "この時点の元データでは、該当するものは 0 件です" in html
     assert 'href="data/csv/2026-12-26/judgments.csv"' in html
     assert 'href="query.html?example=0&amp;run=1"' in html
 
@@ -311,3 +311,11 @@ def test_lookup_screen_lives_on_another_site_and_every_page_links_to_it(site: Pa
         html = (site / name).read_text(encoding="utf-8")
         assert 'href="https://tsutsuhiro.github.io/noyaku-check/"' in html, name
         assert "check.html" not in html, name
+
+
+def test_english_page_lists_the_tables_and_the_query_page(site: Path) -> None:
+    html = (site / "en.html").read_text(encoding="utf-8")
+    assert "crop_pesticides.csv" in html
+    assert "csv-metadata.json" in html
+    assert 'href="query.html"' in html
+    assert "by-crop/" in html

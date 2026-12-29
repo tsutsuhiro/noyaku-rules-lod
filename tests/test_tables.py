@@ -106,14 +106,18 @@ def test_metadata_maps_columns_to_the_rdf_and_the_tables_follow_it(tmp_path: Pat
     assert columns["basis"]["valueUrl"] == BASE + "vocab#basis-{basis}"
     assert columns["verdict"]["suppressOutput"] is True
     assert columns["type"]["valueUrl"] == BASE + "vocab#Reach"
-    assert {
-        "columnReference": "crop_code",
-        "reference": {"resource": "crop_names.csv", "columnReference": "crop_code"},
-    } in tables["applications.csv"]["foreignKeys"]
+    # 外部キーとして宣言するのは、必ず値が入る列だけ。空欄のある列は valueUrl で指す先を示す。
+    assert tables["applications.csv"]["foreignKeys"] == [
+        {
+            "columnReference": "registration_number",
+            "reference": {"resource": "pesticides.csv", "columnReference": "registration_number"},
+        }
+    ]
+    assert "foreignKeys" not in tables["crop_names.csv"]
     assert check_tables(out) == []
 
 
-def test_check_finds_a_reference_to_a_missing_row(tmp_path: Path) -> None:
+def test_check_finds_a_missing_row_behind_a_column_that_may_be_empty(tmp_path: Path) -> None:
     out = tables_of(tmp_path)
     path = out / "applications.csv"
     path.write_text(path.read_text(encoding="utf-8").replace(EGGPLANT, "9" * 18), encoding="utf-8")
@@ -135,3 +139,16 @@ def test_pairs_count_the_rows_to_follow_under_both_ways_of_comparing(tmp_path: P
     assert row["rows"] == "2"
     assert row["rows_followed"] == "1"
     assert row["rows_followed_per_pest"] == "1"
+
+
+def test_check_reads_each_value_of_a_column_that_holds_several(tmp_path: Path) -> None:
+    out = tables_of(tmp_path)
+    described = json.loads((out / METADATA_FILE).read_text(encoding="utf-8"))
+    several = [
+        (table["url"], column["name"])
+        for table in described["tables"]
+        for column in table["tableSchema"]["columns"]
+        if column.get("separator") and column.get("valueUrl")
+    ]
+    assert ("crop_names.csv", "excluded_crop_codes") in several
+    assert check_tables(out) == []

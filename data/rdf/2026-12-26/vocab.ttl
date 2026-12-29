@@ -110,7 +110,7 @@ nrl:covers a owl:DatatypeProperty ;
 nrl:crop a owl:ObjectProperty ;
     rdfs:label "crop name"@en,
         "作物名"@ja ;
-    rdfs:comment "行の作物名に対応する作物名。作物名の一覧にない名前には付かない。"@ja ;
+    rdfs:comment "行の作物名に対応する作物名。作物名の一覧にある名前に付く。"@ja ;
     rdfs:domain nrl:Application ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
     rdfs:range nrl:CropItem .
@@ -216,7 +216,7 @@ nrl:kind-exclusion a skos:Concept ;
     skos:topConceptOf nrl:kinds .
 
 nrl:kind-uninterpreted a skos:Concept ;
-    skos:definition "書き方から対象を判断できない作物名。対象とは扱わない。"@ja ;
+    skos:definition "書き方から対象が決まらない作物名。判定は「判断できない」。"@ja ;
     skos:inScheme nrl:kinds ;
     skos:prefLabel "判断できない作物名"@ja ;
     skos:topConceptOf nrl:kinds .
@@ -256,7 +256,7 @@ nrl:needsReview a owl:DatatypeProperty ;
 nrl:pest a owl:ObjectProperty ;
     rdfs:label "pest or weed"@en,
         "病害虫・雑草"@ja ;
-    rdfs:comment "行の病害虫・雑草名に対応する病害虫・雑草。同じ名前に番号が2つあるときは付かない。"@ja ;
+    rdfs:comment "行の病害虫・雑草名に対応する病害虫・雑草。番号が1つに決まる名前に付く。"@ja ;
     rdfs:domain nrl:Application ;
     rdfs:isDefinedBy <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab> ;
     rdfs:range nrl:Pest .
