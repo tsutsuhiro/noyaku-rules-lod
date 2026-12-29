@@ -17,7 +17,7 @@ go -C video test ./... && go -C video vet ./...
 
 ```
 go -C video run . --video data-problem --out ../src/noyaku/web/data_problem.mp4   # データの課題(このサイトの最初のページ)
-go -C video run . --video app-problem --out <noyaku-check のフォルダ>/problem.mp4  # アプリケーションの課題(「この作物に使える農薬」のページ)
+go -C video run . --video app-problem --out <noyaku-check のフォルダ>/problem.mp4  # アプリケーションの課題(「この作物に使える農薬を調べるアプリケーション」のページ)
 ```
 
 - 確認用の静止画は `go -C video run . --frames 100,420,780 --png-dir <フォルダ>` で書き出せます

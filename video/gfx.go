@@ -60,6 +60,13 @@ type facts struct {
 	CropRows                   int `json:"crop_rows"`
 	CropPesticidesWithBothRows int `json:"crop_pesticides_with_both_rows"`
 	NamesCoveringWithExclusion int `json:"names_covering_with_exclusion"`
+	// アプリケーションの表の最初の数行
+	CropExamples []struct {
+		Number     string `json:"number"`
+		Name       string `json:"name"`
+		Use        string `json:"use"`
+		OwnNameRow bool   `json:"own_name_row"`
+	} `json:"crop_examples"`
 }
 
 func loadFacts(path string) (facts, error) {

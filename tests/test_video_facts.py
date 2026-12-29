@@ -45,3 +45,13 @@ def test_counts_the_work_of_reading_the_tables_by_hand(tmp_path: Path) -> None:
     assert facts["pairs_with_both_rows"] == 1
     assert facts["crop_rows"] == 2
     assert facts["crop_pesticides_with_both_rows"] == 1
+
+
+def test_gives_a_few_rows_of_the_table_the_application_shows(tmp_path: Path) -> None:
+    facts = video_facts(source_dir(tmp_path), "なす")
+    # 登録番号の小さい順に、対象になる農薬の名前、用途、作物の名前の行があるか
+    first = facts["crop_examples"][0]
+    assert first["number"] == "100"
+    assert first["name"] and first["use"]
+    assert first["own_name_row"] is True
+    assert len(facts["crop_examples"]) <= 5

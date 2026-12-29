@@ -112,7 +112,7 @@ URI の先頭は `https://tsutsuhiro.github.io/noyaku-rules-lod/` です。
 
 ## このデータを読んで動くアプリケーション
 
-「この作物に使える農薬」(https://tsutsuhiro.github.io/noyaku-check/ 、ソースコードは https://github.com/tsutsuhiro/noyaku-check )は、このデータが公開する JSON-LD だけを、別のサイトから読んで動くアプリケーションです。作物を選ぶと、その作物が対象になる農薬を、作物群の名前で書かれたものも含めて一覧にします。
+「この作物に使える農薬を調べるアプリケーション」(https://tsutsuhiro.github.io/noyaku-check/ 、ソースコードは https://github.com/tsutsuhiro/noyaku-check )は、このデータが公開する JSON-LD だけを、別のサイトから読んで動きます。作物を選ぶと、その作物が対象になる農薬を、作物群の名前で書かれたものも含めて一覧にします。
 
 - アプリケーションが読むのは、作物の文書(`crop/<作物コード>.jsonld`)と、作物名ごとの適用表の行のファイル(`data/rdf/<時点>/by-crop/<作物コード>.jsonld`)です
 - アプリケーションの結果は、このデータの表(`crop_pesticides.csv`)と、全部の作物と農薬の組で比べられます。表は、読み方の実装(`src/noyaku/rules.py`)が書き出したものです

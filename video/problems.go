@@ -179,37 +179,57 @@ func drawEveryCrop(dst *ebiten.Image, f facts, t, a float64) {
 func drawOneInput(dst *ebiten.Image, f facts, t, a float64) {
 	headline(dst, "解決", green, "作物の名前を1つ入れると、1つの表になる", a)
 	// 入力の欄
-	const sx, sw = margin, 700.0
-	roundRect(dst, sx, 230, sw, 92, 46, alpha(green, a))
-	roundRect(dst, sx+4, 234, sw-8, 84, 42, alpha(panel, a))
+	const sx, sw = margin, 440.0
+	roundRect(dst, sx, 216, sw, 84, 42, alpha(green, a))
+	roundRect(dst, sx+4, 220, sw-8, 76, 38, alpha(panel, a))
 	runes := []rune(f.Crop)
 	typed := int(math.Floor(ramp(t, 10, sec(1.0)) * float64(len(runes))))
-	label(dst, string(runes[:typed]), sx+44, 248, 44, true, alpha(ink, a), left)
-	read := easeOut(ramp(t, sec(1.5), 18))
+	label(dst, string(runes[:typed]), sx+40, 232, 40, true, alpha(ink, a), left)
+	read := easeOut(ramp(t, sec(1.4), 18))
 	label(dst, fmt.Sprintf("作物名 %s 件と、適用表 %s 行を読む", comma(f.NamesCovering), comma(f.CropRows)),
-		sx+sw+50, 252, 38, false, alpha(muted, a*read), left)
+		sx+sw+30, 240, 30, false, alpha(muted, a*read), left)
 
-	// 見つかる農薬
-	n, own := f.CropPesticides, f.CropPesticidesByName
-	bar := ramp(t, sec(2.0), 18)
-	fill := easeOut(ramp(t, sec(2.6), 36))
-	const by, bw, bh = 470.0, outW - 2*margin, 56.0
-	label(dst, f.Crop+"が対象の農薬", margin, by-58, 36, false, alpha(ink, a*bar), left)
-	rect(dst, margin, by, bw, bh, alpha(line, a*bar))
-	rect(dst, margin, by, bw*lerp(float64(own)/float64(n), 1, fill), bh, alpha(green, a*bar))
-	now := int(math.Round(lerp(float64(own), float64(n), fill)))
-	label(dst, comma(now)+" 件", margin+bw, by-104, 68, true, alpha(green, a*bar), right)
-	label(dst, fmt.Sprintf("作物の名前で調べる: %s 件  →  このアプリケーション: %s 件(%.1f 倍)", comma(own), comma(n),
-		float64(n)/float64(own)), margin, by+bh+14, 36, true, alpha(green, a*bar*fill), left)
+	// 表: 対象になる農薬の一覧
+	const tx, tw, ty, headH, rowH = margin, 1000.0, 336.0, 64.0, 70.0
+	const useX, foundX = 510.0, 670.0
+	shown := ramp(t, sec(1.9), 15)
+	h := headH + rowH*float64(len(f.CropExamples)+1)
+	roundRect(dst, tx, ty, tw, h, 14, alpha(line, a*shown))
+	roundRect(dst, tx+2, ty+2, tw-4, h-4, 12, alpha(panel, a*shown))
+	roundRect(dst, tx+2, ty+2, tw-4, headH-2, 12, alpha(color.NRGBA{0xf1, 0xf3, 0xf2, 0xff}, a*shown))
+	label(dst, "農薬(登録番号)", tx+28, ty+14, 30, true, alpha(ink, a*shown), left)
+	label(dst, "用途", tx+useX, ty+14, 30, true, alpha(ink, a*shown), left)
+	label(dst, "見つかる行", tx+foundX, ty+14, 30, true, alpha(ink, a*shown), left)
+	for i, e := range f.CropExamples {
+		in := easeOut(ramp(t, sec(2.3)+float64(i)*9, 15))
+		y := ty + headH + rowH*float64(i)
+		rect(dst, tx+2, y, tw-4, 1, alpha(line, a*in))
+		name := clip(e.Name, 30, false, useX-28-110) + "(" + e.Number + ")"
+		label(dst, name, tx+28, y+16, 30, false, alpha(green, a*in), left)
+		label(dst, e.Use, tx+useX, y+16, 30, false, alpha(ink, a*in), left)
+		found, c := "作物群の名前の行だけ", orange
+		if e.OwnNameRow {
+			found, c = "作物の名前の行がある", ink
+		}
+		label(dst, found, tx+foundX, y+16, 30, e.OwnNameRow == false, alpha(c, a*in), left)
+	}
+	more := ramp(t, sec(3.4), 15)
+	y := ty + headH + rowH*float64(len(f.CropExamples))
+	rect(dst, tx+2, y, tw-4, 1, alpha(line, a*more))
+	label(dst, fmt.Sprintf("… ほか %s 件", comma(f.CropPesticides-len(f.CropExamples))), tx+28, y+16, 30, false, alpha(muted, a*more), left)
+	missed := f.CropPesticides - f.CropPesticidesByName
+	label(dst, fmt.Sprintf("作物群の名前だけで書かれた %s 件も、同じ表に並ぶ", comma(missed)),
+		tx, ty+h+26, 36, true, alpha(orange, a*more), left)
 
+	// 右: 結果を表す数字
 	items := []struct{ number, unit, line1, line2 string }{
-		{comma(f.CropPesticidesWithBothRows), "件", "両方の行がある農薬は、", "作物そのものの名前の行を示す"},
+		{comma(f.CropPesticides), "件", f.Crop + "が対象の農薬を、", "1つの表に一覧にする"},
 		{comma(f.Crops), "作物", "どの作物でも、", "同じように調べられる"},
 		{comma(f.PairsRelated), "組", "農薬適用作物LOD の表と", "すべて照合。違い 0 件"},
 	}
-	const w, h, gap = 520.0, 290.0, 40.0
+	const rx, rw, rh, gap = 1180.0, 600.0, 250.0, 20.0
 	for i, item := range items {
-		in := easeOut(ramp(t, sec(3.6)+float64(i)*12, 18))
-		stat(dst, margin+(w+gap)*float64(i), 650+16*(1-in), w, h, item.number, item.unit, item.line1, item.line2, green, a*in)
+		in := easeOut(ramp(t, sec(3.0)+float64(i)*12, 18))
+		stat(dst, rx, 216+(rh+gap)*float64(i)+16*(1-in), rw, rh, item.number, item.unit, item.line1, item.line2, green, a*in)
 	}
 }

@@ -415,6 +415,38 @@
  "pairs_readings_differ": 1489,
  "crop_rows": 1843,
  "crop_pesticides_with_both_rows": 9,
+ "crop_examples": [
+  {
+   "number": "2300",
+   "name": "ホクコーマラソン乳剤",
+   "use": "殺虫剤",
+   "own_name_row": true
+  },
+  {
+   "number": "3392",
+   "name": "クニ印石灰窒素５５",
+   "use": "その他",
+   "own_name_row": false
+  },
+  {
+   "number": "3725",
+   "name": "細井硫黄粉剤５０",
+   "use": "殺菌剤",
+   "own_name_row": false
+  },
+  {
+   "number": "4250",
+   "name": "日本化薬ダイアジノン水和剤３４",
+   "use": "殺虫剤",
+   "own_name_row": true
+  },
+  {
+   "number": "4262",
+   "name": "日農ダイアジノン水和剤３４",
+   "use": "殺虫剤",
+   "own_name_row": true
+  }
+ ],
  "names_by_kind": {
   "基本の作物群": 82,
   "条件付き": 369,

@@ -15,6 +15,9 @@ from noyaku.crops import KIND_BASE_CROP
 from noyaku.reach import REACH_OWN, read_pairs, summarize_reach
 from noyaku.source_files import REGISTER_NUMBER_COLUMN, load_crop_master, read_applications
 
+PRODUCT_NAME_COLUMN = "農薬の名称"
+USE_COLUMN = "用途"
+
 
 def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
     master = load_crop_master(source / "crops.json")
@@ -74,6 +77,7 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
     covered: Counter[str] = Counter()
     own: Counter[str] = Counter()
     both = differ = crop_rows = crop_both = 0
+    crop_products: dict[str, bool] = {}
     for pair in read_pairs(master, rows, targets):
         by_reach[pair.reach] += 1
         both += pair.overlap
@@ -81,9 +85,14 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
         if pair.target.code == target.code:
             crop_rows += pair.rows
             crop_both += pair.overlap
+            if is_covering(pair.reach):
+                crop_products[pair.product] = pair.reach == REACH_OWN
         covered[pair.target.name] += is_covering(pair.reach)
         own[pair.target.name] += pair.reach == REACH_OWN
     with_pesticides = [name for name, count in covered.items() if count]
+    described = {
+        row[REGISTER_NUMBER_COLUMN]: (row[PRODUCT_NAME_COLUMN], row[USE_COLUMN]) for row in rows
+    }
     return {
         "snapshot": source.name,
         "crop": crop_name,
@@ -104,6 +113,16 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
         "pairs_readings_differ": differ,
         "crop_rows": crop_rows,
         "crop_pesticides_with_both_rows": crop_both,
+        # アプリケーションの表の最初の数行(登録番号の小さい順)
+        "crop_examples": [
+            {
+                "number": number,
+                "name": described[number][0],
+                "use": described[number][1],
+                "own_name_row": crop_products[number],
+            }
+            for number in sorted(crop_products, key=int)[:5]
+        ],
         "names_by_kind": dict(Counter(master.kind(crop.code) for crop in master.crops)),
         "judgments_by_result": {key: results[key] for key in ("covering", "excluded", "undecided")},
         "names_covering_max": max(covering_names[crop.code] for crop in targets),

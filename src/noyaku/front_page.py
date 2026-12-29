@@ -245,7 +245,7 @@ def _problem(n: dict[str, str], pairs: dict[str, Any] | None, links: int) -> str
         "どの作物が対象になるかを、あらかじめ判定してあります。"
         "内容は、農林水産省の通知とその Q&amp;A に従っています。</p>"
         + solved_in_numbers(pairs)
-        + f'<p>このデータを読んで動くアプリケーションの例が、「<a href="{APP_URL}">{APP_TITLE}</a>」です。'
+        + f'<p>このデータを読んで動く例が、「<a href="{APP_URL}">{APP_TITLE}</a>」です。'
         "作物を選ぶと、対象になる農薬が一覧で出ます。</p>"
     )
 
