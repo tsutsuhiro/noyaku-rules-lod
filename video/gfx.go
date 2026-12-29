@@ -49,6 +49,17 @@ type facts struct {
 	CropsMostlyUnderGroupNames int `json:"crops_mostly_under_group_names"`
 	// 作物の名前の行が1つもない作物の名前
 	CropsWithoutOwnNameRow []string `json:"crops_without_own_name_row"`
+	// 作物名の種類ごとの数と、判定の結果ごとの数
+	NamesByKind       map[string]int `json:"names_by_kind"`
+	JudgmentsByResult map[string]int `json:"judgments_by_result"`
+	// その作物に関係する行を持つ、作物と農薬の組
+	PairsRelated        int `json:"pairs_related"`
+	PairsWithBothRows   int `json:"pairs_with_both_rows"`
+	PairsReadingsDiffer int `json:"pairs_readings_differ"`
+	// 例の作物について: 関係する行、両方の行がある農薬、対象に含む作物名のうち「〜を除く」の付いたもの
+	CropRows                   int `json:"crop_rows"`
+	CropPesticidesWithBothRows int `json:"crop_pesticides_with_both_rows"`
+	NamesCoveringWithExclusion int `json:"names_covering_with_exclusion"`
 }
 
 func loadFacts(path string) (facts, error) {

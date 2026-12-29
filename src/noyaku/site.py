@@ -54,6 +54,8 @@ WEB_FILES = (
     "style.css",
     "intro.mp4",
     "intro.jpg",
+    "data_problem.mp4",
+    "data_problem.jpg",
     "query.html",
     "query.js",
     "sparql.js",

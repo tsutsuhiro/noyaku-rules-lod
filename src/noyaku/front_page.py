@@ -167,7 +167,14 @@ def _times(after: int, before: int) -> str:
 
 def data_problem(pairs: dict[str, Any] | None) -> str:
     """同じ課題を、データを使う側から見たときの困りごと。数字があれば、大きさを数字で示す。"""
-    head = "<h3>データの課題</h3>"
+    head = (
+        "<h3>データの課題</h3>"
+        '<figure class="video"><video controls preload="metadata" poster="data_problem.jpg" '
+        'width="1920" height="1080" aria-describedby="data-problem-note">'
+        '<source src="data_problem.mp4" type="video/mp4"></video>'
+        '<figcaption id="data-problem-note">データの課題を数字で示す動画(20秒、音声なし)。'
+        "同じ内容を、この下に文章で書いています。</figcaption></figure>"
+    )
     reading = (
         "<p>どの作物名がどの作物を対象に含むかは、農林水産省の通知と、その Q&amp;A に文章で書かれています。"
         "適用表をプログラムで使うには、この読み方を処理として作ることになります。</p>"

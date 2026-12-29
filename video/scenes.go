@@ -24,14 +24,15 @@ const (
 	fade      = 12.0
 )
 
-func totalFrames() int { return int(sec(closingEnd)) }
+// scene は、始まりと終わり(秒)と、その間の描き方。
+type scene struct {
+	start, end float64
+	draw       func(*ebiten.Image, facts, float64, float64)
+}
 
-func drawFrame(dst *ebiten.Image, f facts, frame float64) {
-	dst.Fill(paper)
-	scenes := []struct {
-		start, end float64
-		draw       func(*ebiten.Image, facts, float64, float64)
-	}{
+// videos は、動画の名前ごとの場面の並び。
+var videos = map[string][]scene{
+	"intro": {
 		{titleStart, titleEnd, drawTitle},
 		{labelStart, labelEnd, drawLabel},
 		{missStart, missEnd, drawMiss},
@@ -39,7 +40,27 @@ func drawFrame(dst *ebiten.Image, f facts, frame float64) {
 		{solveStart, solveEnd, drawSolve},
 		{scaleStart, scaleEnd, drawScale},
 		{closingStart, closingEnd, drawClosing},
-	}
+	},
+	"data-problem": {
+		{0, 7, drawNameKinds},
+		{7, 14, drawCombinations},
+		{14, 20, drawJudged},
+	},
+	"app-problem": {
+		{0, 9, drawTasks},
+		{9, 13.5, drawEveryCrop},
+		{13.5, 20, drawOneInput},
+	},
+}
+
+func totalFrames(video string) int {
+	scenes := videos[video]
+	return int(sec(scenes[len(scenes)-1].end))
+}
+
+func drawFrame(dst *ebiten.Image, video string, f facts, frame float64) {
+	dst.Fill(paper)
+	scenes := videos[video]
 	for i, s := range scenes {
 		if frame < sec(s.start) || frame >= sec(s.end) {
 			continue

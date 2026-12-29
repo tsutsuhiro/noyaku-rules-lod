@@ -330,6 +330,16 @@ def test_front_page_states_what_the_data_changes_in_numbers() -> None:
     assert _solved_in_numbers(None) == ""
 
 
+def test_front_page_plays_a_video_in_the_section_on_the_problem_of_the_data(site: Path) -> None:
+    html = page_text(site / "index.html")
+    section = html[html.index("<h3>データの課題") : html.index("<h2>このデータが解決すること")]
+    assert '<video controls preload="metadata" poster="data_problem.jpg"' in section
+    assert '<source src="data_problem.mp4" type="video/mp4">' in section
+    assert "20秒、音声なし" in section
+    assert (site / "data_problem.mp4").stat().st_size > 100_000
+    assert (site / "data_problem.jpg").exists()
+
+
 def test_front_page_has_the_shared_problem_then_the_problem_of_the_data(site: Path) -> None:
     html = page_text(site / "index.html")
     assert (

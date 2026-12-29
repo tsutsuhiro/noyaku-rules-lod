@@ -35,6 +35,7 @@ const (
 
 type game struct {
 	facts   facts
+	video   string
 	total   int
 	frame   int
 	out     string
@@ -91,7 +92,7 @@ func (g *game) Update() error {
 		}
 	}
 	if g.out != "" || g.stills[g.frame] {
-		drawFrame(g.canvas, g.facts, float64(g.frame))
+		drawFrame(g.canvas, g.video, g.facts, float64(g.frame))
 		g.canvas.ReadPixels(g.pixels)
 		if g.out != "" {
 			if _, err := g.pipe.Write(g.pixels); err != nil {
@@ -154,7 +155,11 @@ func main() {
 	factsPath := flag.String("facts", "facts.json", "動画に出す数字の JSON")
 	fonts := flag.String("fonts", defaultFontDir(), "NotoSansCJKjp-{Regular,Bold}.otf のあるフォルダ")
 	ffmpeg := flag.String("ffmpeg", "ffmpeg", "ffmpeg の場所")
+	video := flag.String("video", "intro", "書き出す動画(intro、data-problem、app-problem)")
 	flag.Parse()
+	if _, ok := videos[*video]; !ok {
+		log.Fatalf("--video は intro、data-problem、app-problem のどれか: %q", *video)
+	}
 
 	f, err := loadFacts(*factsPath)
 	if err != nil {
@@ -163,7 +168,7 @@ func main() {
 	if err := loadFonts(*fonts); err != nil {
 		log.Fatal(err)
 	}
-	g := &game{facts: f, total: totalFrames(), canvas: ebiten.NewImage(outW, outH),
+	g := &game{facts: f, video: *video, total: totalFrames(*video), canvas: ebiten.NewImage(outW, outH),
 		pixels: make([]byte, outW*outH*4), ffmpeg: *ffmpeg}
 	switch {
 	case *frames != "":
