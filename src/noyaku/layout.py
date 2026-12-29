@@ -31,7 +31,7 @@ _HERE = ' aria-current="page"'
 def header(root: str, current: str = "") -> str:
     links = "".join(
         f'<a href="{path if path.startswith("https://") else root + path}"'
-        f'{_HERE if path == current else ""}>{label}</a>'
+        f"{_HERE if path == current else ''}>{label}</a>"
         for path, label in NAVIGATION
     )
     return (
