@@ -28,6 +28,8 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
     counts = {"covering": 0, "excluded": 0, "undecided": 0, "other": 0}
     judgments = 0
     covering_names: Counter[str] = Counter()
+    results: Counter[str] = Counter()
+    with_exclusion = 0
     for registered in master.crops:
         for crop in targets:
             coverage = rules.relate(master, registered, crop)
@@ -35,6 +37,12 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
                 continue
             judgments += 1
             covering_names[crop.code] += coverage.covers
+            if coverage.covers:
+                results["covering"] += 1
+            elif coverage.basis == rules.BASIS_UNINTERPRETED:
+                results["undecided"] += 1
+            else:
+                results["excluded"] += 1
             if crop.code != target.code:
                 continue
             if coverage.covers:
@@ -46,6 +54,7 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
             else:
                 result = "other"
             counts[result] += 1
+            with_exclusion += coverage.basis == rules.BASIS_GROUP_EXCLUSION
             names.append(
                 {
                     "name": registered.name,
@@ -64,8 +73,14 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
     by_reach: Counter[str] = Counter()
     covered: Counter[str] = Counter()
     own: Counter[str] = Counter()
+    both = differ = crop_rows = crop_both = 0
     for pair in read_pairs(master, rows, targets):
         by_reach[pair.reach] += 1
+        both += pair.overlap
+        differ += pair.readings_differ
+        if pair.target.code == target.code:
+            crop_rows += pair.rows
+            crop_both += pair.overlap
         covered[pair.target.name] += is_covering(pair.reach)
         own[pair.target.name] += pair.reach == REACH_OWN
     with_pesticides = [name for name, count in covered.items() if count]
@@ -83,6 +98,16 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
         "crop_pesticides_by_own_name": one.by_reach[REACH_OWN],
         "pairs": sum(n for reach, n in by_reach.items() if is_covering(reach)),
         "pairs_by_own_name": by_reach[REACH_OWN],
+        "pairs_related": sum(by_reach.values()),
+        # 同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方がある組
+        "pairs_with_both_rows": both,
+        "pairs_readings_differ": differ,
+        "crop_rows": crop_rows,
+        "crop_pesticides_with_both_rows": crop_both,
+        "names_by_kind": dict(Counter(master.kind(crop.code) for crop in master.crops)),
+        "judgments_by_result": {key: results[key] for key in ("covering", "excluded", "undecided")},
+        "names_covering_max": max(covering_names[crop.code] for crop in targets),
+        "names_covering_with_exclusion": with_exclusion,
         "crops": len(targets),
         "names_covering_median": round(median(covering_names[crop.code] for crop in targets)),
         "crops_with_pesticides": len(with_pesticides),

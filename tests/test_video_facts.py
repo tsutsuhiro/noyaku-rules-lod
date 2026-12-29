@@ -31,3 +31,17 @@ def test_counts_how_much_of_each_crop_is_written_under_group_names(tmp_path: Pat
     assert facts["crops_with_pesticides"] == 1
     assert facts["crops_without_own_name_row"] == []
     assert facts["crops_mostly_under_group_names"] == 0
+
+
+def test_counts_the_work_of_reading_the_tables_by_hand(tmp_path: Path) -> None:
+    facts = video_facts(source_dir(tmp_path), "なす")
+    # 作物名は「なす」(個別の作物)と「野菜類」(作物群)。判定は2組で、どちらも対象
+    assert facts["names_by_kind"] == {"基本の個別作物": 1, "基本の作物群": 1}
+    assert facts["judgments_by_result"] == {"covering": 2, "excluded": 0, "undecided": 0}
+    assert facts["names_covering_max"] == 2
+    assert facts["names_covering_with_exclusion"] == 0
+    # 農薬 100 は「なす」の行と「野菜類」の行の両方を持つ
+    assert facts["pairs_related"] == 1
+    assert facts["pairs_with_both_rows"] == 1
+    assert facts["crop_rows"] == 2
+    assert facts["crop_pesticides_with_both_rows"] == 1

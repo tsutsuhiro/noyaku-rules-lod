@@ -410,6 +410,27 @@
  "crop_pesticides_by_own_name": 313,
  "pairs": 180690,
  "pairs_by_own_name": 25967,
+ "pairs_related": 189574,
+ "pairs_with_both_rows": 1813,
+ "pairs_readings_differ": 1489,
+ "crop_rows": 1843,
+ "crop_pesticides_with_both_rows": 9,
+ "names_by_kind": {
+  "基本の作物群": 82,
+  "条件付き": 369,
+  "除外付き": 349,
+  "別名・旧作物群・品種": 121,
+  "解釈未確定": 52,
+  "条件と除外付き": 13,
+  "基本の個別作物": 574
+ },
+ "judgments_by_result": {
+  "covering": 28958,
+  "excluded": 1901,
+  "undecided": 3452
+ },
+ "names_covering_max": 87,
+ "names_covering_with_exclusion": 35,
  "crops": 574,
  "names_covering_median": 52,
  "crops_with_pesticides": 571,

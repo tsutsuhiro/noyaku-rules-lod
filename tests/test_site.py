@@ -282,15 +282,52 @@ def test_front_page_states_the_problem_of_the_data_in_numbers() -> None:
         "crops_with_pesticides": 571,
         "crops_without_own_name_row": ["ゆず", "レモン"] + ["x"] * 78,
         "crops_mostly_under_group_names": 390,
+        "rows": 100272,
+        "judgments": 34311,
+        "names_covering": 45,
+        "names_covering_max": 87,
+        "pairs_with_both_rows": 1813,
+        "pairs_readings_differ": 1489,
+        "names_by_kind": {"基本の個別作物": 574, "基本の作物群": 82, "除外付き": 349},
+        "judgments_by_result": {"covering": 28958, "excluded": 1901, "undecided": 3452},
     }
     numbers = problem_in_numbers(pairs)
     assert "571 件のうち 390 件" in numbers
     assert "ゆずやレモンのように、作物の名前の行が1つもない作物も 80 件" in numbers
     text = data_problem(pairs)
     assert "<h3>データの課題</h3>" in text
-    assert "作物名は 1,560 通りあり、そのうち 986 件" in text
+    assert "残りの 986 件は、読み方が要る名前" in text
     assert "中央値で 52 件" in text
     assert "<h3>データの課題</h3>" in data_problem(None)
+    assert "行は 100,272、作物名は 1,560 通り" in text
+    assert "<td>一部の作物を除いた名前</td><td>349</td>" in text
+    assert "895,440 通り" in text
+    assert "多い作物では 87 件" in text
+    assert "1,813 あります。そのうち 1,489 組" in text
+
+
+def test_front_page_states_what_the_data_changes_in_numbers() -> None:
+    from noyaku.front_page import _solved_in_numbers
+
+    pairs = {
+        "crop": "ブロッコリー",
+        "crop_pesticides": 567,
+        "crop_pesticides_by_own_name": 313,
+        "pairs": 180690,
+        "pairs_by_own_name": 25967,
+        "crops": 574,
+        "crop_names": 1560,
+        "judgments": 34311,
+        "names_covering": 45,
+        "pairs_with_both_rows": 1813,
+        "judgments_by_result": {"covering": 28958, "excluded": 1901, "undecided": 3452},
+    }
+    text = _solved_in_numbers(pairs)
+    assert "895,440 通りのうち、関係のある 34,311 組" in text
+    assert "対象が 28,958 組、対象外が 1,901 組、判断できないが 3,452 組" in text
+    assert "25,967 です。このデータの判定を使うと 180,690 組になり、7.0 倍" in text
+    assert "ブロッコリーでは 313 件が 567 件になります" in text
+    assert _solved_in_numbers(None) == ""
 
 
 def test_front_page_has_the_shared_problem_then_the_problem_of_the_data(site: Path) -> None:
