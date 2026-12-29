@@ -11,8 +11,6 @@ from noyaku.front_page import (
     EXAMPLE_CROP,
     LICENSE_URL,
     TERMS_URL,
-    crop_uris,
-    example_judgments,
     table,
 )
 from noyaku.layout import APP_TITLE, APP_URL, shell
@@ -21,17 +19,16 @@ from noyaku.rules import COVERING_BASES
 from noyaku.tables import METADATA_FILE, TableSummary
 
 SECTIONS = (
-    ("background", "1. 背景"),
+    ("reading", "1. 作物名の読み方"),
     ("model", "2. データの構成"),
-    ("uri", "3. URI と形式"),
+    ("uri", "3. URI の形"),
     ("basis", "4. 判定の根拠"),
     ("links", "5. ほかのデータへのリンク"),
-    ("query", "6. 問い合わせの例"),
-    ("files", "7. ダウンロード"),
-    ("scope", "8. 扱いの範囲"),
-    ("findings", "9. 元データを読んで分かったこと"),
-    ("updates", "10. 更新の方針"),
-    ("source", "11. 出典と利用条件"),
+    ("files", "6. ダウンロード"),
+    ("scope", "7. 扱いの範囲"),
+    ("findings", "8. 元データを読んで分かったこと"),
+    ("updates", "9. 更新の方針"),
+    ("source", "10. 出典と利用条件"),
 )
 
 _BOXES = (
@@ -76,24 +73,6 @@ def _figure() -> str:
         + '<text x="604" y="130" text-anchor="middle" font-size="12" fill="#5b6770">判定する作物</text>'
         "</svg><figcaption>矢印は、どの項目がどの項目を指すかを表します。"
         "判定は、適用表の作物名と判定する作物の2つを指します。</figcaption></figure>"
-    )
-
-
-def _query(crop: str) -> str:
-    return (
-        "PREFIX nrl: <https://tsutsuhiro.github.io/noyaku-rules-lod/vocab#>\n"
-        "PREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\n"
-        "SELECT ?registeredName ?basis ?level ?needsReview WHERE {\n"
-        f'  VALUES ?cropName {{ "{crop}"@ja }}\n'
-        "  ?crop skos:prefLabel ?cropName .\n"
-        "  ?reach nrl:targetCrop ?crop ;\n"
-        "         nrl:covers true ;\n"
-        "         nrl:registeredAs/skos:prefLabel ?registeredName ;\n"
-        "         nrl:basis/skos:prefLabel ?basis ;\n"
-        "         nrl:level ?level ;\n"
-        "         nrl:needsReview ?needsReview .\n"
-        "}\n"
-        "ORDER BY ?level ?registeredName"
     )
 
 
@@ -196,9 +175,6 @@ def about_page(
     tables: list[TableSummary] | None = None,
 ) -> str:
     n = {key: f"{value:,}" for key, value in facts.items() if isinstance(value, int)}
-    crop, judgments = example_judgments(uris, facts, labels)
-    covering = sum(1 for record in judgments if record["covers"])
-    path = crop[len(uris.base) :] if crop in crop_uris(uris, labels).values() else ""
     contents = "".join(f'<li><a href="#{anchor}">{title}</a></li>' for anchor, title in SECTIONS)
     heading = {anchor: f'<h2 id="{anchor}">{title}</h2>' for anchor, title in SECTIONS}
     basis_rows = [
@@ -210,43 +186,23 @@ def about_page(
         (f'<a href="data/rdf/{snapshot}/{escape(name)}">{escape(name)}</a>', f"{count:,}")
         for name, count in dumps.items()
     ]
-    example = (
-        f"<p>例えば{EXAMPLE_CROP}は、"
-        f'<a href="{path}.html">HTML</a>、<a href="{path}.ttl">Turtle</a>、'
-        f'<a href="{path}.jsonld">JSON-LD</a> の3つの形式で開けます。</p>'
-        if path
-        else ""
-    )
-    result = (
-        f"<p>{snapshot} 時点のデータでは、結果は {covering:,} 件です。"
-        f'<a href="{path}.html">{EXAMPLE_CROP}のページ</a>で「対象」と表示される行と同じ内容です。</p>'
-        if path
-        else ""
-    )
     body = (
         "<h1>データの説明</h1>"
         f"<p>農薬 {n['products']} 件の適用表 {n['applications']} 行と、"
         f"適用表の作物名ごとにどの作物が対象になるかの判定 {n['reaches']} 組を収録した Linked Open Data です"
         f"({snapshot} 時点)。</p>"
         f'<nav aria-label="このページの目次"><ul class="list">{contents}</ul></nav>'
-        + heading["background"]
-        + "<p>農薬は、国に登録された内容に従って使います。"
-        "どの作物に使えるかは、農薬ごとの適用表に書かれています。"
-        "適用表の作物名には、作物の名前のほかに、「野菜類」のような作物群(複数の作物をまとめた名前)や、"
-        "「〜を除く」で一部の作物を除いた名前、栽培条件の付いた名前があります。</p>"
-        "<p>適用表に作物群の名前が書かれていれば、その作物群に含まれる作物はすべて対象です。"
-        "このため、ある作物に使える農薬を調べるには、その作物を含む作物群をすべて知り、"
-        "「〜を除く」にその作物が入っているかを1つずつ確認する必要があります。"
-        "適用表の作物名は文字で書かれているため、プログラムでこの作業を行うには、作物名の読み方を作り込む必要があります。</p>"
-        "<p>作物名の読み方は、農林水産省の通知と、その "
-        f'Q&amp;A(<a href="{QA_DOCUMENT}">PDF</a>)に書かれています。主なものは次のとおりです。</p><ul>'
+        + heading["reading"]
+        + '<p>解決したい課題は「<a href="index.html#problem">トップ</a>」に、'
+        '調べ方とデータの取り出し方は「<a href="usage.html">使い方</a>」に書いています。'
+        "このページは、データの中身の説明です。</p>"
+        "<p>判定は、農林水産省の通知と、その "
+        f'Q&amp;A(<a href="{QA_DOCUMENT}">PDF</a>)に書かれた作物名の読み方に従っています。主なものは次のとおりです。</p><ul>'
         "<li>作物群の名前が書かれていれば、その作物群に含まれる作物が対象になる</li>"
         "<li>「〜を除く」と書かれた作物は、対象外になる</li>"
         "<li>同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるときは、"
         "作物そのものの名前の行に従う</li>"
         "<li>品種名や別名が書かれていれば、その名前の作物だけが対象になる</li></ul>"
-        "<p>このデータは、この読み方を作物名と作物のすべての組に当てはめた結果です。"
-        "プログラムからは、ある作物が対象になる作物名を、判定の結果からそのまま取り出せます。</p>"
         + heading["model"]
         + _figure()
         + table(
@@ -301,9 +257,6 @@ def about_page(
                 ),
             ],
         )
-        + "<p>作物名、農薬、病害虫・雑草の URI を開くと HTML のページが返ります。"
-        "末尾に .ttl を付けると Turtle が、.jsonld を付けると JSON-LD が返ります。</p>"
-        + example
         + heading["basis"]
         + f"<p>判定 {n['reaches']} 組を、根拠で分けた数です。</p>"
         + table(("根拠", "組の数", "作物は対象か"), basis_rows)
@@ -320,13 +273,6 @@ def about_page(
         f'<a href="{REPOSITORY}/blob/main/data/links/via_cvo.csv">via_cvo.csv</a> です。</p>'
         "<p>判定の根拠は、農林水産省の通知の Q&amp;A の項目を指します。"
         "作物名の分類(上位の作物群)は SKOS の skos:broader で表しています。</p>"
-        + heading["query"]
-        + f"<p>問い: 適用表にどの作物名が書かれていれば、{EXAMPLE_CROP}は対象になるか。</p>"
-        + f"<pre><code>{escape(_query(EXAMPLE_CROP))}</code></pre>"
-        + result
-        + '<p><a href="query.html?example=0&amp;run=1">この問いを、ページの上で実行する</a>。'
-        "「SPARQL で調べる」の画面が、crops.ttl、vocab.ttl、reach.nt.gz をブラウザの中の RDF ストアに読み込んで実行します。"
-        f'ほかの例もこの画面で選べます(元のファイルは <a href="{REPOSITORY}/tree/main/queries">queries</a>)。</p>'
         + heading["files"]
         + "<h3>RDF のファイル</h3>"
         + table(("ファイル", "トリプル数"), dump_rows)
@@ -343,10 +289,7 @@ def about_page(
         + "<ul>"
         f"<li>収穫前日数を数値にしたのは、使用時期の欄が「収穫N日前まで」「収穫前日まで」だけの {n['with_days']} 行です"
         f"(使用時期のある {n['with_usage_time']} 行のうち)。ほかの行は、使用時期の文だけを持ちます。</li>"
-        "<li>判断できない作物名の判定は、「判断できない」として、対象の判定と分けています"
-        f"(判定 {facts['basis'].get(rules.BASIS_UNINTERPRETED, 0):,} 組)。</li>"
-        f"<li>作物名の一覧にない作物名を使う適用表の行が {n['without_crop_item']} 行あり、"
-        "これらの行は作物名の文だけを持ちます。</li>"
+        "<li>判断できない作物名の判定は、「判断できない」として、対象の判定と分けています。</li>"
         "<li>同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるときの比べ方は、"
         "適用表全体で比べる読み方と、同じ病害虫・雑草の行どうしで比べる読み方の2通りが考えられます。"
         f'「<a href="{APP_URL}">{APP_TITLE}</a>」では、両方の結果を表示します。</li>'
@@ -363,7 +306,6 @@ def about_page(
         f'<p>このデータの利用条件は <a href="{LICENSE_URL}">CC BY 4.0</a> です。'
         f'リンク先の<a href="{CVO_PAGE}">農作物語彙体系(CVO)</a> ver.3.12 も CC BY 4.0 で公開されており、'
         "対応表には CVO の概念の URI と日本語の名前を収録しています。</p>"
-        f'<p>データを書き出す処理とテストは <a href="{REPOSITORY}">{REPOSITORY}</a> にあります(MIT License)。'
-        "新しい時点の元データを置けば、同じ処理でサイト全体を書き出せます。</p>"
+        f'<p>データを書き出す処理とテストは <a href="{REPOSITORY}">{REPOSITORY}</a> にあります(MIT License)。</p>'
     )
     return shell("データの説明", body, snapshot, current=ABOUT_FILE)

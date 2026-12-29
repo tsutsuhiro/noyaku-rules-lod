@@ -225,7 +225,7 @@ def solved_in_numbers(pairs: dict[str, Any] | None) -> str:
 def _problem(n: dict[str, str], pairs: dict[str, Any] | None, links: int) -> str:
     """このデータがないと何に困るかと、このデータがそれをどう解決するか。"""
     return (
-        "<h2>解決したい課題</h2>"
+        '<h2 id="problem">解決したい課題</h2>'
         "<p>農薬は、国に登録された内容に従って使う必要があります。"
         "農薬ごとの「適用表」と農薬のラベルに、どの作物に使えるのか書かれています。"
         "食用や飼料用の作物の場合、適用表の対象に含まれない作物への使用は、"

@@ -106,7 +106,6 @@ def test_ways_to_use_are_on_their_own_page(site: Path) -> None:
         "crop/index.html",
         "https://tsutsuhiro.github.io/noyaku-check/",
         "about.html#files",
-        "about.html#query",
     ):
         assert f'href="{target}"' in html, target
 
@@ -181,7 +180,6 @@ def test_about_page_explains_the_data_with_counts_a_figure_and_a_query(site: Pat
     assert "<td>適用表の行</td><td>2</td>" in html
     assert "<td>この作物を含む作物群</td><td>1</td><td>対象</td>" in html
     assert "<svg" in html
-    assert "SELECT ?registeredName" in html
     assert '<a href="about.html" aria-current="page">データの説明</a>' in html
 
 
@@ -235,7 +233,20 @@ def test_about_page_tells_findings_update_policy_and_outside_links(site: Path) -
         assert f'<h2 id="{anchor}">' in html, anchor
     assert "この時点の元データでは、該当するものは 0 件です" in html
     assert 'href="data/csv/2026-12-26/judgments.csv"' in html
-    assert 'href="query.html?example=0&amp;run=1"' in html
+
+
+def test_about_page_leaves_to_other_pages_what_they_already_say(site: Path) -> None:
+    html = page_text(site / "about.html")
+    # 課題はトップ、URI の開き方は使い方、問い合わせの例は SPARQL のページにある
+    assert "SELECT ?registeredName" not in html
+    assert 'id="query"' not in html
+    assert "ある作物に使える農薬を調べるには" not in html
+    assert "末尾に .ttl を付けると" not in html
+    assert 'href="index.html#problem"' in html
+    assert 'href="usage.html"' in html
+    assert '<h2 id="reading">1. 作物名の読み方</h2>' in html
+    assert 'id="problem"' in page_text(site / "index.html")
+    assert "about.html#query" not in page_text(site / "usage.html")
 
 
 def test_judgments_are_also_offered_as_a_plain_table(site: Path) -> None:
@@ -329,7 +340,7 @@ def test_front_page_words_the_shared_problem_as_agreed(site: Path) -> None:
 def test_front_page_has_the_shared_problem_then_the_problem_of_the_data(site: Path) -> None:
     html = page_text(site / "index.html")
     assert (
-        html.index("<h2>解決したい課題")
+        html.index('<h2 id="problem">解決したい課題')
         < html.index("<h3>データの課題")
         < html.index("<h2>このデータが解決すること")
     )

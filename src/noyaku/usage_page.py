@@ -46,6 +46,6 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         '<p>「<a href="query.html">SPARQL で調べる</a>」の画面では、SPARQL(RDF 用の問い合わせ言語)の例を選んで、'
         "ページの上でそのまま実行できます。"
         "適用表の全行を読むクエリは、ファイルをダウンロードして、手元の RDF ストアで実行してください"
-        f'(例は <a href="{REPOSITORY}/tree/main/queries">queries</a>、説明は「<a href="{ABOUT_FILE}#query">データの説明</a>」)。</p>'
+        f'(例は <a href="{REPOSITORY}/tree/main/queries">queries</a>)。</p>'
     )
     return shell("使い方", body, snapshot, current=FILE_NAME)
