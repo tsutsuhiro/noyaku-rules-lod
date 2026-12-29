@@ -122,17 +122,57 @@ def _example(uris: Uris, facts: dict[str, Any], labels: dict[str, str]) -> str:
     )
 
 
+# 作物の名前の行が1つもない作物の例として、先に挙げる名前
+_FAMILIAR_CROPS = ("ゆず", "レモン")
+
+
 def problem_in_numbers(pairs: dict[str, Any] | None) -> str:
     """課題の大きさを、数えた結果で示す文。数字がなければ何も出さない。"""
     if not pairs:
         return ""
     total, own = pairs["crop_pesticides"], pairs["crop_pesticides_by_own_name"]
     share = round(100 * pairs["pairs_by_own_name"] / pairs["pairs"])
-    return (
+    text = (
         f"<p>{pairs['crop']}の場合、対象になる農薬 {total:,} 件のうち {total - own:,} 件"
         f"({round(100 * (total - own) / total)}%)は、適用表に作物群の名前だけで書かれています。"
         f"すべての作物で見ると、対象になる作物と農薬の組 {pairs['pairs']:,} のうち、"
         f"作物の名前の行があるのは {share}% です。</p>"
+    )
+    if "crops_mostly_under_group_names" not in pairs:
+        return text
+    without = pairs["crops_without_own_name_row"]
+    familiar = [name for name in _FAMILIAR_CROPS if name in without]
+    like = f"{'や'.join(familiar)}のように、" if familiar else ""
+    return text + (
+        "<p>対象になる農薬の9割以上が作物群の名前だけで書かれている作物は、"
+        f"{pairs['crops_with_pesticides']:,} 件のうち {pairs['crops_mostly_under_group_names']:,} 件です。"
+        f"{like}作物の名前の行が1つもない作物も {len(without):,} 件あります。</p>"
+    )
+
+
+def data_problem(pairs: dict[str, Any] | None) -> str:
+    """同じ課題を、データを使う側から見たときの困りごと。"""
+    counted = ""
+    if pairs and "names_covering_median" in pairs:
+        counted = (
+            f"作物名は {pairs['crop_names']:,} 通りあり、"
+            f"そのうち {pairs['crop_names'] - pairs['crops']:,} 件は、作物群の名前、条件の付いた名前、"
+            "一部の作物を除いた名前、別名などです。"
+            f"1つの作物を対象に含む作物名は、中央値で {pairs['names_covering_median']:,} 件あります。"
+        )
+    return (
+        "<h3>データの課題</h3>"
+        f"<p>適用表は、作物名を文字で書いた表として公開されています。{counted}</p>"
+        "<p>どの作物名がどの作物を対象に含むかは、農林水産省の通知と、その Q&amp;A に文章で書かれています。"
+        "適用表をプログラムで使うには、次の処理が必要です。</p>"
+        "<ul><li>作物群ごとに、含まれる作物の一覧を用意する</li>"
+        "<li>「〜を除く」と書かれた作物を、作物名から読み取る</li>"
+        "<li>同じ農薬の適用表に、作物そのものの名前の行と作物群の名前の行の両方があるとき、"
+        "どちらの行に従うかを決める</li>"
+        "<li>栽培条件や品種の付いた作物名を、条件の付かない作物名と分けて扱う</li></ul>"
+        "<p>この処理は利用者がそれぞれ作ることになり、作り方によって結果が変わります。"
+        "作物名は文字で書かれているので、作物の語彙や分類など、ほかのデータとつなぐときも、"
+        "名前の一致を利用者が調べることになります。</p>"
     )
 
 
@@ -141,7 +181,8 @@ def _problem(n: dict[str, str], pairs: dict[str, Any] | None) -> str:
     return (
         "<h2>解決したい課題</h2>"
         "<p>農薬は、国に登録された内容に従って使います。"
-        "どの作物に使えるかは、農薬ごとの「適用表」に書かれていて、農薬のラベルにも載っています。</p>"
+        "どの作物に使えるかは、農薬ごとの「適用表」に書かれていて、農薬のラベルにも載っています。"
+        "食用の作物では、適用表にない作物への使用が、農薬取締法にもとづく基準で禁じられています。</p>"
         "<p>適用表には、作物の名前のほかに、"
         "「野菜類」のように複数の作物をまとめた名前(作物群)も書かれています。"
         "この場合は、ブロッコリーもなすも対象です。"
@@ -149,14 +190,19 @@ def _problem(n: dict[str, str], pairs: dict[str, Any] | None) -> str:
         "<p>このため、ある作物に使える農薬を漏れなく調べるには、その作物を含む作物群をすべて知り、"
         "「〜を除く」の中身を1つずつ読む必要があります。"
         "作物の名前で調べるだけでは、作物群の名前で書かれた農薬を見落とします。"
-        "プログラムで調べる場合も、作物名の読み方を、利用者がそれぞれ作り込むことになります。</p>"
+        "見落とすと、使える農薬の選択肢が、実際より少なく見えます。</p>"
         + problem_in_numbers(pairs)
+        + data_problem(pairs)
         + "<h2>このデータが解決すること</h2>"
         f"<p>このデータでは、適用表の作物名 {n['crop_items']} 件のそれぞれについて、"
         "どの作物が対象になるかを、あらかじめ判定してあります。"
         "作物名の読み方は、農林水産省の通知と、その Q&amp;A に従っています。</p>"
-        "<p>作物を1つ選ぶと、その作物が対象になる作物名が、作物群の名前も含めてすべて分かります。"
-        "判定には根拠を付けているので、なぜ対象なのか、なぜ対象外なのかを確認できます。</p>"
+        "<ul><li>作物を1つ選ぶと、その作物が対象になる作物名が、作物群の名前も含めてすべて分かります</li>"
+        f"<li>判定は {n['reaches']} 組あり、それぞれに URI と、根拠にした Q&amp;A の項目を付けています。"
+        "なぜ対象なのか、なぜ対象外なのかを確認できます</li>"
+        "<li>読み方が決まらない作物名は「判断できない」として、対象の判定と分けています</li>"
+        f"<li>作物名のうち {n['links']} 件は、農作物語彙体系(CVO)の概念につないであります</li>"
+        "<li>RDF、JSON-LD、CSV で公開しているので、プログラムは判定をそのまま取り出して使えます</li></ul>"
         f'<p>このデータを読んで動くアプリケーションの例が、「<a href="{APP_URL}">{APP_TITLE}</a>」です。'
         "作物を選ぶと、対象になる農薬が一覧で出ます。</p>"
     )

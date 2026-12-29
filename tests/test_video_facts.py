@@ -21,3 +21,13 @@ def test_counts_names_and_pesticides_for_one_crop_and_for_all_crops(tmp_path: Pa
     assert facts["pesticides"] == 1
     assert facts["rows"] == 2
     assert facts["crop_names"] == 2
+
+
+def test_counts_how_much_of_each_crop_is_written_under_group_names(tmp_path: Path) -> None:
+    facts = video_facts(source_dir(tmp_path), "なす")
+    # 作物は「なす」だけ。対象に含む作物名は2つで、農薬 100 には「なす」の行がある
+    assert facts["crops"] == 1
+    assert facts["names_covering_median"] == 2
+    assert facts["crops_with_pesticides"] == 1
+    assert facts["crops_without_own_name_row"] == []
+    assert facts["crops_mostly_under_group_names"] == 0

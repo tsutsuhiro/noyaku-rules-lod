@@ -5,12 +5,14 @@
 
 import json
 import sys
+from collections import Counter
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 from noyaku import rules
 from noyaku.crops import KIND_BASE_CROP
-from noyaku.reach import REACH_OWN, summarize_reach
+from noyaku.reach import REACH_OWN, read_pairs, summarize_reach
 from noyaku.source_files import REGISTER_NUMBER_COLUMN, load_crop_master, read_applications
 
 
@@ -25,12 +27,14 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
     names = []
     counts = {"covering": 0, "excluded": 0, "undecided": 0, "other": 0}
     judgments = 0
+    covering_names: Counter[str] = Counter()
     for registered in master.crops:
         for crop in targets:
             coverage = rules.relate(master, registered, crop)
             if coverage is None:
                 continue
             judgments += 1
+            covering_names[crop.code] += coverage.covers
             if crop.code != target.code:
                 continue
             if coverage.covers:
@@ -57,7 +61,14 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
         return not reach.endswith("届く登録がない")
 
     one = summarize_reach(master, rows, [target])
-    everything = summarize_reach(master, rows, targets)
+    by_reach: Counter[str] = Counter()
+    covered: Counter[str] = Counter()
+    own: Counter[str] = Counter()
+    for pair in read_pairs(master, rows, targets):
+        by_reach[pair.reach] += 1
+        covered[pair.target.name] += is_covering(pair.reach)
+        own[pair.target.name] += pair.reach == REACH_OWN
+    with_pesticides = [name for name, count in covered.items() if count]
     return {
         "snapshot": source.name,
         "crop": crop_name,
@@ -70,8 +81,17 @@ def video_facts(source: Path, crop_name: str) -> dict[str, Any]:
         "names_undecided": counts["undecided"],
         "crop_pesticides": sum(n for reach, n in one.by_reach.items() if is_covering(reach)),
         "crop_pesticides_by_own_name": one.by_reach[REACH_OWN],
-        "pairs": sum(n for reach, n in everything.by_reach.items() if is_covering(reach)),
-        "pairs_by_own_name": everything.by_reach[REACH_OWN],
+        "pairs": sum(n for reach, n in by_reach.items() if is_covering(reach)),
+        "pairs_by_own_name": by_reach[REACH_OWN],
+        "crops": len(targets),
+        "names_covering_median": round(median(covering_names[crop.code] for crop in targets)),
+        "crops_with_pesticides": len(with_pesticides),
+        # 対象になる農薬はあるが、作物の名前の行は1つもない作物
+        "crops_without_own_name_row": sorted(name for name in with_pesticides if not own[name]),
+        # 対象になる農薬の9割以上が、作物群の名前だけで書かれている作物の数
+        "crops_mostly_under_group_names": sum(
+            1 for name in with_pesticides if own[name] * 10 <= covered[name]
+        ),
         "pesticides": len({row[REGISTER_NUMBER_COLUMN] for row in rows}),
         # 全部の列が同じ行は1行と数える(RDF の適用表の行の数と同じ)
         "rows": len({tuple(sorted(row.items())) for row in rows}),

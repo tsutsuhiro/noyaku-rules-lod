@@ -267,6 +267,41 @@ def test_front_page_states_the_problem_in_numbers_when_they_are_given() -> None:
     assert problem_in_numbers(None) == ""
 
 
+def test_front_page_states_the_problem_of_the_data_in_numbers() -> None:
+    from noyaku.front_page import data_problem, problem_in_numbers
+
+    pairs = {
+        "crop": "ブロッコリー",
+        "crop_pesticides": 567,
+        "crop_pesticides_by_own_name": 313,
+        "pairs": 180690,
+        "pairs_by_own_name": 25967,
+        "crops": 574,
+        "crop_names": 1560,
+        "names_covering_median": 52,
+        "crops_with_pesticides": 571,
+        "crops_without_own_name_row": ["ゆず", "レモン"] + ["x"] * 78,
+        "crops_mostly_under_group_names": 390,
+    }
+    numbers = problem_in_numbers(pairs)
+    assert "571 件のうち 390 件" in numbers
+    assert "ゆずやレモンのように、作物の名前の行が1つもない作物も 80 件" in numbers
+    text = data_problem(pairs)
+    assert "<h3>データの課題</h3>" in text
+    assert "作物名は 1,560 通りあり、そのうち 986 件" in text
+    assert "中央値で 52 件" in text
+    assert "<h3>データの課題</h3>" in data_problem(None)
+
+
+def test_front_page_has_the_shared_problem_then_the_problem_of_the_data(site: Path) -> None:
+    html = page_text(site / "index.html")
+    assert (
+        html.index("<h2>解決したい課題")
+        < html.index("<h3>データの課題")
+        < html.index("<h2>このデータが解決すること")
+    )
+
+
 def test_about_page_lists_the_tables_with_their_columns_defined(site: Path) -> None:
     html = page_text(site / "about.html")
     assert 'href="data/csv/2026-12-26/crop_pesticides.csv"' in html
