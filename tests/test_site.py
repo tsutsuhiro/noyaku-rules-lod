@@ -250,84 +250,61 @@ def test_judgments_are_also_offered_as_a_plain_table(site: Path) -> None:
     assert (folder / "crop_pesticides.csv").exists()
 
 
+PAIRS = {
+    "crop": "ブロッコリー",
+    "crop_pesticides": 567,
+    "crop_pesticides_by_own_name": 313,
+    "pairs": 180690,
+    "pairs_by_own_name": 25967,
+    "crops": 574,
+    "crop_names": 1560,
+    "names_covering": 45,
+    "names_covering_median": 52,
+    "names_covering_max": 87,
+    "crops_with_pesticides": 571,
+    "crops_without_own_name_row": ["ゆず", "レモン"] + ["x"] * 78,
+    "crops_mostly_under_group_names": 390,
+    "pairs_with_both_rows": 1813,
+    "names_by_kind": {"基本の個別作物": 574, "基本の作物群": 82, "除外付き": 349},
+}
+
+
 def test_front_page_states_the_problem_in_numbers_when_they_are_given() -> None:
     from noyaku.front_page import problem_in_numbers
 
-    text = problem_in_numbers(
-        {
-            "crop": "ブロッコリー",
-            "crop_pesticides": 567,
-            "crop_pesticides_by_own_name": 313,
-            "pairs": 180690,
-            "pairs_by_own_name": 25967,
-        }
-    )
-    assert "567 件のうち 254 件(45%)" in text
-    assert "180,690 のうち、作物の名前の行があるのは 14%" in text
+    text = problem_in_numbers(PAIRS)
+    assert "567 件のうち 254 件(45%)は、適用表に作物群の名前だけで書かれていて、" in text
+    assert "ブロッコリーという言葉は入っていません。" in text
+    assert "180,690 のうち、作物の名前があるのは 14% です。" in text
+    assert "571 件のうち 390 件" in text
+    assert "ゆずやレモンのように、作物の名前の行が1つもない作物も 80 件" in text
     assert problem_in_numbers(None) == ""
 
 
-def test_front_page_states_the_problem_of_the_data_in_numbers() -> None:
-    from noyaku.front_page import data_problem, problem_in_numbers
+def test_front_page_states_the_problem_of_the_data_with_a_few_numbers() -> None:
+    from noyaku.front_page import data_problem
 
-    pairs = {
-        "crop": "ブロッコリー",
-        "crop_pesticides": 567,
-        "crop_pesticides_by_own_name": 313,
-        "pairs": 180690,
-        "pairs_by_own_name": 25967,
-        "crops": 574,
-        "crop_names": 1560,
-        "names_covering_median": 52,
-        "crops_with_pesticides": 571,
-        "crops_without_own_name_row": ["ゆず", "レモン"] + ["x"] * 78,
-        "crops_mostly_under_group_names": 390,
-        "rows": 100272,
-        "judgments": 34311,
-        "names_covering": 45,
-        "names_covering_max": 87,
-        "pairs_with_both_rows": 1813,
-        "pairs_readings_differ": 1489,
-        "names_by_kind": {"基本の個別作物": 574, "基本の作物群": 82, "除外付き": 349},
-        "judgments_by_result": {"covering": 28958, "excluded": 1901, "undecided": 3452},
-    }
-    numbers = problem_in_numbers(pairs)
-    assert "571 件のうち 390 件" in numbers
-    assert "ゆずやレモンのように、作物の名前の行が1つもない作物も 80 件" in numbers
-    text = data_problem(pairs)
+    text = data_problem(PAIRS, 320)
     assert "<h3>データの課題</h3>" in text
-    assert "残りの 986 件は、読み方が要る名前" in text
-    assert "中央値で 52 件" in text
-    assert "<h3>データの課題</h3>" in data_problem(None)
-    assert "行は 100,272、作物名は 1,560 通り" in text
-    assert "<td>一部の作物を除いた名前</td><td>349</td>" in text
-    assert "895,440 通り" in text
-    assert "多い作物では 87 件" in text
-    assert "1,813 あります。そのうち 1,489 組" in text
+    assert "<td>1,560 通り</td>" in text
+    assert "<td>986 件</td>" in text
+    assert "<td>895,440 通り</td>" in text
+    assert "<td>52 件</td>" in text and "多い作物では 87 件" in text
+    assert "<td>1,813 組</td>" in text
+    # ほかのデータとつなぐ手間を、このデータで実際につないだ結果で示す
+    assert "656 件のうち 320 件" in text
+    assert "<figcaption" not in text
+    assert "<h3>データの課題</h3>" in data_problem(None, 320)
 
 
-def test_front_page_states_what_the_data_changes_in_numbers() -> None:
-    from noyaku.front_page import _solved_in_numbers
+def test_front_page_states_what_the_data_changes_with_a_few_numbers() -> None:
+    from noyaku.front_page import solved_in_numbers
 
-    pairs = {
-        "crop": "ブロッコリー",
-        "crop_pesticides": 567,
-        "crop_pesticides_by_own_name": 313,
-        "pairs": 180690,
-        "pairs_by_own_name": 25967,
-        "crops": 574,
-        "crop_names": 1560,
-        "judgments": 34311,
-        "names_covering": 45,
-        "pairs_with_both_rows": 1813,
-        "judgments_by_result": {"covering": 28958, "excluded": 1901, "undecided": 3452},
-    }
-    text = _solved_in_numbers(pairs)
-    assert "895,440 通りのうち、関係のある 34,311 組" in text
-    assert "対象が 28,958 組、対象外が 1,901 組、判断できないが 3,452 組" in text
-    assert "25,967 です。このデータの判定を使うと 180,690 組になり、7.0 倍" in text
-    assert "ブロッコリーでは 313 件が 567 件になります" in text
-    assert _solved_in_numbers(None) == ""
+    text = solved_in_numbers(PAIRS)
+    assert "ブロッコリーでは 45 件" in text
+    assert "25,967 組から 180,690 組(7.0 倍)" in text
+    assert text.count("<li>") == 3
+    assert solved_in_numbers(None).count("<li>") == 2
 
 
 def test_front_page_plays_a_video_in_the_section_on_the_problem_of_the_data(site: Path) -> None:
@@ -335,9 +312,18 @@ def test_front_page_plays_a_video_in_the_section_on_the_problem_of_the_data(site
     section = html[html.index("<h3>データの課題") : html.index("<h2>このデータが解決すること")]
     assert '<video controls preload="metadata" poster="data_problem.jpg"' in section
     assert '<source src="data_problem.mp4" type="video/mp4">' in section
-    assert "20秒、音声なし" in section
     assert (site / "data_problem.mp4").stat().st_size > 100_000
     assert (site / "data_problem.jpg").exists()
+
+
+def test_front_page_words_the_shared_problem_as_agreed(site: Path) -> None:
+    html = page_text(site / "index.html")
+    assert "農薬は、国に登録された内容に従って使う必要があります。" in html
+    assert "農薬ごとの「適用表」と農薬のラベルに、どの作物に使えるのか書かれています。" in html
+    assert "例えば、「野菜類」という作物群の場合、ブロッコリーもなすも対象です。" in html
+    assert "その作物を含む作物群をすべて調べ、" in html
+    assert "内容は、農林水産省の通知とその Q&amp;A に従っています。" in html
+    assert "選択肢が、実際より少なく見えます" not in html
 
 
 def test_front_page_has_the_shared_problem_then_the_problem_of_the_data(site: Path) -> None:
