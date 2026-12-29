@@ -110,12 +110,12 @@ URI の先頭は `https://tsutsuhiro.github.io/noyaku-rules-lod/` です。
 - リンクを調べたのは、条件が付かず作物も除かない作物群 82 と、作物 574 です。このうち上の条件に合う 320 件をつなぎました
 - 対応表は `uv run python -m noyaku.links data/source/2026-12-26 <CVO の Turtle> data/links` で作り直せます
 
-## このデータを読んで動く画面
+## このデータを読んで動くアプリケーション
 
-「この作物に使える農薬」(https://tsutsuhiro.github.io/noyaku-check/ 、ソースコードは https://github.com/tsutsuhiro/noyaku-check )は、このデータが公開する JSON-LD だけを、別のサイトから読んで動く画面です。作物を選ぶと、その作物が対象になる農薬を、作物群の名前で書かれたものも含めて一覧にします。
+「この作物に使える農薬」(https://tsutsuhiro.github.io/noyaku-check/ 、ソースコードは https://github.com/tsutsuhiro/noyaku-check )は、このデータが公開する JSON-LD だけを、別のサイトから読んで動くアプリケーションです。作物を選ぶと、その作物が対象になる農薬を、作物群の名前で書かれたものも含めて一覧にします。
 
-- 画面が読むのは、作物の文書(`crop/<作物コード>.jsonld`)と、作物名ごとの適用表の行のファイル(`data/rdf/<時点>/by-crop/<作物コード>.jsonld`)です
-- 画面の結果は、このデータの表(`crop_pesticides.csv`)と、全部の作物と農薬の組で比べられます。表は、読み方の実装(`src/noyaku/rules.py`)が書き出したものです
+- アプリケーションが読むのは、作物の文書(`crop/<作物コード>.jsonld`)と、作物名ごとの適用表の行のファイル(`data/rdf/<時点>/by-crop/<作物コード>.jsonld`)です
+- アプリケーションの結果は、このデータの表(`crop_pesticides.csv`)と、全部の作物と農薬の組で比べられます。表は、読み方の実装(`src/noyaku/rules.py`)が書き出したものです
 
 ## 検査
 

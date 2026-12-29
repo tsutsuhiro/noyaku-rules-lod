@@ -10,14 +10,14 @@ NOTICE = (
     "このサイトは、農薬の登録の内容を調べやすくしたものです。"
     "農薬を使う前には、必ずその農薬のラベルで使い方を確認してください。"
 )
-# このデータを読んで動く画面。別のサイトにある
+# このデータを読んで動くアプリケーション。別のサイトにある
 APP_URL = "https://tsutsuhiro.github.io/noyaku-check/"
 APP_TITLE = "この作物に使える農薬"
 NAVIGATION = (
     ("index.html", "トップ"),
     ("usage.html", "使い方"),
     ("crop/index.html", "作物名の一覧"),
-    (APP_URL, APP_TITLE + "(別のサイト)"),
+    (APP_URL, APP_TITLE + "(アプリケーション)"),
     ("query.html", "SPARQL で調べる"),
     ("product/index.html", "農薬の一覧"),
     ("pest/index.html", "病害虫・雑草の一覧"),

@@ -28,7 +28,7 @@ def usage_page(uris: Uris, snapshot: str, labels: dict[str, str]) -> str:
         "それぞれの作物名について、その作物が対象か対象外かと、その根拠が分かります。</p>"
         + crop_example
         + "<h2>2. 作物から、対象になる農薬を調べる</h2>"
-        f'<p>「<a href="{APP_URL}">{APP_TITLE}</a>」は、このデータを読んで動く、別のサイトの画面です。'
+        f'<p>「<a href="{APP_URL}">{APP_TITLE}</a>」は、このデータを読んで動くアプリケーションです。'
         "作物を選ぶと、その作物が対象になる農薬を、作物群の名前で書かれたものも含めて一覧にします。"
         "農薬ごとに、適用表のどの行に従うかと、その根拠も表示します。</p>"
         f'<p>例: <a href="{APP_URL}?crop={EXAMPLE_CROP}">{EXAMPLE_CROP}が対象になる農薬</a></p>'
